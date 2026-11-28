@@ -1,0 +1,58 @@
+sysctl -w net.ipv4.conf.veth0.rp_filter=2 >/dev/null
+firewall-cmd --zone=trusted --add-interface=veth0 >/dev/null 2>&1 || true
+systemctl restart dnsmasq
+# DHCP: ISC dhcpd hands a real lease to a client in a network namespace (no real L2 clients on EC2)
+# captured: 2026-11-28T07:34:48+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 (t2.micro) | Red Hat Enterprise Linux release 9.8 (Plow)
+
+== 1. the lab link: veth0 (server side) <-> veth1 (client namespace dhcpc) ==
+12: veth0@if11: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000
+    inet 192.168.66.1/24 scope global veth0
+
+== 2. server config (ISC dhcpd) + daemons active ==
+subnet 192.168.66.0 netmask 255.255.255.0 {
+  range 192.168.66.100 192.168.66.110;
+  option routers 192.168.66.1;
+  option domain-name-servers 192.168.66.1;
+  default-lease-time 600;
+}
+active
+active
+
+== 3. full handshake: client (busybox udhcpc) asks, server answers ==
+client: udhcpc: started, v1.35.0
+client: udhcpc: broadcasting discover
+client: udhcpc: broadcasting select for 192.168.66.102, server 192.168.66.1
+client: udhcpc: lease of 192.168.66.102 obtained from 192.168.66.1, lease time 509
+client: Error: ipv4: Address already assigned.
+server: DHCPDISCOVER from da:03:af:0e:6f:52 via veth0
+server: DHCPOFFER on 192.168.66.102 to da:03:af:0e:6f:52 via veth0
+server: DHCPREQUEST for 192.168.66.102 (192.168.66.1) from da:03:af:0e:6f:52 via veth0
+server: DHCPACK on 192.168.66.102 to da:03:af:0e:6f:52 via veth0
+
+== 4. client holds the leased address + default route ==
+    inet 192.168.66.102/24 scope global veth1
+default via 192.168.66.1 dev veth1 
+192.168.66.0/24 dev veth1 proto kernel scope link src 192.168.66.102 
+
+== 5. server's lease database records it ==
+--
+lease 192.168.66.102 {
+  starts 6 2026/11/28 07:33:17;
+  ends 6 2026/11/28 07:43:17;
+  cltt 6 2026/11/28 07:33:17;
+
+== 6. client resolves db.abc.local via the DNS server it got by DHCP ==
+127.0.0.1
+trusted
+  interfaces: veth0
+
+== 7. honest notes (three bugs found live, all fixed) ==
+a) dnsmasq's DHCP mode saw the DISCOVER on the wire (tcpdump) but never answered on
+   RHEL 9.8's kernel; ISC dhcpd completed the handshake with the same client+link.
+b) Recreating the veth pair under a running dhcpd kills its packet socket
+   (receive_packet failed: Network is down) - dhcpd must be restarted, not started.
+c) A leftover firewalld ruleset silently REJECTED UDP to veth0 (raw DHCP bypasses
+   netfilter, so it worked while DNS failed) - fixed by adding veth0 to the
+   trusted zone inside dhcp-lab-setup.sh.
+# exit code: 0

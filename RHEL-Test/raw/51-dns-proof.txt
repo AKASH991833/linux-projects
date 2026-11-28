@@ -1,0 +1,23 @@
+# DNS: abc.local zone served by dnsmasq on RHEL, queried from BOTH VMs
+# captured: 2026-11-28T07:19:35+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 (t2.micro) | Red Hat Enterprise Linux release 9.8 (Plow)
+
+== 1. forward lookups on the RHEL server itself ==
+db.abc.local -> 127.0.0.1
+grafana.abc.local -> 127.0.0.1
+ubuntu.abc.local -> 13.200.47.239
+
+== 2. reverse lookup ==
+rhel.abc.local.
+
+== 3. forwarding still works for the internet ==
+4.187.247.160
+
+== 4. expose DNS to the Ubuntu VM as 127.0.0.1:5353 (SG blocks port 53; ssh -R carries TCP DNS) ==
+db-tunnel still running (3307) too
+Running as unit: dns-tunnel.service
+== 5. query from the UBUNTU VM over the tunnel (dig +tcp) ==
+Warning: Permanently added '13.200.47.239' (ED25519) to the list of known hosts.
+127.0.0.1
+13.200.47.239
+# exit code: 0

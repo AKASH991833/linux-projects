@@ -1,0 +1,10 @@
+[Unit]
+Description=DHCP lab: veth pair + client namespace for dhcpd
+After=network-pre.target dnsmasq.service
+Before=dhcpd.service
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/dhcp-lab-setup.sh
+RemainAfterExit=yes
+[Install]
+WantedBy=multi-user.target

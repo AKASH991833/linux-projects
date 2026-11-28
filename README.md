@@ -55,6 +55,7 @@ screenshot captured from a real run.
 | 21-Architecture/ | system diagram + master runbook (v1.13) |
 | 22-Incident-Drills/ | 4 real break-fix drills + runbooks (v1.14) |
 | 23-Database-Replication/ | MariaDB master (RHEL) -> replica (Ubuntu) over SSH tunnel, GTID, live write proof + nightly backup/restore (v1.17) |
+| 24-DNS-DHCP/ | dnsmasq abc.local zone (both VMs) + ISC dhcpd real lease to a netns client, 3 live bugs fixed (v1.18) |
 | [Network-Diagrams](Network-Diagrams/) | Lab architecture diagram |
 | [Screenshots](Screenshots/) | Index of every screenshot plus the raw text capture behind each one |
 | [Documentation](Documentation/) | Lab setup guide (2 VMs on an 8 GB laptop) |

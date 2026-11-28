@@ -156,6 +156,12 @@ First release: the full ABC Technologies production lab.
 - ARCHITECTURE.md: ASCII + mermaid diagrams of both VMs and every flow (web console, metrics, logs, HA traffic, backups, identity, CI), a data-flow table, and the design decisions with reasons (tunnels vs SG, 389ds vs FreeIPA, SELinux Enforcing, provisioned-not-clicked, stop-when-idle).
 - RUNBOOK.md: verified operating procedures — start/stop the RHEL VM, what auto-starts after boot, 30-second verify commands per section, disaster paths (full VM loss -> restic offsite + Ansible roles; backend loss -> automatic; tunnel/Grafana known issues), and the SELinux-first troubleshooting rule.
 
+## v1.18.0 - 2026-11-28
+**NEW: `24-DNS-DHCP/` - real abc.local zone + real DHCP leases (list-2 item 4).**
+- DNS: dnsmasq serves forward+reverse for abc.local on RHEL and forwards to the VPC resolver; the Ubuntu VM queries it over an SSH reverse tunnel (SG blocks 53). Proven with dig from both VMs (raw 51).
+- DHCP: EC2 has no L2 clients, so the lab builds one - veth pair + network namespace; ISC dhcpd hands a real lease (full 4-way handshake logged by both sides), client gets address + default route + DNS option, then resolves db.abc.local through it (raw 52).
+- Three bugs found by testing: dnsmasq DHCP deaf on RHEL 9.8 kernel (swapped to ISC dhcpd), dhcpd's packet socket dies on interface recreate (restart, not start), and a leftover firewalld ruleset silently rejected UDP to veth0 while raw DHCP worked (veth0 added to trusted zone).
+
 ## v1.17.0 - 2026-11-28
 **NEW: `23-Database-Replication/` - real cross-VM MariaDB master-replica + automated backup (list-2 item 3).**
 - Master on RHEL 9.8 (binlog ROW, GTID), replica on Ubuntu with read_only - replication rides a reverse SSH tunnel because the security group blocks 3306 (same pattern as logging/HA/LDAP).
