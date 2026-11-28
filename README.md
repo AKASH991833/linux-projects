@@ -58,6 +58,7 @@ screenshot captured from a real run.
 | 24-DNS-DHCP/ | dnsmasq abc.local zone (both VMs) + ISC dhcpd real lease to a netns client, 3 live bugs fixed (v1.18) |
 | 25-HTTPS-LetsEncrypt/ | real Let's Encrypt cert on the practice terminal, externally verified + renewal automation (v1.19) |
 | 26-Safe-Patching/ | live security-only patching run, kernel initramfs bug found+fixed, reboot + health proof (v1.20) |
+| 27-Terraform/ | terraform 1.17 live: validated free-tier AWS code + full local-provider workflow (v1.21) |
 | [Network-Diagrams](Network-Diagrams/) | Lab architecture diagram |
 | [Screenshots](Screenshots/) | Index of every screenshot plus the raw text capture behind each one |
 | [Documentation](Documentation/) | Lab setup guide (2 VMs on an 8 GB laptop) |

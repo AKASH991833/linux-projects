@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.21.0 - 2026-11-28
+**NEW: `27-Terraform/` — Terraform run for real on the jump host, free-tier safe (list-2 item 7).**
+- Terraform 1.17.2 installed from releases.hashicorp.com (no signup, no cost); fmt/init/validate captured live (RHEL-Test/raw/56).
+- Two configs: `aws-free-tier.tf` — a review-ready free-tier EC2 (t3.micro, ap-south-1, 8GB gp3) with the cost guardrails in comments, proven with terraform validate and deliberately NOT applied (real AWS account, shared 750 free-tier hours already consumed by the practice VMs, zero-spend rule); and a local-provider demo where the FULL workflow ran for real: plan (3 to add), apply (3 real files), state list, variable-change diff (1 to add), destroy (clean teardown).
+- Zero cloud calls for the applied half, zero spend, honest about what was not applied and why.
+
 ## v1.20.0 - 2026-11-28
 **NEW: `26-Safe-Patching/` — a real safe-patching run on the live RHEL 9.8 VM (list-2 item 6).**
 - Full production-pattern run captured live (RHEL-Test/raw/54-55): disk-space baseline first (94% -> 86% via dnf clean all + journal vacuum), `dnf check-update`, `dnf updateinfo list security`, then `dnf update --security -y` — 157 packages altered, security advisories only.
