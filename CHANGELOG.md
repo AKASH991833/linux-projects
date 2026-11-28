@@ -156,6 +156,12 @@ First release: the full ABC Technologies production lab.
 - ARCHITECTURE.md: ASCII + mermaid diagrams of both VMs and every flow (web console, metrics, logs, HA traffic, backups, identity, CI), a data-flow table, and the design decisions with reasons (tunnels vs SG, 389ds vs FreeIPA, SELinux Enforcing, provisioned-not-clicked, stop-when-idle).
 - RUNBOOK.md: verified operating procedures — start/stop the RHEL VM, what auto-starts after boot, 30-second verify commands per section, disaster paths (full VM loss -> restic offsite + Ansible roles; backend loss -> automatic; tunnel/Grafana known issues), and the SELinux-first troubleshooting rule.
 
+## v1.16.0 - 2026-11-28
+**NEW: alerting half of the monitoring stack (list-2 item 2) - `15-Monitoring/alerts/`.**
+- Alertmanager 0.27 installed and wired to Prometheus: 3 real rules (InstanceDown critical, DiskSpaceLow warning, HighMemoryPressure warning), one route to a local file receiver, `send_resolved` on. No paid service, no card: the receiver is a 20-line webhook that appends to /var/log/alerts/alerts.log; swapping in email/Slack later means editing only alertmanager.yml.
+- Proven end-to-end on the live RHEL VM (RHEL-Test/raw/48): stopped node_exporter, watched the rule walk inactive -> pending -> firing, alertmanager went active, sink logged firing AND resolved after recovery.
+- The DiskSpaceLow rule fired for real during the proof (root disk genuinely at 92%) - the alert caught an actual problem; capture kept honest, including the nuance that killing the exporter clears the disk rule too.
+
 ## v1.15.0 - 2026-11-28
 **Screenshots for every advanced section, each with a plain "how it works" explanation.**
 - 9 new live-evidence PNGs, one per advanced section: stack services overview (21), Prometheus+Grafana health (15), central logging from the Ubuntu VM (16), HAProxy round-robin + health checks + VIP (17), restic snapshots + DR area (18), 389ds live instance (19), hardening evidence: authselect/audit/AIDE (14), incident-drill captures (22), SELinux Enforcing + logtunnel module (14).

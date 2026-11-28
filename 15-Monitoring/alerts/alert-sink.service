@@ -1,0 +1,9 @@
+[Unit]
+Description=Alert webhook sink (writes /var/log/alerts/alerts.log)
+After=network.target
+[Service]
+ExecStart=/usr/bin/python3 /usr/local/bin/alert-sink.py
+Restart=always
+User=root
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,44 @@
+# ALERTS PROOF: break node_exporter, watch InstanceDown fire end-to-end, recover
+# captured: 2026-11-28T06:41:42+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 (t2.micro) | Red Hat Enterprise Linux release 9.8 (Plow)
+
+== 1. chain wired: prometheus -> alertmanager (9093) -> webhook sink -> /var/log/alerts/alerts.log ==
+[{"url":"http://localhost:9093/api/v2/alerts"}]
+/dev/xvda4      8.8G  8.0G  801M  92% /
+
+== 2. rules loaded ==
+InstanceDown state=inactive
+DiskSpaceLow state=pending
+HighMemoryPressure state=inactive
+
+== 3. BREAK: sudo systemctl stop node_exporter ==
+2026-11-28T06:41:43+00:00
+
+== 4. watch the state move: inactive -> pending -> firing ==
+t+10s prometheus: inactive
+t+20s prometheus: inactive
+t+30s prometheus: pending
+t+40s prometheus: pending
+t+50s prometheus: pending
+t+60s prometheus: firing
+== 5. alertmanager has it active ==
+InstanceDown active - Target node (localhost:9100) is DOWN
+== 6. wait for the webhook flush, then the file receiver line ==
+2026-11-28T06:41:59+0000 firing warning DiskSpaceLow instance=localhost:9100 job=node msg=Root filesystem under 20% free on localhost:9100
+2026-11-28T06:42:29+0000 resolved warning DiskSpaceLow instance=localhost:9100 job=node msg=Root filesystem under 20% free on localhost:9100
+
+== 7. RECOVER: sudo systemctl start node_exporter ==
+firing
+== 8. firing AND resolved both logged ==
+2026-11-28T06:41:59+0000 firing warning DiskSpaceLow instance=localhost:9100 job=node msg=Root filesystem under 20% free on localhost:9100
+2026-11-28T06:42:29+0000 resolved warning DiskSpaceLow instance=localhost:9100 job=node msg=Root filesystem under 20% free on localhost:9100
+2026-11-28T06:42:44+0000 firing critical InstanceDown instance=localhost:9100 job=node msg=Target node (localhost:9100) is DOWN
+
+== 9. addendum (2026-11-28T06:43:16+00:00): InstanceDown resolved too, after node_exporter came back ==
+2026-11-28T06:42:44+0000 firing critical InstanceDown instance=localhost:9100 job=node msg=Target node (localhost:9100) is DOWN
+2026-11-28T06:43:14+0000 resolved critical InstanceDown instance=localhost:9100 job=node msg=Target node (localhost:9100) is DOWN
+InstanceDown state=inactive
+DiskSpaceLow state=pending
+HighMemoryPressure state=inactive
+
+# exit code: 0

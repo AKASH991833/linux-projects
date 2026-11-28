@@ -46,7 +46,7 @@ screenshot captured from a real run.
 | [Distro-Test](Distro-Test/) | The portable scripts run across Rocky 9, AlmaLinux 9, CentOS Stream 9, Fedora and UBI 9, raw outputs included |
 | [13-Ansible-Automation](13-Ansible-Automation/) | The whole baseline as Ansible roles (common, users, sshd, backup) - applied for real on RHEL 9.8, idempotent |
 | 14-CIS-Hardening/ | CIS scan + hardening loop on RHEL 9.8 (v1.6) |
-| 15-Monitoring/ | Prometheus + node_exporter + Grafana on RHEL 9.8 (v1.7) |
+| 15-Monitoring/ | Prometheus + node_exporter + Grafana on RHEL 9.8 (v1.7) + Alertmanager rules and a real receiver, proven by breaking node_exporter (v1.16) |
 | 16-Central-Logging/ | rsyslog collector + SSH tunnel + SELinux module (v1.8) |
 | 17-High-Availability/ | HAProxy LB across both VMs + keepalived VIP (v1.9) |
 | 18-Backup-DR/ | restic backup + offsite copy + DR drill + runbook (v1.10) |
