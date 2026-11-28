@@ -52,7 +52,7 @@
 
     - name: Nightly full backup on Sunday, incremental Mon-Sat
       ansible.builtin.cron:
-        name: "abc backup"
+        name: "abc backup {{ item.mode }}"
         minute: "0"
         hour: "1"
         weekday: "{{ item.day }}"

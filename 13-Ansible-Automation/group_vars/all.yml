@@ -1,0 +1,17 @@
+# Settings every ABC server gets.
+baseline_packages:
+  - vim-enhanced
+  - net-tools
+  - bind-utils
+  - rsync
+  - tar
+  - firewalld
+  - chrony
+  - fail2ban
+
+departments: [hr, finance, sales, it, operations]
+
+# People allowed to SSH in (sshd role: AllowGroups sshusers).
+admin_users: [sysadmin]
+
+backup_hour: "1"

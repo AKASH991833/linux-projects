@@ -1,0 +1,21 @@
+# users: department groups + admin accounts (no passwords here - keys only).
+- name: Department groups
+  ansible.builtin.group:
+    name: "{{ item }}"
+    state: present
+  loop: "{{ departments }}"
+
+- name: Group that may SSH in (matches sshd AllowGroups)
+  ansible.builtin.group:
+    name: sshusers
+    state: present
+
+- name: Admin accounts, locked password, SSH group member
+  ansible.builtin.user:
+    name: "{{ item }}"
+    groups: [sshusers, wheel]
+    append: true
+    password_lock: true
+    shell: /bin/bash
+    state: present
+  loop: "{{ admin_users }}"

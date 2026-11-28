@@ -1,0 +1,53 @@
+# backup: scripts on every server + cron schedule + systemd timer.
+# Scripts are copied from their source of truth in this repo (no duplication):
+# ansible resolves these relative paths from the playbook directory.
+- name: /opt/abc-scripts exists
+  ansible.builtin.file:
+    path: /opt/abc-scripts
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Deploy the backup scripts
+  ansible.builtin.copy:
+    src: "{{ item }}"
+    dest: /opt/abc-scripts/
+    owner: root
+    group: root
+    mode: "0755"
+  loop:
+    - ../06-Backup-Recovery/scripts/backup.sh
+    - ../06-Backup-Recovery/scripts/restore-drill.sh
+    - ../06-Backup-Recovery/scripts/rsync-backup.sh
+    - ../07-Automation-Monitoring/scripts/sys-health.sh
+    - ../07-Automation-Monitoring/scripts/log-watch.sh
+
+- name: Nightly full backup on Sunday, incremental Mon-Sat
+  ansible.builtin.cron:
+    name: "abc backup {{ item.mode }}"
+    minute: "0"
+    hour: "{{ backup_hour }}"
+    weekday: "{{ item.day }}"
+    job: "/opt/abc-scripts/backup.sh {{ item.mode }} >> /var/log/abc-backup.log 2>&1"
+  loop:
+    - { day: "0",   mode: full }
+    - { day: "1-6", mode: inc }
+
+- name: systemd timer for the same schedule (preferred over cron)
+  ansible.builtin.copy:
+    src: "{{ item }}"
+    dest: /etc/systemd/system/
+    owner: root
+    group: root
+    mode: "0644"
+  loop:
+    - ../07-Automation-Monitoring/scripts/abc-backup.service
+    - ../07-Automation-Monitoring/scripts/abc-backup.timer
+  notify: Reload systemd
+
+- name: Enable the backup timer
+  ansible.builtin.systemd:
+    name: abc-backup.timer
+    enabled: true
+    state: started

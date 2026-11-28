@@ -1,5 +1,19 @@
 # Changelog
 
+## v1.5.0 - 2026-11-28
+
+- New folder `13-Ansible-Automation/`: the full baseline rebuilt as proper
+  Ansible roles (common / users / sshd / backup) with group_vars and a
+  site.yml - the industry structure. No duplicated code: roles copy scripts
+  straight from 06/07. Applied FOR REAL to a RHEL 9.8 server, twice:
+  second run changed=0 (idempotent). Captures 27/27b in `RHEL-Test/raw/`.
+- Fix found BY the idempotency test (affected the v1.4.0 baseline too): both
+  cron entries shared the name "abc backup", so Ansible's cron module rewrote
+  the same entry on every loop - only the incremental survived and runs were
+  never idempotent. Each entry now has a unique name; root's crontab shows
+  both full and inc, and re-runs report changed=0. Fixed in
+  `07-Automation-Monitoring/ansible/baseline.yml` and the new backup role.
+
 ## v1.4.0 - 2026-11-28
 
 - RHEL test: the whole project cloned fresh onto a real Red Hat Enterprise

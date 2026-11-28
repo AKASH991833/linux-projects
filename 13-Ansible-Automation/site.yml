@@ -1,0 +1,11 @@
+# site.yml - Apply the full ABC Technologies baseline with roles.
+# Industry layout: one role per concern, applied in order.
+# Run:  ansible-playbook -i inventory.ini site.yml
+- name: ABC Technologies baseline
+  hosts: servers
+  become: true
+  roles:
+    - common
+    - users
+    - sshd
+    - backup

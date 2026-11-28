@@ -44,6 +44,7 @@ screenshot captured from a real run.
 | [AWS-Test](AWS-Test/) | The whole project tested live on a real AWS EC2 server (free tier), raw outputs included |
 | [RHEL-Test](RHEL-Test/) | The whole project tested live on real Red Hat Enterprise Linux 9.8 (AWS free tier), raw outputs included |
 | [Distro-Test](Distro-Test/) | The portable scripts run across Rocky 9, AlmaLinux 9, CentOS Stream 9, Fedora and UBI 9, raw outputs included |
+| [13-Ansible-Automation](13-Ansible-Automation/) | The whole baseline as Ansible roles (common, users, sshd, backup) - applied for real on RHEL 9.8, idempotent |
 | [Network-Diagrams](Network-Diagrams/) | Lab architecture diagram |
 | [Screenshots](Screenshots/) | Index of every screenshot plus the raw text capture behind each one |
 | [Documentation](Documentation/) | Lab setup guide (2 VMs on an 8 GB laptop) |

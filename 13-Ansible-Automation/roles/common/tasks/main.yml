@@ -1,0 +1,26 @@
+# common: every ABC server starts here.
+- name: Install baseline packages
+  ansible.builtin.dnf:
+    name: "{{ baseline_packages }}"
+    state: present
+    update_cache: true
+
+- name: Start and enable firewalld
+  ansible.builtin.service:
+    name: firewalld
+    state: started
+    enabled: true
+
+- name: Allow only SSH and HTTP/HTTPS in the public zone
+  ansible.posix.firewalld:
+    service: "{{ item }}"
+    permanent: true
+    immediate: true
+    state: enabled
+  loop: [ssh, http, https]
+
+- name: Keep time with chrony
+  ansible.builtin.service:
+    name: chronyd
+    state: started
+    enabled: true
