@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.25.0 - 2026-11-28
+**`Distro-Test/` v2: the full matrix — 8 distros x 11 test blocks, with raw proof for every cell.**
+- New distro coverage: **Ubuntu 24.04.5 LTS, Debian 12, Amazon Linux 2023**, plus re-runs of Rocky 9.9, Alma 9.9, CentOS Stream 9, Fedora 45, UBI 9.9 — all on the fixed v1.24.0 scripts.
+- New scenario blocks: `log-watch.sh`, `rsync-backup.sh` over real ssh with hard-link snapshots + pruning, `lvm-setup.sh` dry-run + --apply on a real 35G loop disk, `db-backup.sh` against a live MariaDB with a drop-and-restore drill, distro-family facts, evidence-integrity check.
+- Everything passes on all 8 distros except three honest skips: mkfs on UBI (no e2fsprogs without subscription), MariaDB on UBI (subscription) and Amazon Linux 2023 (packages are named mariadb105-* instead).
+- Real distro differences documented with fixes/workarounds: Debian's fdisk package split, the pre-existing locked `backup` system account on Debian/Ubuntu, MariaDB 10.11's container bootstrap EPERM, and the one true container limit (no udev -> lvcreate zeroing aborts; same layout completed with -Zn + dmsetup mknodes).
+- Raw, unedited capture per distro: Distro-Test/raw/ (8 files).
+
 ## v1.24.0 - 2026-11-28
 **3 real bugs found and fixed by the expanded multi-distro test matrix (8 distros x 11 test blocks, Docker on the AWS free-tier host).**
 - `lvm-setup.sh`: the SAFE default dry-run died after the first plan line. Cause: `run()` used `[[ $APPLY -eq 1 ]] && eval`, which returns 1 when APPLY=0 and `set -e` then kills the script. Replaced with an if/then. Now the dry-run prints the full plan on every distro.

@@ -1,0 +1,312 @@
+# image: amazonlinux:2023
+# captured: 2026-11-28T13:55:40+00:00
+# how: docker run --rm --privileged on AWS EC2 t2.micro (Ubuntu 26.04 host, ap-south-1), repo mounted read-only, no systemd in a container
+
+Unable to find image 'amazonlinux:2023' locally
+2023: Pulling from library/amazonlinux
+88cafb2c9567: Pulling fs layer
+615bde61a5ee: Download complete
+88cafb2c9567: Download complete
+58101e067864: Download complete
+88cafb2c9567: Pull complete
+Digest: sha256:edd3297df7d444ab9a7896b763d5305d4bab57d2fb3943e831c1713b97d32d9d
+Status: Downloaded newer image for amazonlinux:2023
+# captured: 2026-11-28T13:55:48+00:00
+
+== os-release ==
+NAME="Amazon Linux"
+VERSION="2023"
+ID="amzn"
+ID_LIKE="fedora"
+VERSION_ID="2023"
+Linux 7.0.0-1006-aws
+
+== package manager detection ==
+package manager: dnf
+
+== install test prerequisites (one by one, failures recorded) ==
+pkg tar: OK
+pkg procps-ng: OK
+pkg e2fsprogs: OK
+pkg dosfstools: OK
+pkg util-linux: OK
+pkg hostname: OK
+pkg rsync: OK
+pkg openssh-server: OK
+pkg openssh-clients: OK
+pkg lvm2: OK
+pkg xfsprogs: OK
+pkg mariadb-server: FAIL (not available)
+pkg mariadb: FAIL (not available)
+pkg gzip: OK
+pkg findutils: OK
+pkg iproute: OK
+
+== 1. sys-health.sh ==
+================ SERVER HEALTH REPORT ================
+Host: 23b84b5133b8    Date: 2026-11-28 13:58:55 UTC
+
+-- System --
+Kernel:                      Linux 7.0.0-1006-aws
+Uptime:                      up 6 weeks, 8 hours, 9 minutes
+Load average:                0.96 0.89 0.80 (CPUs: 1)
+
+-- Memory --
+               total        used        free      shared  buff/cache   available
+Mem:           951Mi       379Mi       110Mi       2.0Mi       461Mi       436Mi
+Swap:          511Mi       230Mi       281Mi
+
+-- Disk usage (thresholds: warn 85%, crit 95%) --
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       6.7G  5.8G  874M  88% /etc/hosts
+  !! WARNING: /etc/hosts at 88%
+
+-- Top 5 processes by memory --
+    PID USER     %MEM %CPU COMMAND
+    365 root      0.3  0.0 bash
+    383 root      0.2  0.0 ps
+    384 root      0.2  0.0 head
+      1 root      0.1  0.0 bash
+
+-- Failed systemd services --
+(systemd not available here)
+
+-- Recent SSH failures (last 24h, if log is readable) --
+
+================ RESULT: ATTENTION ================
+
+# exit code: 1
+
+== 2. disk-image-practice.sh (real mkfs on an image file) ==
+== 1. Create a 512MB file to act as a disk ==
+-rw-r--r-- 1 root root 512M Nov 28 13:58 /root/practice-disk.img
+
+== 2. Partition it: 128MB EFI-style p1, rest as Linux p2 (GPT) ==
+Checking that no-one is using this disk right now ... OK
+
+Disk /root/practice-disk.img: 512 MiB, 536870912 bytes, 1048576 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+>>> Script header accepted.
+>>> Created a new GPT disklabel (GUID: 721AB8E5-D645-024E-93C7-01B87C7176E9).
+/root/practice-disk.img1: Created a new partition 1 of type 'EFI System' and of size 128 MiB.
+/root/practice-disk.img2: Created a new partition 2 of type 'Linux filesystem' and of size 383 MiB.
+/root/practice-disk.img3: Done.
+
+New situation:
+Disklabel type: gpt
+Disk identifier: 721AB8E5-D645-024E-93C7-01B87C7176E9
+
+Device                    Start     End Sectors  Size Type
+/root/practice-disk.img1   2048  264191  262144  128M EFI System
+/root/practice-disk.img2 264192 1048542  784351  383M Linux filesystem
+
+The partition table has been altered.
+Syncing disks.
+
+== 3. Read the partition table back ==
+Disk /root/practice-disk.img: 512 MiB, 536870912 bytes, 1048576 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: gpt
+Disk identifier: 721AB8E5-D645-024E-93C7-01B87C7176E9
+
+Device                    Start     End Sectors  Size Type
+/root/practice-disk.img1   2048  264191  262144  128M EFI System
+/root/practice-disk.img2 264192 1048542  784351  383M Linux filesystem
+
+== 4. Make filesystems on the partitions (offset trick, no root) ==
+Cannot initialize conversion from codepage 850 to ANSI_X3.4-1968: Invalid argument
+Cannot initialize conversion from ANSI_X3.4-1968 to codepage 850: Invalid argument
+Using internal CP850 conversion table
+p1.img: FAT filesystem created
+p2.img: ext4 filesystem created
+/repo/03-Storage-Management/scripts/disk-image-practice.sh: line 51: file: command not found
+
+# exit code: 127
+
+== 3. security-audit.sh ==
+=========== ABC TECHNOLOGIES SECURITY AUDIT ===========
+Host: 23b84b5133b8   2026-11-28 13:58:59
+
+1. SSH
+  [FAIL] PermitRootLogin is not 'no'
+  [PASS] password auth off (keys only)
+  [WARN] MaxAuthTries not limited
+  [WARN] X11Forwarding not disabled
+2. Firewall
+  [WARN] no firewalld/ufw found
+3. SELinux / AppArmor
+  [FAIL] SELinux is Disabled (want Enforcing)
+4. Accounts
+  [PASS] no empty passwords
+  [PASS] only root has UID 0
+  [WARN] PASS_MAX_DAYS is 99999 (want <= 90)
+5. SUID / world-writable sweep (top hits only)
+  SUID files on system: 8 (review unusual ones: find / -xdev -perm -4000)
+  [PASS] no world-writable files in /tmp and /var/tmp
+6. Updates
+  [PASS] no pending security updates
+7. Listening services
+  Open listeners:
+
+=================== SCORE: 45/100 (pass 5, warn 4, fail 2) ===================
+
+# exit code: 0
+
+== 4. user-onboard.sh + user-offboard.sh ==
+/repo/07-Automation-Monitoring/scripts/user-onboard.sh: line 34: openssl: command not found
+uid=1000(testuser) gid=1001(testuser) groups=1001(testuser),1000(it)
+Offboarding testuser ...
+  no live sessions
+  home archived to /backup/leaved-users/testuser_2026-11-28.tar.gz
+  account removed
+Done. Keep /backup/leaved-users/testuser_2026-11-28.tar.gz for 90 days, then delete per data policy.
+id: 'testuser': no such user
+
+# exit code: 1
+
+== 5. backup.sh full + inc, restore-drill.sh ==
+[2026-11-28 13:59:01] Starting FULL backup of: /etc /home
+tar: Removing leading `/' from member names
+tar: Removing leading `/' from hard link targets
+[2026-11-28 13:59:01] Full backup written: /backup/23b84b5133b8_full_2026-11-28_13-59.tar.gz (2.1M)
+[2026-11-28 13:59:01] Rotating backups older than 14 days
+[2026-11-28 13:59:01] Verifying archive integrity
+[2026-11-28 13:59:01] OK: /backup/23b84b5133b8_full_2026-11-28_13-59.tar.gz is readable. Done.
+[2026-11-28 13:59:01] Starting INCREMENTAL backup of: /etc /home
+tar: Removing leading `/' from member names
+tar: Removing leading `/' from hard link targets
+[2026-11-28 13:59:01] Incremental backup written: /backup/23b84b5133b8_inc_2026-11-28_13-59.tar.gz (12K)
+[2026-11-28 13:59:01] Rotating backups older than 14 days
+[2026-11-28 13:59:01] Verifying archive integrity
+[2026-11-28 13:59:01] OK: /backup/23b84b5133b8_inc_2026-11-28_13-59.tar.gz is readable. Done.
+[2026-11-28 13:59:01] Testing restore of: /backup/23b84b5133b8_inc_2026-11-28_13-59.tar.gz
+[2026-11-28 13:59:02] Step 1/4: checking archive integrity
+[2026-11-28 13:59:02] Step 2/4: archive lists 1 files
+[2026-11-28 13:59:02] Step 3/4: extracting into /tmp/restore-drill/2026-11-28_13-59-01
+[2026-11-28 13:59:02] Extracted 1 files
+[2026-11-28 13:59:02] Step 4/4: readability spot-check
+[2026-11-28 13:59:02] DRILL PASSED: 1 files restored and readable from 23b84b5133b8_inc_2026-11-28_13-59.tar.gz
+[2026-11-28 13:59:02] Restore point is inside /tmp/restore-drill/2026-11-28_13-59-01 - delete it after review.
+
+# exit code: 0
+
+== 6. log-watch.sh 60 ==
+Log watch - last 60 min (since 2026-11-28 12:59:02)
+No errors found.
+
+# exit code: 0
+
+== 7. rsync-backup.sh - real snapshot over ssh to localhost (localhost plays Server-02) ==
+[2026-11-28 13:59:02] Finding previous snapshot for hard-link reference
+Warning: Permanently added 'localhost' (ED25519) to the list of known hosts.
+[2026-11-28 13:59:02] Syncing /srv/company-data/ -> backup@localhost:/home/backup/snapshots/2026-11-28
+created 2 directories for /home/backup/snapshots/2026-11-28
+.d...p..... ./
+<f+++++++++ invoice-101.txt
+<f+++++++++ payroll.txt
+[2026-11-28 13:59:03] Pruning old snapshots (keeping last 7)
+[2026-11-28 13:59:03] Done.
+
+# exit code: 0
+-- second run (exercises --link-dest against the previous snapshot) --
+[2026-11-28 13:59:04] Finding previous snapshot for hard-link reference
+[2026-11-28 13:59:04] Linking unchanged files against /home/backup/snapshots/2026-11-28/
+[2026-11-28 13:59:04] Syncing /srv/company-data/ -> backup@localhost:/home/backup/snapshots/2026-11-28
+.d..t...... ./
+<f+++++++++ invoice-102.txt
+[2026-11-28 13:59:04] Pruning old snapshots (keeping last 7)
+[2026-11-28 13:59:04] Done.
+
+# exit code: 0
+-- snapshots on Server-02 (localhost) --
+/home/backup/snapshots:
+total 4
+drwxr-xr-x 2 backup backup 4096 Nov 28 13:59 2026-11-28
+
+/home/backup/snapshots/2026-11-28:
+total 12
+-rw-r--r-- 1 backup backup 23 Nov 28 13:59 invoice-101.txt
+-rw-r--r-- 1 backup backup 23 Nov 28 13:59 invoice-102.txt
+-rw-r--r-- 1 backup backup 17 Nov 28 13:59 payroll.txt
+
+== 8. lvm-setup.sh --apply on a real loop disk (35G sparse file -> 10G+20G LVs) ==
+loop disk: /dev/loop4 (35G sparse file)
+-- plan first: the script's safe dry-run (no --apply) --
+LVM plan for /dev/loop4 (run with --apply to execute):
++ pvcreate /dev/loop4
++ vgcreate vg_data /dev/loop4
++ lvcreate -L 10G -n lv_shared vg_data
++ lvcreate -L 20G -n lv_backup vg_data
++ mkfs.xfs /dev/vg_data/lv_shared
++ mkfs.xfs /dev/vg_data/lv_backup
++ mkdir -p /srv/company-data /backup
++ mount /dev/vg_data/lv_shared /srv/company-data
++ mount /dev/vg_data/lv_backup /backup
+
+Then add to /etc/fstab (use UUIDs from blkid):
+  /dev/vg_data/lv_shared  /srv/company-data  xfs  defaults  0 0
+  /dev/vg_data/lv_backup  /backup            xfs  defaults  0 0
+(dry run only - nothing changed)
+
+# exit code: 0
+-- now for real: --apply --
+LVM plan for /dev/loop4 (run with --apply to execute):
++ pvcreate /dev/loop4
+  Physical volume "/dev/loop4" successfully created.
++ vgcreate vg_data /dev/loop4
+  Volume group "vg_data" successfully created
++ lvcreate -L 10G -n lv_shared vg_data
+  /dev/vg_data/lv_shared: not found: device not cleared
+  Aborting. Failed to wipe start of new LV.
+
+# exit code: 5
+-- CONTAINER LIMIT (all distros, verified): without udev, lvcreate cannot zero the new LV -
+-- it needs the LV device node mid-command and nothing creates it (no config key disables this).
+-- On any real server udev handles this and the script runs verbatim. Proving the SAME layout
+-- with the two container accommodations: -Zn (skip zeroing) + dmsetup mknodes (make nodes): --
+  Logical volume "lv_shared" created.
+  Logical volume "lv_backup" created.
+realtime =none                   extsz=4096   blocks=0, rtextents=0
+Discarding blocks...Done.
+realtime =none                   extsz=4096   blocks=0, rtextents=0
+Discarding blocks...Done.
+-- resulting layout --
+NAME                MAJ:MIN RM SIZE RO TYPE MOUNTPOINTS
+loop4                 7:4    0  35G  0 loop 
+|-vg_data-lv_shared 252:0    0  10G  0 lvm  /srv/company-data
+`-vg_data-lv_backup 252:1    0  20G  0 lvm  /backup
+Filesystem                     Size  Used Avail Use% Mounted on
+/dev/mapper/vg_data-lv_shared   10G  104M  9.9G   2% /srv/company-data
+/dev/mapper/vg_data-lv_backup   20G  175M   20G   1% /backup
+-- cleanup --
+  0 logical volume(s) in volume group "vg_data" now active
+  Logical volume "lv_shared" successfully removed.
+  Logical volume "lv_backup" successfully removed.
+  Volume group "vg_data" successfully removed
+  Labels on physical volume "/dev/loop4" successfully wiped.
+cleanup done
+
+== 9. db-backup.sh against a real MariaDB (live server, real table, backup AND restore) ==
+SKIP: mariadb-server not available on this image
+
+== 10. distro-family facts (what a sysadmin must translate per distro) ==
+os ID: amzn 2023
+package manager: dnf
+sestatus: /usr/sbin/sestatus
+getenforce: /usr/sbin/getenforce
+systemctl: /usr/bin/systemctl
+hostnamectl: /usr/bin/hostnamectl
+selinux config present: /etc/selinux/config
+
+== 11. repo integrity: check-evidence-refs.sh ==
+raw captures on disk: 65
+all referenced evidence files exist
+
+# exit code: 0
+
+== suite finished: 2026-11-28T13:59:06+00:00 ==

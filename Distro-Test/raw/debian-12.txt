@@ -1,0 +1,328 @@
+# image: debian:12
+# captured: 2026-11-28T14:10:31+00:00
+# how: docker run --rm --privileged on AWS EC2 t2.micro (Ubuntu 26.04 host, ap-south-1), repo mounted read-only, no systemd in a container
+
+# captured: 2026-11-28T14:10:31+00:00
+
+== os-release ==
+PRETTY_NAME="Debian GNU/Linux 12 (bookworm)"
+NAME="Debian GNU/Linux"
+VERSION_ID="12"
+VERSION="12 (bookworm)"
+VERSION_CODENAME=bookworm
+Linux 7.0.0-1006-aws
+
+== package manager detection ==
+package manager: apt
+
+== install test prerequisites (one by one, failures recorded) ==
+pkg tar: OK
+pkg procps: OK
+pkg e2fsprogs: OK
+pkg dosfstools: OK
+pkg util-linux: OK
+pkg fdisk: OK
+pkg hostname: OK
+pkg rsync: OK
+pkg openssh-server: OK
+pkg openssh-client: OK
+pkg lvm2: OK
+pkg xfsprogs: OK
+pkg mariadb-server: OK
+pkg mariadb-client: OK
+pkg gzip: OK
+pkg findutils: OK
+pkg iproute2: OK
+
+== 1. sys-health.sh ==
+================ SERVER HEALTH REPORT ================
+Host: 32fb6e0e06c3    Date: 2026-11-28 14:11:15 UTC
+
+-- System --
+Kernel:                      Linux 7.0.0-1006-aws
+Uptime:                      up 6 weeks, 8 hours, 21 minutes
+Load average:                1.00 0.92 0.85 (CPUs: 1)
+
+-- Memory --
+               total        used        free      shared  buff/cache   available
+Mem:           951Mi       426Mi       145Mi       1.7Mi       514Mi       525Mi
+Swap:          511Mi       293Mi       218Mi
+
+-- Disk usage (thresholds: warn 85%, crit 95%) --
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       6.7G  5.6G  1.1G  84% /etc/hosts
+
+-- Top 5 processes by memory --
+    PID USER     %MEM %CPU COMMAND
+   5060 root      0.4  0.0 ps
+   5042 root      0.3  0.0 bash
+      1 root      0.3  0.0 bash
+   5061 root      0.1  0.0 head
+
+-- Failed systemd services --
+(systemd not available here)
+
+-- Recent SSH failures (last 24h, if log is readable) --
+
+================ RESULT: OK ================
+
+# exit code: 0
+
+== 2. disk-image-practice.sh (real mkfs on an image file) ==
+== 1. Create a 512MB file to act as a disk ==
+-rw-r--r-- 1 root root 512M Nov 28 14:11 /root/practice-disk.img
+
+== 2. Partition it: 128MB EFI-style p1, rest as Linux p2 (GPT) ==
+Checking that no-one is using this disk right now ... OK
+
+Disk /root/practice-disk.img: 512 MiB, 536870912 bytes, 1048576 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+>>> Script header accepted.
+>>> Created a new GPT disklabel (GUID: DEA7C875-A43E-AF49-9742-B746BA674945).
+/root/practice-disk.img1: Created a new partition 1 of type 'EFI System' and of size 128 MiB.
+/root/practice-disk.img2: Created a new partition 2 of type 'Linux filesystem' and of size 382 MiB.
+/root/practice-disk.img3: Done.
+
+New situation:
+Disklabel type: gpt
+Disk identifier: DEA7C875-A43E-AF49-9742-B746BA674945
+
+Device                    Start     End Sectors  Size Type
+/root/practice-disk.img1   2048  264191  262144  128M EFI System
+/root/practice-disk.img2 264192 1046527  782336  382M Linux filesystem
+
+The partition table has been altered.
+Syncing disks.
+
+== 3. Read the partition table back ==
+Disk /root/practice-disk.img: 512 MiB, 536870912 bytes, 1048576 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: gpt
+Disk identifier: DEA7C875-A43E-AF49-9742-B746BA674945
+
+Device                    Start     End Sectors  Size Type
+/root/practice-disk.img1   2048  264191  262144  128M EFI System
+/root/practice-disk.img2 264192 1046527  782336  382M Linux filesystem
+
+== 4. Make filesystems on the partitions (offset trick, no root) ==
+p1.img: FAT filesystem created
+p2.img: ext4 filesystem created
+/repo/03-Storage-Management/scripts/disk-image-practice.sh: line 51: file: command not found
+
+# exit code: 127
+
+== 3. security-audit.sh ==
+=========== ABC TECHNOLOGIES SECURITY AUDIT ===========
+Host: 32fb6e0e06c3   2026-11-28 14:11:18
+
+1. SSH
+  [FAIL] PermitRootLogin is not 'no'
+  [WARN] PasswordAuthentication not 'no' (ok during migration)
+  [WARN] MaxAuthTries not limited
+  [WARN] X11Forwarding not disabled
+2. Firewall
+  [WARN] no firewalld/ufw found
+3. SELinux / AppArmor
+  [WARN] no MAC system detected
+4. Accounts
+  [PASS] no empty passwords
+  [PASS] only root has UID 0
+  [WARN] PASS_MAX_DAYS is 99999 (want <= 90)
+5. SUID / world-writable sweep (top hits only)
+  SUID files on system: 11 (review unusual ones: find / -xdev -perm -4000)
+  [PASS] no world-writable files in /tmp and /var/tmp
+6. Updates
+  [WARN] 5 package(s) upgradable
+7. Listening services
+  Open listeners:
+
+=================== SCORE: 27/100 (pass 3, warn 7, fail 1) ===================
+
+# exit code: 0
+
+== 4. user-onboard.sh + user-offboard.sh ==
+sudo is not installed here (minimal container?). Skipping sudo grant.
+----------------------------------------
+User created : testuser (Test User)
+Department   : it (group: it)
+First password (expires at first login): 7WZSgyVGuKiMDBe3
+----------------------------------------
+Hand the first password to the employee in person or by phone, never by chat.
+uid=1000(testuser) gid=1001(testuser) groups=1001(testuser),1000(it)
+Offboarding testuser ...
+  no live sessions
+  home archived to /backup/leaved-users/testuser_2026-11-28.tar.gz
+userdel: testuser mail spool (/var/mail/testuser) not found
+  account removed
+Done. Keep /backup/leaved-users/testuser_2026-11-28.tar.gz for 90 days, then delete per data policy.
+id: 'testuser': no such user
+
+# exit code: 1
+
+== 5. backup.sh full + inc, restore-drill.sh ==
+[2026-11-28 14:11:20] Starting FULL backup of: /etc /home
+tar: Removing leading `/' from member names
+tar: Removing leading `/' from hard link targets
+[2026-11-28 14:11:20] Full backup written: /backup/32fb6e0e06c3_full_2026-11-28_14-11.tar.gz (344K)
+[2026-11-28 14:11:20] Rotating backups older than 14 days
+[2026-11-28 14:11:20] Verifying archive integrity
+[2026-11-28 14:11:20] OK: /backup/32fb6e0e06c3_full_2026-11-28_14-11.tar.gz is readable. Done.
+[2026-11-28 14:11:20] Starting INCREMENTAL backup of: /etc /home
+tar: Removing leading `/' from member names
+tar: Removing leading `/' from hard link targets
+[2026-11-28 14:11:20] Incremental backup written: /backup/32fb6e0e06c3_inc_2026-11-28_14-11.tar.gz (8.0K)
+[2026-11-28 14:11:20] Rotating backups older than 14 days
+[2026-11-28 14:11:20] Verifying archive integrity
+[2026-11-28 14:11:20] OK: /backup/32fb6e0e06c3_inc_2026-11-28_14-11.tar.gz is readable. Done.
+[2026-11-28 14:11:20] Testing restore of: /backup/32fb6e0e06c3_inc_2026-11-28_14-11.tar.gz
+[2026-11-28 14:11:20] Step 1/4: checking archive integrity
+[2026-11-28 14:11:20] Step 2/4: archive lists 1 files
+[2026-11-28 14:11:20] Step 3/4: extracting into /tmp/restore-drill/2026-11-28_14-11-20
+[2026-11-28 14:11:20] Extracted 1 files
+[2026-11-28 14:11:20] Step 4/4: readability spot-check
+[2026-11-28 14:11:20] DRILL PASSED: 1 files restored and readable from 32fb6e0e06c3_inc_2026-11-28_14-11.tar.gz
+[2026-11-28 14:11:20] Restore point is inside /tmp/restore-drill/2026-11-28_14-11-20 - delete it after review.
+
+# exit code: 0
+
+== 6. log-watch.sh 60 ==
+Log watch - last 60 min (since 2026-11-28 13:11:20)
+No errors found.
+
+# exit code: 0
+
+== 7. rsync-backup.sh - real snapshot over ssh to localhost (localhost plays Server-02) ==
+NOTE: 'backup' already exists here as a locked system account: backup:x:34:34:backup:/var/backups:/usr/sbin/nologin
+-- real-world translation an admin must do on Debian-family images: usable shell, real home, unlocked key login --
+[2026-11-28 14:11:20] Finding previous snapshot for hard-link reference
+Warning: Permanently added 'localhost' (ED25519) to the list of known hosts.
+[2026-11-28 14:11:21] Syncing /srv/company-data/ -> backup@localhost:/home/backup/snapshots/2026-11-28
+created 2 directories for /home/backup/snapshots/2026-11-28
+.d..t...... ./
+<f+++++++++ invoice-101.txt
+<f+++++++++ payroll.txt
+[2026-11-28 14:11:21] Pruning old snapshots (keeping last 7)
+[2026-11-28 14:11:21] Done.
+
+# exit code: 0
+-- second run (exercises --link-dest against the previous snapshot) --
+[2026-11-28 14:11:22] Finding previous snapshot for hard-link reference
+[2026-11-28 14:11:23] Linking unchanged files against /home/backup/snapshots/2026-11-28/
+[2026-11-28 14:11:23] Syncing /srv/company-data/ -> backup@localhost:/home/backup/snapshots/2026-11-28
+.d..t...... ./
+<f+++++++++ invoice-102.txt
+[2026-11-28 14:11:23] Pruning old snapshots (keeping last 7)
+[2026-11-28 14:11:23] Done.
+
+# exit code: 0
+-- snapshots on Server-02 (localhost) --
+/home/backup/snapshots:
+total 4
+drwxr-xr-x 2 backup backup 4096 Nov 28 14:11 2026-11-28
+
+/home/backup/snapshots/2026-11-28:
+total 12
+-rw-r--r-- 1 backup backup 23 Nov 28 14:11 invoice-101.txt
+-rw-r--r-- 1 backup backup 23 Nov 28 14:11 invoice-102.txt
+-rw-r--r-- 1 backup backup 17 Nov 28 14:11 payroll.txt
+
+== 8. lvm-setup.sh --apply on a real loop disk (35G sparse file -> 10G+20G LVs) ==
+loop disk: /dev/loop4 (35G sparse file)
+-- plan first: the script's safe dry-run (no --apply) --
+LVM plan for /dev/loop4 (run with --apply to execute):
++ pvcreate /dev/loop4
++ vgcreate vg_data /dev/loop4
++ lvcreate -L 10G -n lv_shared vg_data
++ lvcreate -L 20G -n lv_backup vg_data
++ mkfs.xfs /dev/vg_data/lv_shared
++ mkfs.xfs /dev/vg_data/lv_backup
++ mkdir -p /srv/company-data /backup
++ mount /dev/vg_data/lv_shared /srv/company-data
++ mount /dev/vg_data/lv_backup /backup
+
+Then add to /etc/fstab (use UUIDs from blkid):
+  /dev/vg_data/lv_shared  /srv/company-data  xfs  defaults  0 0
+  /dev/vg_data/lv_backup  /backup            xfs  defaults  0 0
+(dry run only - nothing changed)
+
+# exit code: 0
+-- now for real: --apply --
+LVM plan for /dev/loop4 (run with --apply to execute):
++ pvcreate /dev/loop4
+  Physical volume "/dev/loop4" successfully created.
++ vgcreate vg_data /dev/loop4
+  Volume group "vg_data" successfully created
++ lvcreate -L 10G -n lv_shared vg_data
+  /dev/vg_data/lv_shared: not found: device not cleared
+  Aborting. Failed to wipe start of new LV.
+
+# exit code: 5
+-- CONTAINER LIMIT (all distros, verified): without udev, lvcreate cannot zero the new LV -
+-- it needs the LV device node mid-command and nothing creates it (no config key disables this).
+-- On any real server udev handles this and the script runs verbatim. Proving the SAME layout
+-- with the two container accommodations: -Zn (skip zeroing) + dmsetup mknodes (make nodes): --
+  Logical volume "lv_shared" created.
+  Logical volume "lv_backup" created.
+realtime =none                   extsz=4096   blocks=0, rtextents=0
+Discarding blocks...Done.
+realtime =none                   extsz=4096   blocks=0, rtextents=0
+Discarding blocks...Done.
+-- resulting layout --
+NAME                MAJ:MIN RM SIZE RO TYPE MOUNTPOINTS
+loop4                 7:4    0  35G  0 loop 
+|-vg_data-lv_shared 252:0    0  10G  0 lvm  /srv/company-data
+`-vg_data-lv_backup 252:1    0  20G  0 lvm  /backup
+Filesystem                     Size  Used Avail Use% Mounted on
+/dev/mapper/vg_data-lv_shared   10G  104M  9.9G   2% /srv/company-data
+/dev/mapper/vg_data-lv_backup   20G  175M   20G   1% /backup
+-- cleanup --
+  0 logical volume(s) in volume group "vg_data" now active
+  Logical volume "lv_shared" successfully removed.
+  Logical volume "lv_backup" successfully removed.
+  Volume group "vg_data" successfully removed
+  Labels on physical volume "/dev/loop4" successfully wiped.
+cleanup done
+
+== 9. db-backup.sh against a real MariaDB (live server, real table, backup AND restore) ==
+mysqld is alive
+rows_in_orders
+3
+-- run the repo script EXACTLY as shipped --
+dump written: /srv/backups/db/shopdb-2026-11-28.sql.gz (4.0K)
+
+# exit code: 0
+total 12
+drwxr-xr-x 2 root root 4096 Nov 28 14:11 .
+drwxr-xr-x 3 root root 4096 Nov 28 14:11 ..
+-rw-r--r-- 1 root root  859 Nov 28 14:11 shopdb-2026-11-28.sql.gz
+gzip integrity: OK
+/*M!999999\- enable the sandbox mode */ 
+-- MariaDB dump 10.19  Distrib 10.11.19-MariaDB, for debian-linux-gnu (x86_64)
+--
+-- Host: localhost    Database: shopdb
+-- ------------------------------------------------------
+-- Server version	10.11.19-MariaDB-0+deb12u1
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+-- restore drill: drop the database, restore from the dump, count rows --
+rows_after_restore
+3
+
+== 10. distro-family facts (what a sysadmin must translate per distro) ==
+os ID: debian 12
+package manager: apt
+systemctl: /usr/bin/systemctl
+hostnamectl: /usr/bin/hostnamectl
+
+== 11. repo integrity: check-evidence-refs.sh ==
+raw captures on disk: 65
+all referenced evidence files exist
+
+# exit code: 0
+
+== suite finished: 2026-11-28T14:11:28+00:00 ==
