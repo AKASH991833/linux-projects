@@ -1,0 +1,11 @@
+# cmd: SELinux again - tunnel channel to port 389 blocked, module bumped to 1.2
+# captured: 2026-11-28T05:41:17+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 (t2.micro, 1GB) | Red Hat Enterprise Linux release 9.8 (Plow)
+
+type=AVC msg=audit(1795844416.606:422): avc:  denied  { name_connect } for  pid=3835 comm="ssh" dest=389 scontext=system_u:system_r:init_t:s0 tcontext=system_u:object_r:ldap_port_t:s0 tclass=tcp_socket permissive=0
+
+fix: logtunnel.te v1.2 adds: allow init_t ldap_port_t:tcp_socket name_connect;
+logtunnel
+Enforcing
+
+# exit code: 0

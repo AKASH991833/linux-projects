@@ -1,0 +1,16 @@
+[general]
+full_machine_name = ip-172-31-1-129.ap-south-1.compute.internal
+suite_spot_user_id = dirsrv
+suite_spot_group = dirsrv
+
+[slapd]
+instance_name = abc
+port = 389
+root_dn = cn=Directory Manager
+root_password = <lab-password-not-in-repo>
+self_sign_cert = True
+
+[backend-userroot]
+suffix = dc=abc,dc=local
+create_suffix_entry = True
+require_index = False

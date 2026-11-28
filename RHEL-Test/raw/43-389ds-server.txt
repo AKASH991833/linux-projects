@@ -1,0 +1,22 @@
+# cmd: 389ds directory server (RHEL 9 has no openldap-servers; FreeIPA needs 2GB+ RAM)
+# captured: 2026-11-28T05:41:17+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 (t2.micro, 1GB) | Red Hat Enterprise Linux release 9.8 (Plow)
+
+389-ds-base-2.9.0-5.el9_9.x86_64
+active
+
+--- users + groups in dc=abc,dc=local:
+dn: uid=akash.dev,ou=people,dc=abc,dc=local
+uid: akash.dev
+uidNumber: 10001
+dn: uid=intern.one,ou=people,dc=abc,dc=local
+uid: intern.one
+uidNumber: 10002
+# requesting: memberUid 
+memberUid: akash.dev
+memberUid: intern.one
+
+--- user bind auth works:
+dn: uid=akash.dev,ou=people,dc=abc,dc=local
+
+# exit code: 0

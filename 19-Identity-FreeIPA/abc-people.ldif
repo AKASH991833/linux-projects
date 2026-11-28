@@ -1,0 +1,45 @@
+dn: ou=people,dc=abc,dc=local
+objectClass: organizationalUnit
+ou: people
+
+dn: ou=groups,dc=abc,dc=local
+objectClass: organizationalUnit
+ou: groups
+
+dn: uid=akash.dev,ou=people,dc=abc,dc=local
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: akash.dev
+cn: Akash Dev
+sn: Dev
+givenName: Akash
+mail: akash.dev@abc.local
+uidNumber: 10001
+gidNumber: 10001
+homeDirectory: /home/akash.dev
+loginShell: /bin/bash
+userPassword: <set-at-deploy>
+
+dn: uid=intern.one,ou=people,dc=abc,dc=local
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: intern.one
+cn: Intern One
+sn: One
+uidNumber: 10002
+gidNumber: 10002
+homeDirectory: /home/intern.one
+loginShell: /bin/bash
+
+dn: cn=admins,ou=groups,dc=abc,dc=local
+objectClass: posixGroup
+cn: admins
+gidNumber: 10001
+memberUid: akash.dev
+
+dn: cn=devs,ou=groups,dc=abc,dc=local
+objectClass: posixGroup
+cn: devs
+gidNumber: 10002
+memberUid: akash.dev
+memberUid: intern.one

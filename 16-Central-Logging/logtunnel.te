@@ -1,4 +1,4 @@
-module logtunnel 1.1;
+module logtunnel 1.2;
 
 require {
     type init_t;
@@ -6,12 +6,13 @@ require {
     type ssh_home_t;
     type ssh_port_t;
     type rsh_port_t;
+    type ldap_port_t;
     class file { execute execute_no_trans open read map append create write rename };
     class dir { add_name remove_name write };
     class tcp_socket name_connect;
 }
 
-# log-tunnel/ha-tunnel services: systemd (init_t) runs the ssh client binary
+# log-tunnel/ha-tunnel/ldap-tunnel services: systemd (init_t) runs the ssh client
 allow init_t ssh_exec_t:file { execute execute_no_trans open read map };
 # ssh writing/replacing known_hosts under /root/.ssh (temp file + rename)
 allow init_t ssh_home_t:dir { add_name remove_name write };
@@ -20,3 +21,5 @@ allow init_t ssh_home_t:file { append create open read write rename };
 allow init_t ssh_port_t:tcp_socket name_connect;
 # reverse-forward channel into local rsyslog (port 514)
 allow init_t rsh_port_t:tcp_socket name_connect;
+# reverse-forward channel into local 389ds LDAP (port 389)
+allow init_t ldap_port_t:tcp_socket name_connect;

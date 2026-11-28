@@ -136,3 +136,11 @@ First release: the full ABC Technologies production lab.
 - Dedup and retention shown for real: second backup stored only 1.6 KiB new; forget --keep-daily 7 --keep-weekly 4 --prune applied.
 - `abc-backup.sh` (backup + offsite copy + retention + check) and a full RUNBOOK.md for rebuilding from only the offsite repo on a fresh machine.
 - Raw evidence: RHEL-Test/raw/40..42.
+
+## v1.11.0 — 2026-11-28
+**NEW: `19-Identity-FreeIPA/` — centralized identity with 389ds LDAP on RHEL 9.8 and SSSD auth from the Ubuntu VM.**
+- Real cross-machine identity: the Ubuntu VM resolves `id akash.dev` (uid 10001, groups admins+devs) from the RHEL-hosted 389ds directory, through a reverse SSH tunnel (SG read-only). User bind auth verified with ldapwhoami.
+- Honest scoping: FreeIPA needs 2GB+ RAM (practice VM has 1GB), so this runs 389-ds — the directory FreeIPA is built on — with a README mapping each piece to its FreeIPA equivalent. RHEL 9 note: openldap-servers removed, 389-ds is the supported server.
+- SELinux finding #8 grows: tunnel channel to port 389 (ldap_port_t) denied; custom module bumped to v1.2. SELinux stays Enforcing.
+- Lab passwords redacted in repo copies; set at deploy time.
+- Raw evidence: RHEL-Test/raw/43..45.

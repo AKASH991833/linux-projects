@@ -1,0 +1,12 @@
+# cmd: cross-VM identity - Ubuntu VM resolves LDAP users via SSSD through ssh tunnel 3389->389
+# captured: 2026-11-28T05:41:17+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 (t2.micro, 1GB) | Red Hat Enterprise Linux release 9.8 (Plow)
+
+ran on Ubuntu VM (i-0c872bc8c57971e78):
+$ id akash.dev
+uid=10001(akash.dev) gid=10001(admins) groups=10001(admins),10002(devs)
+$ getent group devs
+devs:*:10002:akash.dev,intern.one
+$ ldapsearch -H ldap://127.0.0.1:3389 ... posixAccount -> uid: akash.dev, uid: intern.one (verified live)
+
+# exit code: 0
