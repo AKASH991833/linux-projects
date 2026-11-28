@@ -150,3 +150,8 @@ First release: the full ABC Technologies production lab.
 - Pipeline: ShellCheck (warning+) on all 12 scripts, ansible syntax checks on both playbooks (with ansible.posix from requirements.yml), and an evidence-integrity check that every RHEL-Test/raw file referenced in docs actually exists.
 - Tested locally first; the first run caught and this commit fixes three real script bugs: unused SKEL_DIR in user-onboard.sh (now used via useradd -k), eval misuse in run-all-tests.sh, and a $? bug that recorded echo's exit code instead of the tested command's.
 - Local run output captured in 20-CI/local-ci-run.txt.
+
+## v1.13.0 — 2026-11-28
+**NEW: `21-Architecture/` — the whole system on one page + master runbook. (Original 9-item roadmap COMPLETE.)**
+- ARCHITECTURE.md: ASCII + mermaid diagrams of both VMs and every flow (web console, metrics, logs, HA traffic, backups, identity, CI), a data-flow table, and the design decisions with reasons (tunnels vs SG, 389ds vs FreeIPA, SELinux Enforcing, provisioned-not-clicked, stop-when-idle).
+- RUNBOOK.md: verified operating procedures — start/stop the RHEL VM, what auto-starts after boot, 30-second verify commands per section, disaster paths (full VM loss -> restic offsite + Ansible roles; backend loss -> automatic; tunnel/Grafana known issues), and the SELinux-first troubleshooting rule.
