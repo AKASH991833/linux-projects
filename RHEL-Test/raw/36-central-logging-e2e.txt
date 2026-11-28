@@ -1,0 +1,23 @@
+# cmd: END-TO-END proof - Ubuntu VM (i-0c872bc8c57971e78, ip-172-31-10-168) logs landing on this RHEL collector
+# captured: 2026-11-28T05:03:12+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 (t2.micro) | Red Hat Enterprise Linux release 9.8 (Plow)
+
+--- reverse tunnel up (Ubuntu sees 127.0.0.1:5514 -> this hosts 514):
+active
+
+--- live per-host per-program files:
+central-test.log
+kernel.log
+manualprobe.log
+rsyslogd.log
+sshd.log
+sshd-session.log
+sudo.log
+systemd.log
+systemd-logind.log
+
+--- proof lines:
+Nov 28 05:02:51 ip-172-31-10-168 sshd: final fake sshd via rsyslog 2026-11-28T05:02:51+00:00
+Nov 28 05:02:51 ip-172-31-10-168 systemd[1]: session-1408.scope: Deactivated successfully.
+
+# exit code: 0

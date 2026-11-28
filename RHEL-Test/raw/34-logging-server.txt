@@ -1,0 +1,32 @@
+# cmd: rsyslog central server + persistent journald + logrotate (config + state)
+# captured: 2026-11-28T05:03:12+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 (t2.micro) | Red Hat Enterprise Linux release 9.8 (Plow)
+
+module(load="imtcp")
+
+template(name="RemoteHostFile" type="string"
+         string="/var/log/remote/%HOSTNAME%/%PROGRAMNAME%.log")
+
+ruleset(name="remote") {
+    action(type="omfile" dynaFile="RemoteHostFile")
+    stop
+}
+input(type="imtcp" port="514" ruleset="remote")
+
+Storage=persistent
+drwxr-sr-x+ 2 root systemd-journal 6 Nov 28 04:57 /var/log/journal
+
+/var/log/remote/*/*.log {
+    daily
+    rotate 14
+    compress
+    missingok
+    notifempty
+    sharedscripts
+    postrotate
+        /usr/bin/systemctl reload rsyslog > /dev/null 2>&1 || true
+    endscript
+}
+
+LISTEN 0      25           0.0.0.0:514       0.0.0.0:*   
+# exit code: 0

@@ -112,3 +112,11 @@ First release: the full ABC Technologies production lab.
 - Verified live: both scrape targets `up`, PromQL queries return real data, Grafana datasource-proxy query returns live node_load1, dashboard present via the search API.
 - Raw evidence: RHEL-Test/raw/31..33.
 - **Finding #7:** changing a provisioned Grafana datasource's uid breaks provisioning on restart (Grafana 13 stops serving). Pinned uid from day one + documented the grafana.db reset recovery.
+
+## v1.8.0 — 2026-11-28
+**NEW: `16-Central-Logging/` — real two-host central logging: Ubuntu VM ships logs to the RHEL 9.8 collector.**
+- Collector: rsyslog imtcp on 514 with a dedicated ruleset writing per-host/per-program files under /var/log/remote/, plus persistent journald and a logrotate policy (daily, 14 rotations).
+- Sender: the Ubuntu practice VM forwards `*.*` over TCP with a disk-assisted queue. Its live kernel/systemd/sshd/sudo logs were verified landing on the RHEL box.
+- Transport: AWS security group can't be edited from the sandbox role, so a reverse SSH tunnel (dedicated keypair, systemd unit with Restart=always) carries syslog-over-TCP through port 22. Same payload, documented tradeoff.
+- **Finding #8 (SELinux deep-dive):** the tunnel failed with hidden (dontaudit) denials; found them in audit.log — init_t exec of ssh_exec_t, ssh_home_t writes, and name_connect to port 514 (typed rsh_port_t). Fixed with a small custom SELinux module (logtunnel.te) instead of permissive mode or a broad boolean. SELinux stays Enforcing.
+- Raw evidence: RHEL-Test/raw/34..36.

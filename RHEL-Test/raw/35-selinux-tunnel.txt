@@ -1,0 +1,37 @@
+# cmd: SELinux denials found by audit.log + custom module logtunnel (finding #8)
+# captured: 2026-11-28T05:03:12+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 (t2.micro) | Red Hat Enterprise Linux release 9.8 (Plow)
+
+denied  { add_name } for  pid=2890 comm="ssh" name="known_hosts" scontext=system_u:system_r:init_t:s0 tcontext=system_u:object_r:ssh_home_t:s
+denied  { create } for  pid=2890 comm="ssh" name="known_hosts" scontext=system_u:system_r:init_t:s0 tcontext=system_u:object_r:ssh_home_t:s
+denied  { map } for  pid=2890 comm="ssh" path="/usr/bin/ssh" dev="xvda4" ino=8390054 scontext=system_u:system_r:init_t:s0 tcontext=system_u:object_r:ssh_exec_t:s
+denied  { name_connect } for  pid=2890 comm="ssh" dest=22 scontext=system_u:system_r:init_t:s0 tcontext=system_u:object_r:ssh_port_t:s
+denied  { name_connect } for  pid=2890 comm="ssh" dest=514 scontext=system_u:system_r:init_t:s0 tcontext=system_u:object_r:rsh_port_t:s
+
+--- module source (logtunnel.te):
+module logtunnel 1.0;
+
+require {
+    type init_t;
+    type ssh_exec_t;
+    type ssh_home_t;
+    type ssh_port_t;
+    type rsh_port_t;
+    class file { execute execute_no_trans open read map append create };
+    class dir add_name;
+    class tcp_socket name_connect;
+}
+
+# log-tunnel.service: systemd (init_t) runs the ssh client binary
+allow init_t ssh_exec_t:file { execute execute_no_trans open read map };
+# ssh writing known_hosts under /root/.ssh
+allow init_t ssh_home_t:dir add_name;
+allow init_t ssh_home_t:file { append create open read };
+# outbound SSH to the log collector host (port 22)
+allow init_t ssh_port_t:tcp_socket name_connect;
+# reverse-forward channel into local rsyslog (port 514)
+allow init_t rsh_port_t:tcp_socket name_connect;
+
+logtunnel
+Enforcing
+# exit code: 0

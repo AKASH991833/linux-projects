@@ -1,0 +1,10 @@
+[Unit]
+Description=Reverse SSH tunnel: exposes local rsyslog 514 on the Ubuntu VM as 127.0.0.1:5514
+After=network-online.target
+Wants=network-online.target
+[Service]
+ExecStart=/usr/bin/ssh -N -T -o StrictHostKeyChecking=accept-new -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -o ExitOnForwardFailure=yes -i /root/.ssh/log-tunnel -R 5514:127.0.0.1:514 ubuntu@13.200.47.239
+Restart=always
+RestartSec=10
+[Install]
+WantedBy=multi-user.target

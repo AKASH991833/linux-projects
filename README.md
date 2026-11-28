@@ -47,6 +47,7 @@ screenshot captured from a real run.
 | [13-Ansible-Automation](13-Ansible-Automation/) | The whole baseline as Ansible roles (common, users, sshd, backup) - applied for real on RHEL 9.8, idempotent |
 | 14-CIS-Hardening/ | CIS scan + hardening loop on RHEL 9.8 (v1.6) |
 | 15-Monitoring/ | Prometheus + node_exporter + Grafana on RHEL 9.8 (v1.7) |
+| 16-Central-Logging/ | rsyslog collector + SSH tunnel + SELinux module (v1.8) |
 | [Network-Diagrams](Network-Diagrams/) | Lab architecture diagram |
 | [Screenshots](Screenshots/) | Index of every screenshot plus the raw text capture behind each one |
 | [Documentation](Documentation/) | Lab setup guide (2 VMs on an 8 GB laptop) |
