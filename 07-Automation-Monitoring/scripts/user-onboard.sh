@@ -27,7 +27,7 @@ fi
 getent group "$DEPT" >/dev/null || groupadd "$DEPT"
 
 # 2. Create the account locked, with department as secondary group.
-useradd --create-home --shell /bin/bash --comment "$FULL_NAME" \
+useradd --create-home --skel "$SKEL_DIR" --shell /bin/bash --comment "$FULL_NAME" \
         --groups "$DEPT" "$USER_NAME"
 
 # 3. Random first password, expired immediately so the user must reset it.

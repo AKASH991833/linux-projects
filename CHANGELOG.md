@@ -144,3 +144,9 @@ First release: the full ABC Technologies production lab.
 - SELinux finding #8 grows: tunnel channel to port 389 (ldap_port_t) denied; custom module bumped to v1.2. SELinux stays Enforcing.
 - Lab passwords redacted in repo copies; set at deploy time.
 - Raw evidence: RHEL-Test/raw/43..45.
+
+## v1.12.0 — 2026-11-28
+**NEW: `20-CI/` + `.github/workflows/ci.yml` — real CI for the repo.**
+- Pipeline: ShellCheck (warning+) on all 12 scripts, ansible syntax checks on both playbooks (with ansible.posix from requirements.yml), and an evidence-integrity check that every RHEL-Test/raw file referenced in docs actually exists.
+- Tested locally first; the first run caught and this commit fixes three real script bugs: unused SKEL_DIR in user-onboard.sh (now used via useradd -k), eval misuse in run-all-tests.sh, and a $? bug that recorded echo's exit code instead of the tested command's.
+- Local run output captured in 20-CI/local-ci-run.txt.

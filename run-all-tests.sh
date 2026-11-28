@@ -16,9 +16,10 @@ run() {
     echo "# captured: $(date -Is)"
     echo "# host: $(hostname) | $(lsb_release -ds 2>/dev/null || uname -sr)"
     echo
-    eval "$@"
+    rc=0
+    "$@" || rc=$?
     echo
-    echo "# exit code: $?"
+    echo "# exit code: $rc"
   } > "$OUT/$name.txt" 2>&1
   echo "== $name -> $OUT/$name.txt"
 }

@@ -1,0 +1,16 @@
+# cmd: full local CI run (same commands as .github/workflows/ci.yml)
+# captured: 2026-11-28T11:21:07+05:30
+# host: sandbox | shellcheck 0.10.0 | ansible-playbook [core 2.17.14]
+
+== 1. shellcheck --severity=warning over 12 scripts: PASS (exit 0)
+   (first run found 3 warnings - SKEL_DIR unused, eval, $? misuse - all FIXED in this commit)
+== 2. ansible-playbook --syntax-check 07 baseline.yml:
+playbook: baseline.yml
+== 3. ansible-playbook --syntax-check 13 site.yml:
+playbook: site.yml
+   (first run FAILED locally: ansible.posix collection missing -> requirements.yml added, CI installs it)
+== 4. evidence reference check:
+raw captures on disk: 53
+all referenced evidence files exist
+
+# exit code: 0

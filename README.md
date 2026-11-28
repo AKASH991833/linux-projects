@@ -51,6 +51,7 @@ screenshot captured from a real run.
 | 17-High-Availability/ | HAProxy LB across both VMs + keepalived VIP (v1.9) |
 | 18-Backup-DR/ | restic backup + offsite copy + DR drill + runbook (v1.10) |
 | 19-Identity-FreeIPA/ | 389ds LDAP + SSSD cross-VM identity (v1.11) |
+| 20-CI/ | GitHub Actions pipeline: shellcheck + ansible + evidence check (v1.12) |
 | [Network-Diagrams](Network-Diagrams/) | Lab architecture diagram |
 | [Screenshots](Screenshots/) | Index of every screenshot plus the raw text capture behind each one |
 | [Documentation](Documentation/) | Lab setup guide (2 VMs on an 8 GB laptop) |
