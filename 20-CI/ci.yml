@@ -1,0 +1,31 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint-and-syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install shellcheck
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq shellcheck
+
+      - name: ShellCheck all repo scripts (warning+)
+        run: find . -name "*.sh" -print0 | xargs -0 shellcheck --severity=warning --format=gcc
+
+      - name: Install ansible-core + required collections
+        run: |
+          pip install ansible-core
+          ansible-galaxy collection install -r 13-Ansible-Automation/requirements.yml
+
+      - name: Ansible syntax check (07 baseline)
+        run: cd 07-Automation-Monitoring/ansible && ansible-playbook --syntax-check baseline.yml
+
+      - name: Ansible syntax check (13 roles)
+        run: cd 13-Ansible-Automation && ansible-playbook --syntax-check site.yml
+
+      - name: Evidence files referenced in READMEs must exist
+        run: bash 20-CI/check-evidence-refs.sh
