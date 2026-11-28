@@ -156,6 +156,12 @@ First release: the full ABC Technologies production lab.
 - ARCHITECTURE.md: ASCII + mermaid diagrams of both VMs and every flow (web console, metrics, logs, HA traffic, backups, identity, CI), a data-flow table, and the design decisions with reasons (tunnels vs SG, 389ds vs FreeIPA, SELinux Enforcing, provisioned-not-clicked, stop-when-idle).
 - RUNBOOK.md: verified operating procedures — start/stop the RHEL VM, what auto-starts after boot, 30-second verify commands per section, disaster paths (full VM loss -> restic offsite + Ansible roles; backend loss -> automatic; tunnel/Grafana known issues), and the SELinux-first troubleshooting rule.
 
+## v1.17.0 - 2026-11-28
+**NEW: `23-Database-Replication/` - real cross-VM MariaDB master-replica + automated backup (list-2 item 3).**
+- Master on RHEL 9.8 (binlog ROW, GTID), replica on Ubuntu with read_only - replication rides a reverse SSH tunnel because the security group blocks 3306 (same pattern as logging/HA/LDAP).
+- Live proof (raw 49): insert on the master visible on the replica in 2s, Seconds_Behind_Master 0, app write to the replica refused by read_only. Backup proof (raw 50): nightly db-backup.timer + one manual run + restore into a scratch db with rows verified.
+- Two bugs found by testing, fixed and documented: silent SELinux dontaudit denial on the tunnel's 3306 connect (logtunnel module extended to v1.3, still Enforcing) and a duplicate-key first bring-up fixed by GTID slave_pos from zero (full binlog replay).
+
 ## v1.16.0 - 2026-11-28
 **NEW: alerting half of the monitoring stack (list-2 item 2) - `15-Monitoring/alerts/`.**
 - Alertmanager 0.27 installed and wired to Prometheus: 3 real rules (InstanceDown critical, DiskSpaceLow warning, HighMemoryPressure warning), one route to a local file receiver, `send_resolved` on. No paid service, no card: the receiver is a 20-line webhook that appends to /var/log/alerts/alerts.log; swapping in email/Slack later means editing only alertmanager.yml.

@@ -1,0 +1,21 @@
+# DB BACKUP + RESTORE: nightly timer + dump, then a real restore test
+# captured: 2026-11-28T07:03:12+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 (t2.micro) | Red Hat Enterprise Linux release 9.8 (Plow)
+
+== 1. backup timer armed (nightly 02:30 UTC) ==
+NEXT                        LEFT     LAST PASSED UNIT            ACTIVATES
+Sun 2026-11-29 02:30:00 UTC 19h left -    -      db-backup.timer db-backup.service
+
+
+== 2. one backup run just now ==
+total 4
+-rw-r--r--. 1 root root 871 Nov 28 07:02 shopdb-2026-11-28.sql.gz
+2
+
+== 3. restore test: restore into scratch db shopdb_restoretest and count rows ==
+id	name	price
+1	keyboard	1499.00
+2	mouse	799.50
+3	monitor	5999.00
+restore test PASSED, scratch db dropped
+# exit code: 0

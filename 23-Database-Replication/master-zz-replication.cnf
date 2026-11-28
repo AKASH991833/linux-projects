@@ -1,0 +1,6 @@
+[mysqld]
+server_id = 1
+log_bin = /var/lib/mysql/mysql-bin
+binlog_format = ROW
+innodb_buffer_pool_size = 64M
+bind-address = 127.0.0.1

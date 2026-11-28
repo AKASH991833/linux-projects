@@ -1,0 +1,5 @@
+[mysqld]
+server_id = 2
+read_only = 1
+innodb_buffer_pool_size = 64M
+bind-address = 127.0.0.1

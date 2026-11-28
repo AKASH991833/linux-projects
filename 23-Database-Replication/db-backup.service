@@ -1,0 +1,5 @@
+[Unit]
+Description=Nightly shopdb mariadb-dump
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/db-backup.sh

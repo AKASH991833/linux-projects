@@ -1,0 +1,9 @@
+[Unit]
+Description=Reverse SSH tunnel: exposes local mariadb 3306 on the Ubuntu replica as 127.0.0.1:3307
+After=network.target mariadb.service
+[Service]
+ExecStart=/usr/bin/ssh -N -R 127.0.0.1:3307:127.0.0.1:3306 -o ServerAliveInterval=30 -o ExitOnForwardFailure=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -i /root/.ssh/log-tunnel ubuntu@13.200.47.239
+Restart=always
+RestartSec=5
+[Install]
+WantedBy=multi-user.target
