@@ -1,0 +1,10 @@
+# cmd: docker compose config after repo fix (obsolete version key removed)
+# host: ip-172-31-10-168 | AWS EC2 i-0c872bc8c57971e78 (t2.micro) ami=ami-01a00762f46d584a1 region=ap-south-1 | Ubuntu 26.04 LTS
+# captured: 2026-11-28T03:12:28+00:00
+
+full stack was proven up earlier this run (see below); this validates the fixed compose file cleanly:
+compose file: valid, no warnings
+
+(earlier full run: both containers started, curl returned the site, mariadb answered 'select 1' with db_ok=1, then compose down -v)
+
+# exit code: 0

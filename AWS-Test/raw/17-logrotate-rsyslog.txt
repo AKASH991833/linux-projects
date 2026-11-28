@@ -1,0 +1,17 @@
+# cmd: logrotate -d on repo abc-tech.logrotate + rsyslogd -N1 on repo 50-abc.conf (installed under /etc/rsyslog.d)
+# host: ip-172-31-10-168 | AWS EC2 i-0c872bc8c57971e78 (t2.micro) ami=ami-01a00762f46d584a1 region=ap-south-1 | Ubuntu 26.04 LTS
+# captured: 2026-11-28T03:12:27+00:00
+
+--- logrotate -d (debug, changes nothing) ---
+reading config file /etc/logrotate.d/abc-tech
+rotating pattern: /var/log/abc-backup.log /var/log/abc-rsync.log /var/log/abc-app/*.log weekly empty log files are not rotated, (12 rotations), old logs are removed
+considering log /var/log/abc-backup.log
+considering log /var/log/abc-rsync.log
+considering log /var/log/abc-app/app.log
+  log does not need rotating (log has already been rotated)
+
+--- rsyslogd -N1 (config validation) ---
+rsyslogd: version 8.2512.0, config validation run (level 1), master config /etc/rsyslog.conf
+rsyslogd: End of config validation run. Bye.
+
+# exit code: 0

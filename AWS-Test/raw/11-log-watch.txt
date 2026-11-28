@@ -1,7 +1,3 @@
-# cmd: sudo bash linux-projects/07-Automation-Monitoring/scripts/log-watch.sh 120
-# host: ip-172-31-10-168 | AWS EC2 i-0c872bc8c57971e78 (t2.micro) ami=ami-01a00762f46d584a1 region=ap-south-1 | Ubuntu 26.04 LTS
-# captured: 2026-11-28 03:02 UTC (same run batch)
-
 Log watch - last 120 min (since 2026-11-28 01:02:51)
 == /var/log/syslog: matches in recent entries ==
 2026-11-28T01:20:19.469546+00:00 ip-172-31-10-168 amazon-ssm-agent.amazon-ssm-agent[215724]: 2026-11-28 01:20:19.4668 WARN EC2RoleProvider Failed to connect to Systems Manager with instance profile role credentials. Err: retrieved credentials failed to report to ssm. Error: AccessDeniedException: User: arn:aws:sts::296062548433:assumed-role/rhel-launcher-role/i-0c872bc8c57971e78 is not authorized to perform: ssm:UpdateInstanceInformation on resource: arn:aws:ec2:ap-south-1:296062548433:instance/i-0c872bc8c57971e78 because no identity-based policy allows the ssm:UpdateInstanceInformation action

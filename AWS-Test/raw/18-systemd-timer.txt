@@ -1,0 +1,36 @@
+# cmd: install repo abc-backup.service/.timer units, enable timer, fire the service once
+# host: ip-172-31-10-168 | AWS EC2 i-0c872bc8c57971e78 (t2.micro) ami=ami-01a00762f46d584a1 region=ap-south-1 | Ubuntu 26.04 LTS
+# captured: 2026-11-28T03:11:48+00:00
+
+--- timer unit (verbatim from repo) ---
+[Unit]
+Description=Run ABC backup every night at 01:00
+
+[Timer]
+OnCalendar=*-*-* 01:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+Created symlink '/etc/systemd/system/timers.target.wants/abc-backup.timer' → '/etc/systemd/system/abc-backup.timer'.
+NEXT                        LEFT LAST PASSED UNIT             ACTIVATES
+Sun 2026-11-29 01:00:00 UTC  21h -         - abc-backup.timer abc-backup.service
+
+1 timers listed.
+Pass --all to see loaded but inactive timers, too.
+--- fire the service once, for real ---
+○ abc-backup.service - ABC nightly backup
+     Loaded: loaded (/etc/systemd/system/abc-backup.service; static)
+     Active: inactive (dead) since Sat 2026-11-28 03:11:49 UTC; 4s ago
+ Invocation: 53eec16c37e9401d9d19c741586c5441
+TriggeredBy: ● abc-backup.timer
+    Process: 231922 ExecStart=/opt/abc-scripts/backup.sh inc (code=exited, status=0/SUCCESS)
+   Main PID: 231922 (code=exited, status=0/SUCCESS)
+   Mem peak: 14.1M
+        CPU: 197ms
+
+--- newest backups in /backup ---
+-rw-r--r-- 1 root root 1921185 Nov 28 03:11 /backup/ip-172-31-10-168_inc_2026-11-28_03-11.tar.gz
+-rw-r--r-- 1 root root   21723 Nov 28 03:02 /backup/ip-172-31-10-168_inc_2026-11-28_03-02.tar.gz
+
+# exit code: 0

@@ -1,0 +1,17 @@
+# cmd: Apache serves the repo's two vhosts (Ubuntu adaptation on port 8080), curl both
+# host: ip-172-31-10-168 | AWS EC2 i-0c872bc8c57971e78 (t2.micro) ami=ami-01a00762f46d584a1 region=ap-south-1 | Ubuntu 26.04 LTS
+# captured: 2026-11-28T03:13:21+00:00
+
+Repo finding fixed in v1.3.0: Apache rejects the inline comment after 'Require ip' (moved to its own line).
+Test adaptation: port 8080 and APACHE_LOG_DIR paths (RHEL httpd resolves logs/ under /etc/httpd; port 80 belongs
+to the VM's nginx). Apache's own Listen 80 was disabled for this test.
+
+Syntax OK
+--- public site (Host: www.abctech.local) ---
+<h1>ABC Technologies - public site</h1>
+--- portal from localhost (repo ACL allows only 192.168.10.0/24, so 403 = the ACL really works) ---
+HTTP 403
+--- access log tail ---
+127.0.0.1 - - [28/Nov/2026:03:13:21 +0000] "GET / HTTP/1.1" 200 267 "-" "curl/8.18.0"
+
+# exit code: 0

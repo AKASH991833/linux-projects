@@ -1,0 +1,24 @@
+# cmd: docker compose up -d on the repo 12-Docker-Basics stack (nginx + mariadb), curl the site, query the db, compose down -v
+# host: ip-172-31-10-168 | AWS EC2 i-0c872bc8c57971e78 (t2.micro) ami=ami-01a00762f46d584a1 region=ap-south-1 | Ubuntu 26.04 LTS
+# captured: 2026-11-28T03:09:50+00:00
+
+time="2026-11-28T03:09:51Z" level=warning msg="/home/ubuntu/linux-projects/12-Docker-Basics/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+compose file: valid
+ Container 12-docker-basics-app-db-1  Starting
+ Container 12-docker-basics-web-1  Starting
+ Container 12-docker-basics-app-db-1  Started
+ Container 12-docker-basics-web-1  Started
+time="2026-11-28T03:10:15Z" level=warning msg="/home/ubuntu/linux-projects/12-Docker-Basics/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+NAME                        IMAGE          COMMAND                  SERVICE   CREATED          STATUS         PORTS
+12-docker-basics-app-db-1   mariadb:11     "docker-entrypoint.s…"   app-db    10 seconds ago   Up 9 seconds   3306/tcp
+12-docker-basics-web-1      nginx:stable   "/docker-entrypoint.…"   web       10 seconds ago   Up 9 seconds   0.0.0.0:8080->80/tcp, [::]:8080->80/tcp
+--- curl the containerised site ---
+<h1>ABC Technologies - served by Docker nginx on AWS</h1>
+--- db health ---
+time="2026-11-28T03:10:15Z" level=warning msg="/home/ubuntu/linux-projects/12-Docker-Basics/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+db_ok
+1
+ Volume 12-docker-basics_db_data  Removed
+ Network 12-docker-basics_default  Removed
+
+# exit code: 0

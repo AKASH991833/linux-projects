@@ -1,5 +1,21 @@
 # Changelog
 
+## v1.3.0 - 2026-11-28
+
+- Second live AWS test batch (same EC2 free-tier server): Apache vhosts really
+  served (incl. the IP ACL returning 403), nginx proxy config validated with
+  nginx -t, NFS exported and mounted, Samba config loaded by testparm,
+  logrotate/rsyslog configs validated, abc-backup systemd timer enabled and
+  fired for real, rsync snapshots over SSH (Server-02 simulated on localhost),
+  fail2ban jail config test, and the full Docker compose stack up + queried +
+  down. Raw outputs in `AWS-Test/raw/` (files 13-22).
+- Fixes found BY this testing:
+  - apache-vhosts.conf: Apache rejects the inline comment after `Require ip`
+    (moved to its own line). Found by a real AH00526 syntax error.
+  - docker-compose.yml: removed obsolete top-level `version:` key.
+  - smb.conf: explicit `netbios name = ABCSERVER01` (silences the >15-char
+    hostname warning on cloud VMs).
+
 ## v1.2.1 - 2026-11-28
 
 - disk-image-practice.sh: free-space guard. The script now checks the target

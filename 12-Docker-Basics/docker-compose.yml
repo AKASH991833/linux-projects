@@ -1,5 +1,5 @@
-version: "3.8"
 # The ABC web stack in containers (see 12-Docker-Basics/README.md)
+# (no top-level 'version:' key - obsolete in current Docker Compose)
 services:
   web:
     image: nginx:stable

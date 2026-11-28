@@ -29,6 +29,25 @@ instance ID and the capture time in the header.
 | 11 | Log watch | `log-watch.sh 120` (sudo) | Found real errors in syslog/auth.log (SSM agent IAM denials, SSH scanner noise) | [txt](raw/11-log-watch.txt) |
 | 12 | LVM setup | `lvm-setup.sh` (plan mode) | Syntax OK; prints the pvcreate plan. No second disk on t2.micro, so this stays a plan — same as the repo's lab-step policy | [txt](raw/12-lvm-syntax.txt) |
 
+## Second batch: services, scheduling and containers (same server, same day)
+
+The configs and orchestration files are tested the way configs can honestly be
+tested: validated by the real software, and served/deployed for real where a
+single VM allows it.
+
+| # | Test | What happened | Raw output |
+|---|------|---------------|------------|
+| 13 | Apache vhosts | Both repo vhosts really served (test port 8080): public site 200, internal portal correctly 403 from outside its allowed subnet. **Found + fixed a real repo bug**: Apache rejects inline comments after `Require ip` | [txt](raw/13-apache-vhosts.txt) |
+| 14 | Nginx reverse proxy | Repo proxy config passes `nginx -t` (RHEL cert paths mapped to a throwaway self-signed cert; the live nginx was not touched) | [txt](raw/14-nginx-proxy-configtest.txt) |
+| 15 | NFS export | /srv/nfs/shared exported per repo config, `showmount` lists it, really mounted and read | [txt](raw/15-nfs-export.txt) |
+| 16 | Samba config | `testparm` loads the repo smb.conf; one warning (netbios name from the long EC2 hostname) fixed in the repo by setting it explicitly | [txt](raw/16-samba-testparm.txt) |
+| 17 | logrotate + rsyslog | `logrotate -d` processes the repo rotation config; `rsyslogd -N1` validates the repo rsyslog config | [txt](raw/17-logrotate-rsyslog.txt) |
+| 18 | systemd timer | Repo `abc-backup.timer` enabled, fires `abc-backup.service`, real incremental backup written, `list-timers` shows the next run | [txt](raw/18-systemd-timer.txt) |
+| 19 | rsync snapshots (2-server) | Server-02 simulated by localhost (single free-tier VM): two real rsync-over-SSH runs, second run transfers only the changed file, snapshot pruning works | [txt](raw/19-rsync-two-server-sim.txt) |
+| 20 | fail2ban jail | `fail2ban-client -t` passes on the repo jail as shipped and with the Ubuntu banaction; test mode only, nothing banned | [txt](raw/20-fail2ban-config.txt) |
+| 21 | Docker compose stack | `docker compose up -d` on the repo stack: nginx serves the site on 8080, MariaDB answers `select 1`, then `down -v`. Obsolete `version:` key warning fixed in the repo | [txt](raw/21-docker-compose.txt), [retest](raw/21b-compose-fixed.txt) |
+| 22 | disk-image guard retest | The v1.2.1 guard works: clear error + hint in tmpfs /tmp, full pass in $HOME | [txt](raw/22-disk-image-guard.txt) |
+
 ## Honest notes
 
 - Test 3 first failed with "Disk quota exceeded" — not a script bug: `/tmp` on

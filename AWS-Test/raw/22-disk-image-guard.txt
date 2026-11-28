@@ -1,0 +1,19 @@
+# cmd: rerun of the IMPROVED disk-image-practice.sh: in /tmp (guard must explain + exit 1) and in $HOME (must complete)
+# host: ip-172-31-10-168 | AWS EC2 i-0c872bc8c57971e78 (t2.micro) ami=ami-01a00762f46d584a1 region=ap-south-1 | Ubuntu 26.04 LTS
+# captured: 2026-11-28T03:10:16+00:00
+
+--- in /tmp (small tmpfs): the new guard should explain and exit 1 ---
+ERROR: '/tmp' (tmpfs) has only 475MB free; need about 768MB.
+'/tmp' is tmpfs (RAM-backed, tiny by design). Re-run with the image in your home dir:
+  bash /home/ubuntu/linux-projects/03-Storage-Management/scripts/disk-image-practice.sh ~/guard-test.img 512
+exit: 1
+
+--- same script in $HOME (real disk): runs to completion ---
+p1.img: DOS/MBR boot sector, code offset 0x3c+2, OEM-ID "mkfs.fat", sectors/cluster 4, reserved sectors 4, root entries 512, Media descriptor 0xf8, sectors/FAT 256, sectors/track 32, heads 8, sectors 262144 (volumes > 32 MB), serial number 0x61ca3332, unlabeled, FAT (16 bit)
+p2.img: Linux rev 1.0 ext4 filesystem data, UUID=9d2b97df-cd3c-4d88-9d80-4c0f5694c55f (extents) (64bit) (large files) (huge files)
+
+Done. On a real server the last step would be (needs root):
+  sudo mount -o loop p2.img /mnt/practice
+Cleanup: rm -f /home/ubuntu/guard-test.img p1.img p2.img
+
+# exit code: 0

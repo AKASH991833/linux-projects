@@ -1,0 +1,11 @@
+# cmd: fail2ban-client -t with the repo jail.local (as shipped, then adapted banaction for Ubuntu); no banning, config test only
+# host: ip-172-31-10-168 | AWS EC2 i-0c872bc8c57971e78 (t2.micro) ami=ami-01a00762f46d584a1 region=ap-south-1 | Ubuntu 26.04 LTS
+# captured: 2026-11-28T03:09:49+00:00
+
+--- as shipped (RHEL banaction firewallcmd-ipset) ---
+OK: configuration test is successful
+--- adapted for Ubuntu (banaction = iptables-multiport) ---
+OK: configuration test is successful
+Shutdown successful
+
+# exit code: 0

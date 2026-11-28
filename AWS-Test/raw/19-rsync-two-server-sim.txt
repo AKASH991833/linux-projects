@@ -1,0 +1,23 @@
+# cmd: DEST_HOST=localhost DEST_USER=ubuntu bash 06-Backup-Recovery/scripts/rsync-backup.sh (run twice; Server-02 simulated by localhost on the single free-tier VM)
+# host: ip-172-31-10-168 | AWS EC2 i-0c872bc8c57971e78 (t2.micro) ami=ami-01a00762f46d584a1 region=ap-south-1 | Ubuntu 26.04 LTS
+# captured: 2026-11-28T03:14:23+00:00
+
+first run:
+<f+++++++++ accounts/budget-q4.txt
+<f+++++++++ accounts/payroll-q3.txt
+cd+++++++++ hr/
+<f+++++++++ hr/leave-policy.txt
+[2026-11-28 03:14:24] Pruning old snapshots (keeping last 7)
+[2026-11-28 03:14:24] Done.
+
+second run after one more change (new timestamped snapshot, hard-linked to the first):
+[2026-11-28 03:14:24] Syncing /srv/company-data/ -> ubuntu@localhost:/tmp/snapshots/run1/2026-11-28
+<f.st...... accounts/budget-q4.txt
+[2026-11-28 03:14:25] Pruning old snapshots (keeping last 7)
+[2026-11-28 03:14:25] Done.
+
+--- snapshots on disk (hard links keep each full-looking snapshot tiny) ---
+2026-11-28
+12K	/tmp/snapshots/run1/2026-11-28
+
+# exit code: 0

@@ -1,0 +1,42 @@
+# cmd: testparm -s on the repo smb.conf + show the repo NFS exports config
+# host: ip-172-31-10-168 | AWS EC2 i-0c872bc8c57971e78 (t2.micro) ami=ami-01a00762f46d584a1 region=ap-south-1 | Ubuntu 26.04 LTS
+# captured: 2026-11-28T03:09:48+00:00
+
+Load smb config files from /etc/samba/smb.conf.abc-test
+Loaded services file OK.
+Weak crypto is allowed by GnuTLS (e.g. NTLM as a compatibility fallback)
+
+WARNING: The 'netbios name' is too long (max. 15 chars).
+
+Server role: ROLE_STANDALONE
+
+# Global parameters
+[global]
+	log file = /var/log/samba/log.%m
+	security = USER
+	server string = ABC File Server
+	workgroup = ABCTECH
+	idmap config * : backend = tdb
+
+
+[company-data]
+	comment = Shared department data
+	create mask = 0660
+	directory mask = 02770
+	path = /srv/company-data
+	read only = No
+	valid users = @hr @finance @sales @it @operations
+--- repo exports config (04-Services/configs/exports) ---
+# /etc/exports on Server-01 - NFS export of company data to the internal LAN only
+/srv/company-data  192.168.10.0/24(rw,sync,no_subtree_check,root_squash)
+/backup            server-02.abc.local(rw,sync,no_subtree_check,no_root_squash)
+
+# Apply:  sudo exportfs -ra && sudo firewall-cmd --permanent --add-service=nfs && sudo firewall-cmd --reload
+# Client mount:  sudo mount -t nfs server-01.abc.local:/srv/company-data /mnt/company-data
+
+# exit code: 0
+
+--- retest after repo fix (v1.3.0): explicit 'netbios name = ABCSERVER01' added ---
+Loaded services file OK.
+netbios name = ABCSERVER01
+(no 'netbios name too long' warning; the warning came from the 16-char EC2 hostname)

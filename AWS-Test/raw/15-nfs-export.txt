@@ -1,0 +1,14 @@
+# cmd: export /srv/nfs/shared per repo exports config, showmount, real mount + read + umount
+# host: ip-172-31-10-168 | AWS EC2 i-0c872bc8c57971e78 (t2.micro) ami=ami-01a00762f46d584a1 region=ap-south-1 | Ubuntu 26.04 LTS
+# captured: 2026-11-28T03:11:34+00:00
+
+--- exports ---
+/srv/nfs/shared
+		127.0.0.0/24(sync,wdelay,hide,no_subtree_check,sec=sys,ro,secure,root_squash,no_all_squash)
+Export list for 127.0.0.1:
+/srv/nfs/shared 127.0.0.0/24
+--- real mount test ---
+shared company file 2026-11-28
+mount/read/umount: OK
+
+# exit code: 0

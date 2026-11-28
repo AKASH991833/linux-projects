@@ -1,7 +1,3 @@
-# cmd: sudo bash linux-projects/06-Backup-Recovery/scripts/restore-drill.sh
-# host: ip-172-31-10-168 | AWS EC2 i-0c872bc8c57971e78 (t2.micro) ami=ami-01a00762f46d584a1 region=ap-south-1 | Ubuntu 26.04 LTS
-# captured: 2026-11-28 03:02 UTC (same run batch)
-
 [2026-11-28 03:02:51] Testing restore of: /backup/ip-172-31-10-168_inc_2026-11-28_03-02.tar.gz
 [2026-11-28 03:02:51] Step 1/4: checking archive integrity
 [2026-11-28 03:02:51] Step 2/4: archive lists 1 files
