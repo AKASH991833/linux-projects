@@ -1,0 +1,16 @@
+# cmd: restic repo init + first backup + snapshots
+# captured: 2026-11-28T05:28:18+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 (t2.micro) | Red Hat Enterprise Linux release 9.8 (Plow)
+
+restic 0.19.1 compiled with go1.26.4 (Red Hat 1.26.4-1.el9_8) on linux/amd64
+
+ID        Time                 Host                                         Tags           Paths          Size
+-------------------------------------------------------------------------------------------------------------------
+fa103016  2026-11-28 05:27:29  ip-172-31-1-129.ap-south-1.compute.internal  daily,configs  /srv/abc-data  1.402 KiB
+40fb10d9  2026-11-28 05:27:37  ip-172-31-1-129.ap-south-1.compute.internal  daily          /srv/abc-data  1.322 KiB
+-------------------------------------------------------------------------------------------------------------------
+Timestamps shown in local time
+2 snapshots
+
+52K	/srv/restic-repo
+# exit code: 0

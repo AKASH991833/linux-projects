@@ -1,0 +1,15 @@
+# cmd: offsite copy to second VM (restic copy over sftp) + retention
+# captured: 2026-11-28T05:28:18+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 (t2.micro) | Red Hat Enterprise Linux release 9.8 (Plow)
+
+--- offsite repo on Ubuntu VM holds both snapshots:
+ID        Time                 Host                                         Tags           Paths          Size
+-------------------------------------------------------------------------------------------------------------------
+185fe0bb  2026-11-28 05:27:29  ip-172-31-1-129.ap-south-1.compute.internal  daily,configs  /srv/abc-data  1.402 KiB
+4f719bef  2026-11-28 05:27:37  ip-172-31-1-129.ap-south-1.compute.internal  daily          /srv/abc-data  1.322 KiB
+-------------------------------------------------------------------------------------------------------------------
+Timestamps shown in local time
+2 snapshots
+--- forget --keep-daily 7 --keep-weekly 4 --prune: policy applied, no errors
+
+# exit code: 0

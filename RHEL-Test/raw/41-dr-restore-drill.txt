@@ -1,0 +1,12 @@
+# cmd: DISASTER DRILL - delete + corrupt production data, restore from snapshot, verify
+# captured: 2026-11-28T05:28:18+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 (t2.micro) | Red Hat Enterprise Linux release 9.8 (Plow)
+
+1. rm customers.txt; echo GARBAGE > app.conf  (production damaged)
+2. restic restore fa103016 --target /srv/dr-restore -> Restored 10 files/dirs
+3. restored content (matches pre-disaster state):
+ABC app v1 - critical customer data 2026-11-28T05:27:27+00:00
+app config: db=prod01, env=production
+4. copied back over production; restic check: no errors were found
+
+# exit code: 0

@@ -128,3 +128,11 @@ First release: the full ABC Technologies production lab.
 - keepalived lone-MASTER instance with a loopback VIP tied to haproxy's health via vrrp_script: VIP removed when haproxy stops, restored with gratuitous ARPs when it returns. README documents the real AWS options for a floating VIP (EIP reassociation / ENI / ALB) and that the same config works unchanged on-prem.
 - More real SELinux work (Enforcing kept): http_port_t on tcp/8404 for the stats page, haproxy_connect_any for non-standard backends, logtunnel module bumped to 1.1 for the known_hosts write/rename pattern.
 - Raw evidence: RHEL-Test/raw/37..39.
+
+## v1.10.0 — 2026-11-28
+**NEW: `18-Backup-DR/` — restic backups with a real disaster drill and an offsite copy on the second VM.**
+- Local encrypted restic repo on the RHEL VM + offsite copy on the Ubuntu VM via `restic copy` over sftp (reuses the log-tunnel keypair). Both snapshots verified present offsite.
+- Disaster drill done live: deleted one file and corrupted another in "production", restored from the good snapshot into a clean target, verified content matches, copied back. `restic check`: no errors.
+- Dedup and retention shown for real: second backup stored only 1.6 KiB new; forget --keep-daily 7 --keep-weekly 4 --prune applied.
+- `abc-backup.sh` (backup + offsite copy + retention + check) and a full RUNBOOK.md for rebuilding from only the offsite repo on a fresh machine.
+- Raw evidence: RHEL-Test/raw/40..42.
