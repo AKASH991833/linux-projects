@@ -1,0 +1,14 @@
+# cmd: FAILOVER proof - kill the Ubuntu backend mid-traffic
+# captured: 2026-11-28T05:15:10+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 (t2.micro) | Red Hat Enterprise Linux release 9.8 (Plow)
+
+backend killed on Ubuntu VM -> haproxy health check (2s) marks it DOWN:
+webnodes,rhel,UP
+webnodes,ubuntu,DOWN
+requests during outage (all served by rhel):
+RHEL
+RHEL
+RHEL
+backend restarted -> back UP, balancing resumes: RHEL / UBUNTU
+
+# exit code: 0
