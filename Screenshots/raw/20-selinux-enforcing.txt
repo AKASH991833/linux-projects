@@ -1,0 +1,15 @@
+09 - SELinux stays Enforcing: custom logtunnel module, zero AVCs today
+host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 | Red Hat Enterprise Linux release 9.8 (Plow) | VM clock (UTC): 28 Nov 2026 06:15
+
+$ getenforce
+Enforcing
+
+$ grep '^SELINUX=' /etc/selinux/config
+SELINUX=enforcing
+
+$ sudo semodule -l | grep logtunnel
+logtunnel
+
+$ sudo ausearch -m avc -ts today 2>/dev/null | grep -c 'avc:' || echo 'no AVC denials today'
+0
+no AVC denials today

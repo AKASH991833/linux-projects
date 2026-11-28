@@ -1,0 +1,17 @@
+02 - Monitoring (15-Monitoring): Prometheus targets + Grafana + node_exporter
+host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 | Red Hat Enterprise Linux release 9.8 (Plow) | VM clock (UTC): 28 Nov 2026 06:14
+
+$ curl -s localhost:9090/api/v1/targets | jq -r '.data.activeTargets[] | .labels.job + "  ->  " + .health + "  (" + .labels.instance + ")"'
+node  ->  up  (localhost:9100)
+prometheus  ->  up  (localhost:9090)
+
+$ curl -s localhost:3000/api/health
+{
+  "database": "ok",
+  "version": "13.3.2",
+  "commit": "bd754986872f554d30a147ebd605a7fe15881a28"
+}
+$ curl -s localhost:9100/metrics | grep -m3 '^node_'
+node_arp_entries{device="eth0"} 2
+node_boot_time_seconds 1.795846252e+09
+node_context_switches_total 649212

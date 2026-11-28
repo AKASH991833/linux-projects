@@ -1,0 +1,17 @@
+01 - Services overview (one VM runs every component)
+host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 | Red Hat Enterprise Linux release 9.8 (Plow) | VM clock (UTC): 28 Nov 2026 06:14
+
+$ systemctl list-units --type=service --state=running --no-pager --plain | grep -E 'dirsrv|haproxy|keepalived|prometheus|node_exporter|grafana-server|rsyslog|aide-check|nginx|sshd' | sed 's/ loaded active running/ RUNNING/'
+dirsrv@abc.service         RUNNING 389 Directory Server abc.
+grafana-server.service     RUNNING Grafana instance
+haproxy.service            RUNNING HAProxy Load Balancer
+keepalived.service         RUNNING LVS and VRRP High Availability Monitor
+log-tunnel.service         RUNNING Reverse SSH tunnel: exposes local rsyslog 514 on the Ubuntu VM as 127.0.0.1:5514
+nginx.service              RUNNING The nginx HTTP and reverse proxy server
+node_exporter.service      RUNNING Node Exporter
+prometheus.service         RUNNING Prometheus
+rsyslog.service            RUNNING System Logging Service
+sshd.service               RUNNING OpenSSH server daemon
+
+$ uptime
+ 06:14:18 up 3 min,  0 users,  load average: 0.17, 0.28, 0.13

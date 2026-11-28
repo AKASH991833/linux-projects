@@ -1,0 +1,36 @@
+03 - Central logging (16-Central-Logging): Ubuntu VM's messages live on the RHEL collector
+host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 | Red Hat Enterprise Linux release 9.8 (Plow) | VM clock (UTC): 28 Nov 2026 06:14
+
+$ sudo find /var/log/remote -type f | sort
+/var/log/remote/ip-172-31-10-168/adduser.log
+/var/log/remote/ip-172-31-10-168/amazon-ssm-agent.amazon-ssm-agen.log
+/var/log/remote/ip-172-31-10-168/apt.systemd.daily.log
+/var/log/remote/ip-172-31-10-168/central-test.log
+/var/log/remote/ip-172-31-10-168/cron.log
+/var/log/remote/ip-172-31-10-168/CRON.log
+/var/log/remote/ip-172-31-10-168/(cron).log
+/var/log/remote/ip-172-31-10-168/dbus-daemon.log
+/var/log/remote/ip-172-31-10-168/groupadd.log
+/var/log/remote/ip-172-31-10-168/kernel.log
+/var/log/remote/ip-172-31-10-168/manualprobe.log
+/var/log/remote/ip-172-31-10-168/PackageKit.log
+/var/log/remote/ip-172-31-10-168/rsyslogd.log
+/var/log/remote/ip-172-31-10-168/sshd.log
+/var/log/remote/ip-172-31-10-168/sshd-session.log
+/var/log/remote/ip-172-31-10-168/sssd_be.log
+/var/log/remote/ip-172-31-10-168/sssd_check_socket_activated_resp.log
+/var/log/remote/ip-172-31-10-168/sssd.log
+/var/log/remote/ip-172-31-10-168/sssd_nss.log
+/var/log/remote/ip-172-31-10-168/sssd_pam.log
+/var/log/remote/ip-172-31-10-168/sudo.log
+/var/log/remote/ip-172-31-10-168/systemd.log
+/var/log/remote/ip-172-31-10-168/systemd-logind.log
+/var/log/remote/ip-172-31-10-168/useradd.log
+/var/log/remote/ip-172-31-1-129.ap-south-1.compute.internal/direct-test.log
+/var/log/remote/ip-172-31-1-129.ap-south-1.compute.internal/probe.log
+
+$ sudo tail -n 4 "$(sudo find /var/log/remote -type f | sort | head -1)"
+Nov 28 05:39:55 ip-172-31-10-168 adduser[246505]: Adding system user `sssd' (UID 107) ...
+Nov 28 05:39:55 ip-172-31-10-168 adduser[246505]: Adding new group `sssd' (GID 111) ...
+Nov 28 05:39:55 ip-172-31-10-168 adduser[246505]: The home dir /var/lib/sss you specified already exists.
+Nov 28 05:39:55 ip-172-31-10-168 adduser[246505]: Adding new user `sssd' (UID 107) with group `sssd' ...

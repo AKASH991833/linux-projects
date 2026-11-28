@@ -1,0 +1,31 @@
+08 - Incident drills (22-Incident-Drills): all 4 drills captured on this VM
+host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 | Red Hat Enterprise Linux release 9.8 (Plow) | VM clock (UTC): 28 Nov 2026 06:16
+
+$ grep -h '^# ' /tmp/46-drill-disk-full.txt /tmp/47-drills-bcd.txt
+# DRILL A: disk full - break, symptom, diagnose, fix, verify
+# captured: 2026-11-28T06:11:28+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 (t2.micro) | Red Hat Enterprise Linux release 9.8 (Plow)
+# exit code: 0
+# DRILL B: service down (haproxy) - detect, diagnose, fix, verify
+# captured: 2026-11-28T06:11:40+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 (t2.micro) | Red Hat Enterprise Linux release 9.8 (Plow)
+# exit code: 0
+# DRILL C: memory pressure on a 1GB box - watch free/oom, fix, verify
+# captured: 2026-11-28T06:11:43+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 (t2.micro) | Red Hat Enterprise Linux release 9.8 (Plow)
+# exit code: 0
+# DRILL D: broken config - haproxy.cfg typo caught BEFORE reload
+# captured: 2026-11-28T06:11:47+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 (t2.micro) | Red Hat Enterprise Linux release 9.8 (Plow)
+# exit code: 0
+
+$ wc -l /tmp/46-drill-disk-full.txt /tmp/47-drills-bcd.txt
+  26 /tmp/46-drill-disk-full.txt
+  53 /tmp/47-drills-bcd.txt
+  79 total
+
+$ systemctl status rsyslog --no-pager | head -n 4
+● rsyslog.service - System Logging Service
+     Loaded: loaded (/usr/lib/systemd/system/rsyslog.service; enabled; preset: enabled)
+     Active: active (running) since Sat 2026-11-28 06:11:01 UTC; 5min ago
+       Docs: man:rsyslogd(8)

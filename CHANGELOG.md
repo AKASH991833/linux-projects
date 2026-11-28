@@ -156,6 +156,13 @@ First release: the full ABC Technologies production lab.
 - ARCHITECTURE.md: ASCII + mermaid diagrams of both VMs and every flow (web console, metrics, logs, HA traffic, backups, identity, CI), a data-flow table, and the design decisions with reasons (tunnels vs SG, 389ds vs FreeIPA, SELinux Enforcing, provisioned-not-clicked, stop-when-idle).
 - RUNBOOK.md: verified operating procedures — start/stop the RHEL VM, what auto-starts after boot, 30-second verify commands per section, disaster paths (full VM loss -> restic offsite + Ansible roles; backend loss -> automatic; tunnel/Grafana known issues), and the SELinux-first troubleshooting rule.
 
+## v1.15.0 - 2026-11-28
+**Screenshots for every advanced section, each with a plain "how it works" explanation.**
+- 9 new live-evidence PNGs, one per advanced section: stack services overview (21), Prometheus+Grafana health (15), central logging from the Ubuntu VM (16), HAProxy round-robin + health checks + VIP (17), restic snapshots + DR area (18), 389ds live instance (19), hardening evidence: authselect/audit/AIDE (14), incident-drill captures (22), SELinux Enforcing + logtunnel module (14).
+- Every PNG is rendered 1:1 from its raw terminal capture taken on the live AWS RHEL 9.8 VM this session; the verbatim text sits in Screenshots/raw/12-20 next to the older captures.
+- Screenshots/README.md index now explains, per screenshot, what it shows and how the check works.
+- Honest notes kept: the 389ds lab users are imported per lab session (live import + SSSD login proof stays in RHEL-Test/raw 40-45), and the rhel demo backend behind HAProxy is a small python responder as documented in 17-High-Availability.
+
 ## v1.14.0 — 2026-11-28
 **NEW: `22-Incident-Drills/` — four real incident drills, each broken on purpose and fixed live (list-2 item 1).**
 - Disk full (tmpfs), service down (haproxy SIGKILLed), memory pressure (400MB eater on the 1GB box), broken config (typo caught by haproxy -c before any reload).

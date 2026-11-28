@@ -1,0 +1,16 @@
+04 - Load balancing + HA (17-High-Availability): round-robin + health checks + VIP
+host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 | Red Hat Enterprise Linux release 9.8 (Plow) | VM clock (UTC): 28 Nov 2026 06:15
+
+$ for i in 1 2 3 4; do printf 'request %s -> ' "$i"; curl -s localhost:8080; done
+request 1 -> UBUNTU
+request 2 -> rhel node (8081) - served by python3 on the RHEL VM
+request 3 -> UBUNTU
+request 4 -> rhel node (8081) - served by python3 on the RHEL VM
+
+$ curl -s 'localhost:8404/stats;csv' | grep '^webnodes' | awk -F, '{printf "%-10s status=%s check=%s total_sessions=%s\n", $2, $18, $37, $8}'
+rhel       status=UP check=L7OK total_sessions=2
+ubuntu     status=UP check=L7OK total_sessions=8
+BACKEND    status=UP check= total_sessions=10
+
+$ sudo ip addr show lo | grep 10.99
+    inet 10.99.0.1/32 scope global lo

@@ -1,0 +1,17 @@
+07 - Hardening (14-CIS-Hardening): authselect, audit rules, AIDE db + daily cron
+host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 | Red Hat Enterprise Linux release 9.8 (Plow) | VM clock (UTC): 28 Nov 2026 06:15
+
+$ authselect current
+Profile ID: sssd
+Enabled features: None
+
+$ sudo grep -c '^' /etc/audit/rules.d/audit.rules
+13
+
+$ sudo ls -l /etc/cron.d/aide /var/lib/aide/aide.db.gz
+-rw-r--r--. 1 root root      38 Nov 28 04:36 /etc/cron.d/aide
+-rw-------. 1 root root 4728109 Nov 28 04:36 /var/lib/aide/aide.db.gz
+
+$ sudo tail -n 2 /var/log/aide/aide.log
+
+End timestamp: 2026-11-28 04:36:29 +0000 (run time: 0m 23s)

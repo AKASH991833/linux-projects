@@ -1,0 +1,17 @@
+06 - Identity (19-Identity-FreeIPA): 389ds instance 'abc' serving suffix dc=abc,dc=local
+host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 | Red Hat Enterprise Linux release 9.8 (Plow) | VM clock (UTC): 28 Nov 2026 06:16
+
+$ sudo dsctl abc status
+Instance "abc" is running
+
+$ sudo ss -ltn | grep -E ':(389|636)'
+LISTEN 0      128                *:389             *:*   
+LISTEN 0      128                *:636             *:*   
+
+$ ldapsearch -x -H ldap://127.0.0.1:389 -b '' -s base namingContexts vendorName | grep -E '^(namingContexts|vendorName|result)'
+namingContexts: dc=abc,dc=local
+vendorName: 389 Project
+result: 0 Success
+
+# note: lab users/groups (uid=test1 etc.) are imported from abc-people.ldif during
+# the identity lab session - live import + SSSD auth proven in RHEL-Test/raw captures 40-45
