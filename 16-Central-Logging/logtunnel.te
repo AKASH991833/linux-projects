@@ -1,4 +1,4 @@
-module logtunnel 1.0;
+module logtunnel 1.1;
 
 require {
     type init_t;
@@ -6,17 +6,17 @@ require {
     type ssh_home_t;
     type ssh_port_t;
     type rsh_port_t;
-    class file { execute execute_no_trans open read map append create };
-    class dir add_name;
+    class file { execute execute_no_trans open read map append create write rename };
+    class dir { add_name remove_name write };
     class tcp_socket name_connect;
 }
 
-# log-tunnel.service: systemd (init_t) runs the ssh client binary
+# log-tunnel/ha-tunnel services: systemd (init_t) runs the ssh client binary
 allow init_t ssh_exec_t:file { execute execute_no_trans open read map };
-# ssh writing known_hosts under /root/.ssh
-allow init_t ssh_home_t:dir add_name;
-allow init_t ssh_home_t:file { append create open read };
-# outbound SSH to the log collector host (port 22)
+# ssh writing/replacing known_hosts under /root/.ssh (temp file + rename)
+allow init_t ssh_home_t:dir { add_name remove_name write };
+allow init_t ssh_home_t:file { append create open read write rename };
+# outbound SSH to the peer VM (port 22)
 allow init_t ssh_port_t:tcp_socket name_connect;
 # reverse-forward channel into local rsyslog (port 514)
 allow init_t rsh_port_t:tcp_socket name_connect;

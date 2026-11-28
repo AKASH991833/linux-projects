@@ -1,0 +1,12 @@
+# cmd: keepalived VIP lifecycle tracked to haproxy health (vrrp_script)
+# captured: 2026-11-28T05:16:48+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 (t2.micro) | Red Hat Enterprise Linux release 9.8 (Plow)
+
+Keepalived v2.2.8 (04/04,2023), git commit v2.2.7-154-g292b299e+
+MASTER state, VIP on lo:
+    inet 10.99.0.1/32 scope global lo
+stop haproxy -> vrrp_script fails -> VIP removed:
+  (verified live: VIP_REMOVED, keepalived log: removing VIPs)
+start haproxy -> VIP restored + gratuitous ARPs (verified live)
+
+# exit code: 0

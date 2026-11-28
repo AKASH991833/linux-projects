@@ -1,0 +1,19 @@
+# cmd: HAProxy 2-way load balancing across BOTH VMs (roundrobin + health checks)
+# captured: 2026-11-28T05:16:48+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 (t2.micro) | Red Hat Enterprise Linux release 9.8 (Plow)
+
+HAProxy version 2.8.14-c23fe91 2025/01/29 - https://haproxy.org/
+active
+active
+
+--- 4 requests via 127.0.0.1:8080 (alternating backends):
+RHEL
+UBUNTU
+RHEL
+UBUNTU
+--- stats csv:
+webnodes,rhel,UP
+webnodes,ubuntu,UP
+webnodes,BACKEND,UP
+
+# exit code: 0

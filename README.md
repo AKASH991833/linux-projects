@@ -48,6 +48,7 @@ screenshot captured from a real run.
 | 14-CIS-Hardening/ | CIS scan + hardening loop on RHEL 9.8 (v1.6) |
 | 15-Monitoring/ | Prometheus + node_exporter + Grafana on RHEL 9.8 (v1.7) |
 | 16-Central-Logging/ | rsyslog collector + SSH tunnel + SELinux module (v1.8) |
+| 17-High-Availability/ | HAProxy LB across both VMs + keepalived VIP (v1.9) |
 | [Network-Diagrams](Network-Diagrams/) | Lab architecture diagram |
 | [Screenshots](Screenshots/) | Index of every screenshot plus the raw text capture behind each one |
 | [Documentation](Documentation/) | Lab setup guide (2 VMs on an 8 GB laptop) |

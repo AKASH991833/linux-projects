@@ -120,3 +120,11 @@ First release: the full ABC Technologies production lab.
 - Transport: AWS security group can't be edited from the sandbox role, so a reverse SSH tunnel (dedicated keypair, systemd unit with Restart=always) carries syslog-over-TCP through port 22. Same payload, documented tradeoff.
 - **Finding #8 (SELinux deep-dive):** the tunnel failed with hidden (dontaudit) denials; found them in audit.log — init_t exec of ssh_exec_t, ssh_home_t writes, and name_connect to port 514 (typed rsh_port_t). Fixed with a small custom SELinux module (logtunnel.te) instead of permissive mode or a broad boolean. SELinux stays Enforcing.
 - Raw evidence: RHEL-Test/raw/34..36.
+
+## v1.9.0 — 2026-11-28
+**NEW: `17-High-Availability/` — HAProxy load balancing across BOTH VMs + keepalived VIP tracking, proven with a real outage.**
+- HAProxy on the RHEL VM round-robins between a local backend and the Ubuntu VM's backend (reached through an SSH tunnel, since the read-only EC2 SG blocks high ports). Verified alternating responses.
+- Failover proven live: killed the Ubuntu backend, health checks marked it DOWN in ~4s, and every request during the outage was still 200 from the surviving backend; recovery automatic.
+- keepalived lone-MASTER instance with a loopback VIP tied to haproxy's health via vrrp_script: VIP removed when haproxy stops, restored with gratuitous ARPs when it returns. README documents the real AWS options for a floating VIP (EIP reassociation / ENI / ALB) and that the same config works unchanged on-prem.
+- More real SELinux work (Enforcing kept): http_port_t on tcp/8404 for the stats page, haproxy_connect_any for non-standard backends, logtunnel module bumped to 1.1 for the known_hosts write/rename pattern.
+- Raw evidence: RHEL-Test/raw/37..39.
