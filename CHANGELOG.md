@@ -156,6 +156,11 @@ First release: the full ABC Technologies production lab.
 - ARCHITECTURE.md: ASCII + mermaid diagrams of both VMs and every flow (web console, metrics, logs, HA traffic, backups, identity, CI), a data-flow table, and the design decisions with reasons (tunnels vs SG, 389ds vs FreeIPA, SELinux Enforcing, provisioned-not-clicked, stop-when-idle).
 - RUNBOOK.md: verified operating procedures — start/stop the RHEL VM, what auto-starts after boot, 30-second verify commands per section, disaster paths (full VM loss -> restic offsite + Ansible roles; backend loss -> automatic; tunnel/Grafana known issues), and the SELinux-first troubleshooting rule.
 
+## v1.19.0 - 2026-11-28
+**NEW: `25-HTTPS-LetsEncrypt/` - the lab terminal's real, browser-trusted Let's Encrypt cert, documented and verified (list-2 item 5).**
+- The practice terminal already runs behind a genuine LE ECDSA cert (13-200-47-239.nip.io, Oct 17 -> Jan 15); instead of burning LE rate limits on a duplicate, this section verifies the live deployment end-to-end: certbot inventory, nginx TLS config, webroot renewal conf, certbot.timer (ran the same morning), local handshake, and an EXTERNAL chain verification with no -k (Verify return code: 0).
+- README explains the full http-01 + webroot + auto-renewal flow and how to reproduce it with free tools only (nip.io + certbot).
+
 ## v1.18.0 - 2026-11-28
 **NEW: `24-DNS-DHCP/` - real abc.local zone + real DHCP leases (list-2 item 4).**
 - DNS: dnsmasq serves forward+reverse for abc.local on RHEL and forwards to the VPC resolver; the Ubuntu VM queries it over an SSH reverse tunnel (SG blocks 53). Proven with dig from both VMs (raw 51).

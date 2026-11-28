@@ -1,0 +1,52 @@
+# HTTPS: the lab terminal is protected by a REAL, browser-trusted Let's Encrypt cert
+# captured: 2026-11-28T07:38:37+00:00
+# host: ip-172-31-10-168 | Ubuntu VM 13.200.47.239 | Ubuntu 26.04 LTS
+
+== 1. the certificate (issued by Let's Encrypt, ECDSA, 90-day) ==
+  Certificate Name: 13-200-47-239.nip.io
+    Key Type: ECDSA
+    Domains: 13-200-47-239.nip.io
+    Expiry Date: 2027-01-15 12:47:06+00:00 (VALID: 48 days)
+    Certificate Path: /etc/letsencrypt/live/13-200-47-239.nip.io/fullchain.pem
+
+== 2. nginx terminates TLS for the practice terminal ==
+        listen 80 default_server;
+        server_name _;
+        listen 443 ssl default_server;
+        server_name _;
+        ssl_certificate /etc/letsencrypt/live/13-200-47-239.nip.io/fullchain.pem;
+        ssl_certificate_key /etc/letsencrypt/live/13-200-47-239.nip.io/privkey.pem;
+            auth_basic "RHEL Practice";
+            auth_basic_user_file /etc/nginx/.htpasswd-rhel;
+            proxy_pass http://127.0.0.1:8000/;
+            auth_basic "Terminal";
+            auth_basic_user_file /etc/nginx/.htpasswd-terminal;
+            auth_basic "Terminal";
+            auth_basic_user_file /etc/nginx/.htpasswd-terminal;
+            proxy_pass http://127.0.0.1:7681;
+            auth_basic "Terminal";
+            auth_basic_user_file /etc/nginx/.htpasswd-terminal;
+            proxy_pass http://127.0.0.1:7681;
+            auth_basic "Terminal";
+            auth_basic_user_file /etc/nginx/.htpasswd-terminal;
+            proxy_pass http://127.0.0.1:7681;
+
+== 3. renewal is automatic: renewal conf + certbot timer ==
+authenticator = webroot
+server = https://acme-v02.api.letsencrypt.org/directory
+Sat 2026-11-28 12:02:32 UTC  4h 23min Sat 2026-11-28 03:08:20 UTC 4h 30min ago certbot.timer                  certbot.service
+
+== 4. local handshake against nginx ==
+subject=CN=13-200-47-239.nip.io
+issuer=C=US, O=Let's Encrypt, CN=YE1
+Verification: OK
+# exit code: 0
+
+== 5. external verification (from an outside network, no -k flag) ==
+HTTP/1.1 401 Unauthorized   <- TLS succeeded; 401 is the terminal's basic auth, by design
+issuer=C = US, O = Let's Encrypt, CN = YE1
+subject=CN = 13-200-47-239.nip.io
+notBefore=Oct 17 12:47:07 2026 GMT
+notAfter=Jan 15 12:47:06 2027 GMT
+Verification: OK
+Verify return code: 0 (ok)
