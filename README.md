@@ -60,6 +60,8 @@ screenshot captured from a real run.
 | 26-Safe-Patching/ | live security-only patching run, kernel initramfs bug found+fixed, reboot + health proof (v1.20) |
 | 27-Terraform/ | terraform 1.17 live: validated free-tier AWS code + full local-provider workflow (v1.21) |
 | 28-Containers/ | rootless podman full cycle on RHEL 9.8, SELinux-confined, 2 real gotchas documented (v1.22) |
+
+**[RESUME.md](RESUME.md)** — interview-ready bullets + talking points, every claim linked to repo evidence (v1.23).
 | [Network-Diagrams](Network-Diagrams/) | Lab architecture diagram |
 | [Screenshots](Screenshots/) | Index of every screenshot plus the raw text capture behind each one |
 | [Documentation](Documentation/) | Lab setup guide (2 VMs on an 8 GB laptop) |

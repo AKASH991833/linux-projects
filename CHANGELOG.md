@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.23.0 - 2026-11-28
+**NEW: `RESUME.md` — the whole project turned into interview-ready resume bullets (list-2 item 9, final).**
+- 15 resume bullets with strong verbs and real numbers, every one linked to the repo section and raw captures that prove it (12-service stack, 57 evidence captures, 157 security packages, GTID replication, SELinux module iterations, HA failover, CIS before/after scans, 4 incident drills, 10+ real bugs root-caused).
+- Interview Q&A guidance: how to answer "tell me about this project", "why should I believe you", "describe a hard problem you debugged", and "how do you control cost" — each pointing at the repo's own evidence.
+- Theme-to-section table for quick interview navigation.
+- This completes list 2 (all 9 items): incident drills, Alertmanager, DB replication/backup, DNS+DHCP, HTTPS, safe patching, Terraform, containers, resume writeup.
+
 ## v1.22.0 - 2026-11-28
 **NEW: `28-Containers/` — rootless podman on RHEL 9.8, full cycle live (list-2 item 8).**
 - podman 5.8.2 (ships with RHEL 9, no daemon, no root): pulled the free Red Hat UBI 9 minimal base (no login), built practice-web:1.0 from a Containerfile, ran it detached with host port 8090 -> container 8000, curled the page back, exec'd inside, proved PID-namespace isolation (5 PIDs vs 162 on the host) and SELinux confinement (container_t under Enforcing). Evidence: RHEL-Test/raw/57.
