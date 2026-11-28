@@ -1,0 +1,26 @@
+# DRILL A: disk full - break, symptom, diagnose, fix, verify
+# captured: 2026-11-28T06:11:28+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 (t2.micro) | Red Hat Enterprise Linux release 9.8 (Plow)
+
+== SETUP: 50MB tmpfs as a tiny 'app volume'
+tmpfs            50M     0   50M   0% /mnt/drilldisk
+
+== BREAK: app log grows until the volume is full
+fallocate: fallocate failed: No space left on device
+(second write failed as expected: 1
+
+== SYMPTOM: writes fail with 'No space left on device'
+
+== DIAGNOSE: df shows 100%, du finds the file
+tmpfs            50M   49M  1.0M  98% /mnt/drilldisk
+49M	/mnt/drilldisk/app.log
+49M	/mnt/drilldisk
+0	/mnt/drilldisk/app2.log
+
+== FIX: remove the runaway log
+== VERIFY: space back
+tmpfs            50M     0   50M   0% /mnt/drilldisk
+write test: OK
+cleanup: tmpfs unmounted
+
+# exit code: 0

@@ -155,3 +155,9 @@ First release: the full ABC Technologies production lab.
 **NEW: `21-Architecture/` — the whole system on one page + master runbook. (Original 9-item roadmap COMPLETE.)**
 - ARCHITECTURE.md: ASCII + mermaid diagrams of both VMs and every flow (web console, metrics, logs, HA traffic, backups, identity, CI), a data-flow table, and the design decisions with reasons (tunnels vs SG, 389ds vs FreeIPA, SELinux Enforcing, provisioned-not-clicked, stop-when-idle).
 - RUNBOOK.md: verified operating procedures — start/stop the RHEL VM, what auto-starts after boot, 30-second verify commands per section, disaster paths (full VM loss -> restic offsite + Ansible roles; backend loss -> automatic; tunnel/Grafana known issues), and the SELinux-first troubleshooting rule.
+
+## v1.14.0 — 2026-11-28
+**NEW: `22-Incident-Drills/` — four real incident drills, each broken on purpose and fixed live (list-2 item 1).**
+- Disk full (tmpfs), service down (haproxy SIGKILLed), memory pressure (400MB eater on the 1GB box), broken config (typo caught by haproxy -c before any reload).
+- Every drill follows BREAK -> SYMPTOM -> DIAGNOSE -> FIX -> VERIFY with the exact commands captured (RHEL-Test/raw/46-47), plus a per-drill runbook (df/du/lsof, systemctl+journalctl, free/ps/OOM grep, config validators).
+- Safety rules documented: drills never touch nginx 80/443 or live sshd; config breaks tested on copies; all artifacts cleaned up.

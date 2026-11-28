@@ -1,0 +1,53 @@
+# DRILL B: service down (haproxy) - detect, diagnose, fix, verify
+# captured: 2026-11-28T06:11:40+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 (t2.micro) | Red Hat Enterprise Linux release 9.8 (Plow)
+
+== BREAK: kill haproxy
+== SYMPTOM: site down
+HTTP 000
+connection refused (site DOWN)
+== DIAGNOSE: systemctl status + journal
+failed
+Nov 28 06:11:40 ip-172-31-1-129.ap-south-1.compute.internal systemd[1]: haproxy.service: Main process exited, code=killed, status=9/KILL
+Nov 28 06:11:40 ip-172-31-1-129.ap-south-1.compute.internal systemd[1]: haproxy.service: Failed with result 'signal'.
+== FIX: restart
+== VERIFY:
+UBUNTU
+active
+
+# exit code: 0
+
+# DRILL C: memory pressure on a 1GB box - watch free/oom, fix, verify
+# captured: 2026-11-28T06:11:43+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 (t2.micro) | Red Hat Enterprise Linux release 9.8 (Plow)
+
+== BASELINE:
+               total        used        free      shared  buff/cache   available
+Mem:             761         431          44           2         379         330
+== BREAK: python eats 400MB
+== SYMPTOM: available memory drops
+               total        used        free      shared  buff/cache   available
+Mem:             761         694          39           2         121          66
+== DIAGNOSE: top memory eater
+PID %MEM% COMMAND 
+2557 53.3% python3 -c
+1159 12.9% /usr/share/grafana/bin/grafana server
+== FIX: process ended (in prod: kill/runaway or rightsize); VERIFY:
+               total        used        free      shared  buff/cache   available
+Mem:             761         248         415           2         190         512
+
+# exit code: 0
+
+# DRILL D: broken config - haproxy.cfg typo caught BEFORE reload
+# captured: 2026-11-28T06:11:47+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 (t2.micro) | Red Hat Enterprise Linux release 9.8 (Plow)
+
+== BREAK: typo 'rondrobin' in a COPY of haproxy.cfg
+== DIAGNOSE: haproxy -c catches it:
+[ALERT]    (2572) : config : Error(s) found in configuration file : /tmp/haproxy.cfg.broken
+[ALERT]    (2572) : config : Fatal errors found in configuration.
+== FIX: correct the keyword, re-check:
+Configuration file is valid
+== rule: never reload without haproxy -c / nginx -t / sshd -t
+
+# exit code: 0
