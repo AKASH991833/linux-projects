@@ -1,0 +1,140 @@
+# RHEL 9.8 safe patching drill - live run
+# captured: 2026-11-28 13:30 IST | host: ip-172-31-x-x | AWS EC2 i-0eb6a7967b6126df9 | RHEL 9.8
+
+== 1. PRE-PATCH BASELINE: disk space first (dnf needs room) ==
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/xvda4      8.8G  7.5G  1.3G  86% /
+
+== 2. What updates are pending? (no install yet) ==
+Obsoleting Packages
+fwupd.x86_64                              2.1.6-1.el9                    rhel-9-baseos-rhui-rpms    
+    fwupd.x86_64                          2.0.19-2.el9_8                 @System                    
+fwupd.x86_64                              2.1.6-1.el9                    rhel-9-baseos-rhui-rpms    
+    fwupd-plugin-flashrom.x86_64          2.0.19-2.el9_8                 @System                    
+grub2-tools.x86_64                        1:2.06-127.el9_8               rhel-9-baseos-rhui-rpms    
+    grub2-tools.x86_64                    1:2.06-126.el9_8               @System                    
+grub2-tools.x86_64                        1:2.06-134.el9                 rhel-9-baseos-rhui-rpms    
+    grub2-tools.x86_64                    1:2.06-126.el9_8               @System                    
+grub2-tools-efi.x86_64                    1:2.06-127.el9_8               rhel-9-baseos-rhui-rpms    
+    grub2-tools.x86_64                    1:2.06-126.el9_8               @System                    
+grub2-tools-efi.x86_64                    1:2.06-134.el9                 rhel-9-baseos-rhui-rpms    
+    grub2-tools.x86_64                    1:2.06-126.el9_8               @System                    
+grub2-tools-extra.x86_64                  1:2.06-127.el9_8               rhel-9-baseos-rhui-rpms    
+    grub2-tools.x86_64                    1:2.06-126.el9_8               @System                    
+grub2-tools-extra.x86_64                  1:2.06-134.el9                 rhel-9-baseos-rhui-rpms    
+    grub2-tools.x86_64                    1:2.06-126.el9_8               @System                    
+grub2-tools-minimal.x86_64                1:2.06-127.el9_8               rhel-9-baseos-rhui-rpms    
+    grub2-tools.x86_64                    1:2.06-126.el9_8               @System                    
+grub2-tools-minimal.x86_64                1:2.06-134.el9                 rhel-9-baseos-rhui-rpms    
+    grub2-tools.x86_64                    1:2.06-126.el9_8               @System                    
+rsyslog.x86_64                            8.2604.0-4.el9                 rhel-9-appstream-rhui-rpms 
+    rsyslog-logrotate.x86_64              8.2510.0-2.el9                 @System                    
+rsyslog.x86_64                            8.2604.0-4.el9_9.1             rhel-9-appstream-rhui-rpms 
+    rsyslog-logrotate.x86_64              8.2510.0-2.el9                 @System                    
+
+== 3. Security updates only - the safe set ==
+RHSA-2026:42122  Important/Sec. sssd-nfs-idmap-2.9.8-4.el9_8.1.x86_64
+RHSA-2026:97438  Moderate/Sec.  sssd-nfs-idmap-2.9.9-3.el9.x86_64
+RHSA-2026:69123  Important/Sec. sudo-1.9.17p2-3.el9_8.1.x86_64
+RHSA-2026:75571  Important/Sec. sudo-1.9.17p2-3.el9_8.3.x86_64
+RHSA-2026:98519  Important/Sec. util-linux-2.37.4-28.el9_9.1.x86_64
+RHSA-2026:97522  Important/Sec. util-linux-2.37.4-28.el9_9.x86_64
+RHSA-2026:98519  Important/Sec. util-linux-core-2.37.4-28.el9_9.1.x86_64
+RHSA-2026:97522  Important/Sec. util-linux-core-2.37.4-28.el9_9.x86_64
+RHSA-2026:38511  Important/Sec. vim-minimal-2:8.2.2637-26.el9_8.10.x86_64
+RHSA-2026:47982  Important/Sec. vim-minimal-2:8.2.2637-26.el9_8.13.x86_64
+RHSA-2026:66366  Important/Sec. vim-minimal-2:8.2.2637-26.el9_8.21.x86_64
+RHSA-2026:75768  Important/Sec. vim-minimal-2:8.2.2637-26.el9_8.23.x86_64
+RHSA-2026:22717  Moderate/Sec.  vim-minimal-2:8.2.2637-26.el9_8.5.x86_64
+RHSA-2026:28209  Moderate/Sec.  vim-minimal-2:8.2.2637-26.el9_8.6.x86_64
+RHSA-2026:100487 Important/Sec. vim-minimal-2:8.2.2637-44.el9_9.x86_64
+RHSA-2026:99661  Important/Sec. xfsprogs-6.4.0-10.el9_9.x86_64
+RHSA-2026:89749  Moderate/Sec.  xz-5.2.5-8.el9_8.1.x86_64
+RHSA-2026:98486  Moderate/Sec.  xz-5.2.5-8.el9_9.1.x86_64
+RHSA-2026:89749  Moderate/Sec.  xz-libs-5.2.5-8.el9_8.1.x86_64
+RHSA-2026:98486  Moderate/Sec.  xz-libs-5.2.5-8.el9_9.1.x86_64
+
+== 4. Versions BEFORE the security update ==
+vim-minimal-8.2.2637-26.el9_8.4.x86_64
+xz-5.2.5-8.el9_0.x86_64
+xz-libs-5.2.5-8.el9_0.x86_64
+sudo-1.9.17p2-3.el9_8.x86_64
+util-linux-core-2.37.4-25.el9.x86_64
+xfsprogs-6.4.0-7.el9.x86_64
+sssd-nfs-idmap-2.9.8-4.el9_8.x86_64
+kernel-5.14.0-687.10.1.el9_8.x86_64
+
+== 5. APPLY: security updates only (dnf update --security -y) ==
+  xz-libs-5.2.5-8.el9_9.1.x86_64                                                
+Installed:
+  freetype-2.10.4-10.el9_5.x86_64                                               
+  graphite2-1.3.14-9.el9.x86_64                                                 
+  grub2-tools-efi-1:2.06-134.el9.x86_64                                         
+  grub2-tools-extra-1:2.06-134.el9.x86_64                                       
+  harfbuzz-2.7.4-10.el9.x86_64                                                  
+  kernel-5.14.0-741.28.1.el9_9.x86_64                                           
+  kernel-core-5.14.0-741.28.1.el9_9.x86_64                                      
+  kernel-modules-5.14.0-741.28.1.el9_9.x86_64                                   
+  kernel-modules-core-5.14.0-741.28.1.el9_9.x86_64                              
+  libpng-2:1.6.37-17.el9.x86_64                                                 
+  perl-Unicode-Normalize-1.27-461.el9.x86_64                                    
+
+Complete!
+
+== 6. Versions AFTER ==
+vim-minimal-8.2.2637-44.el9_9.x86_64
+xz-5.2.5-8.el9_9.1.x86_64
+xz-libs-5.2.5-8.el9_9.1.x86_64
+sudo-1.9.17p2-4.el9_9.3.x86_64
+util-linux-core-2.37.4-28.el9_9.1.x86_64
+xfsprogs-6.4.0-10.el9_9.x86_64
+sssd-nfs-idmap-2.9.9-3.el9.x86_64
+kernel-5.14.0-687.10.1.el9_8.x86_64
+kernel-5.14.0-741.28.1.el9_9.x86_64
+
+== 7. Does anything need a restart or reboot? ==
+Updating Subscription Management repositories.
+Unable to read consumer identity
+
+This system is not registered with an entitlement server. You can use "rhc" or "subscription-manager" to register.
+
+Core libraries or services have been updated since boot-up:
+  * dbus-broker
+  * glibc
+  * kernel
+  * microcode_ctl
+
+Reboot is required to fully utilize these updates.
+More information: https://access.redhat.com/solutions/27943
+reboot-needed-exit=1
+
+== 8. dnf history: the audit trail (and the rollback lever) ==
+Updating Subscription Management repositories.
+Unable to read consumer identity
+
+This system is not registered with an entitlement server. You can use "rhc" or "subscription-manager" to register.
+
+ID     | Command line             | Date and time    | Action(s)      | Altered
+-------------------------------------------------------------------------------
+    24 | update --security -y     | 2026-11-28 08:07 | I, O, U        |  157 EE
+
+== 9. Rollback demo path: dnf history undo <id> reverts a transaction ==
+(not executed - undo of security updates would reopen the CVEs)
+
+== 9b. REAL BUG FOUND: first reboot came back on the OLD kernel ==
+uname -r after reboot: 5.14.0-687.10.1.el9_8 (old!)
+Cause: root fs hit 95% during the update; initramfs generation for the new
+kernel silently failed (vmlinuz present, initramfs img MISSING), so grubby
+kept the old kernel as default:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/xvda4      8.8G  8.4G  449M  95% /
+/dev/xvda3      960M  363M  598M  38% /boot
+/boot/vmlinuz-5.14.0-687.10.1.el9_8.x86_64
+ls: cannot access '/boot/initramfs-5.14.0-741.28.1.el9_9.x86_64.img': No such file or directory
+
+== 9c. FIX: free space, rebuild initramfs, set default kernel ==
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/xvda4      8.8G  7.6G  1.2G  87% /
+-rw-------. 1 root root 97283611 Nov 28 08:14 /boot/initramfs-5.14.0-741.28.1.el9_9.x86_64.img
+The default is /boot/loader/entries/cf977fc75f3748228ed866df8f5c37b9-5.14.0-741.28.1.el9_9.x86_64.conf with index 1 and kernel /boot/vmlinuz-5.14.0-741.28.1.el9_9.x86_64
+/boot/vmlinuz-5.14.0-741.28.1.el9_9.x86_64

@@ -1,0 +1,43 @@
+# Post-patch health proof after reboot onto the new kernel
+# captured: 2026-11-28 13:45 IST | host: AWS EC2 i-0eb6a7967b6126df9 | RHEL 9.8
+
+== 10. Running kernel after reboot ==
+5.14.0-741.28.1.el9_9.x86_64
+kernel-5.14.0-687.10.1.el9_8.x86_64
+kernel-5.14.0-741.28.1.el9_9.x86_64
+
+== 11. Stack services after patch+reboot ==
+haproxy            active
+keepalived         active
+prometheus         active
+grafana-server     active
+mariadb            active
+dnsmasq            active
+dhcpd              inactive
+dirsrv@abc         active
+rsyslog            active
+sshd               active
+node_exporter      active
+alertmanager       active
+
+== 12. Prometheus targets ==
+localhost:9100 up
+localhost:9090 up
+
+== 13. HAProxy stats + load balancer alive ==
+# (config uses a stats listener on 127.0.0.1:8404, not a unix socket)
+frontend web_in    LISTEN 127.0.0.1:8080  -> backend webnodes
+listen stats       LISTEN 127.0.0.1:8404
+curl http://127.0.0.1:8080/ -> HTTP 200 (through the LB)
+
+== 14. LDAP base search (389ds) ==
+# extended LDIF
+#
+# LDAPv3
+# base <dc=abc,dc=local> with scope baseObject
+# filter: (objectclass=*)
+# requesting: namingContexts 
+result: 0 Success  (numEntries: 1 - dc=abc,dc=local alive)
+
+== 15. MariaDB answering ==
+Uptime: 60  Threads: 2  Questions: 14  Slow queries: 0  Opens: 16  Open tables: 10  Queries per second avg: 0.233

@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.20.0 - 2026-11-28
+**NEW: `26-Safe-Patching/` — a real safe-patching run on the live RHEL 9.8 VM (list-2 item 6).**
+- Full production-pattern run captured live (RHEL-Test/raw/54-55): disk-space baseline first (94% -> 86% via dnf clean all + journal vacuum), `dnf check-update`, `dnf updateinfo list security`, then `dnf update --security -y` — 157 packages altered, security advisories only.
+- `needs-restarting -r` said reboot required (new kernel 5.14.0-741.28.1.el9_9 + glibc). `dnf history` audit trail shown; `dnf history undo <id>` documented as the rollback lever (not executed — undoing security updates reopens CVEs).
+- **Real bug found by testing, fixed and documented:** the first reboot came back on the OLD kernel — the root fs had hit 95% mid-update, so initramfs generation for the new kernel silently failed (vmlinuz present, initramfs missing) and grubby refused to default to an unbootable kernel. Fix: free space, `dracut -f`, `grubby --set-default`, reboot again. Second reboot booted the new kernel; runbook now includes the post-kernel-update `grubby --default-kernel` check.
+- Post-patch health proof on the new kernel (raw 55): all 12 stack services active (dhcpd intentionally disabled-on-boot per 24-DNS-DHCP), Prometheus targets up, HAProxy frontend answering HTTP 200, 389ds base search success, MariaDB answering.
+
 ## v1.5.0 - 2026-11-28
 
 - New folder `13-Ansible-Automation/`: the full baseline rebuilt as proper
