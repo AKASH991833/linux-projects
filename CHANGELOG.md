@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.2.1 - 2026-11-28
+
+- disk-image-practice.sh: free-space guard. The script now checks the target
+  directory first and explains what to do when it is too small - on Ubuntu,
+  /tmp is a small tmpfs, which is exactly how this failed during the live AWS
+  test. Found by testing, fixed, retested on the same server.
+- run-all-tests.sh: one command runs every testable script and saves raw
+  outputs to ./test-output/.
+
 ## v1.2.0 - 2026-11-28
 
 - AWS test: every script cloned fresh onto a real AWS EC2 server (t2.micro free

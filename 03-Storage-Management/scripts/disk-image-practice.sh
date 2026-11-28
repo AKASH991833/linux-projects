@@ -7,6 +7,22 @@ set -euo pipefail
 IMG="${1:-practice-disk.img}"
 SIZE_MB="${2:-512}"
 
+# The image plus the two extracted partition files need about 1.5x SIZE_MB of
+# real space. Check the target directory BEFORE writing - on Ubuntu /tmp is a
+# small tmpfs (half your RAM), so a 512MB image does not fit there even when
+# the root disk has gigabytes free. (Found the hard way on a live EC2 test.)
+IMG_DIR=$(dirname -- "$IMG")
+NEED_KB=$(( SIZE_MB * 1536 ))   # 1.5x, in KB
+read -r FSTYPE AVAIL_KB <<< "$(df -kT "$IMG_DIR" | awk 'NR==2{print $2, $5}')"
+if [[ "$AVAIL_KB" -lt "$NEED_KB" ]]; then
+  echo "ERROR: '$IMG_DIR' (${FSTYPE}) has only $((AVAIL_KB/1024))MB free; need about $((NEED_KB/1024))MB." >&2
+  if [[ "$FSTYPE" == "tmpfs" ]]; then
+    echo "'$IMG_DIR' is tmpfs (RAM-backed, tiny by design). Re-run with the image in your home dir:" >&2
+    echo "  bash $0 ~/${IMG##*/} $SIZE_MB" >&2
+  fi
+  exit 1
+fi
+
 echo "== 1. Create a ${SIZE_MB}MB file to act as a disk =="
 truncate -s "${SIZE_MB}M" "$IMG"
 ls -lh "$IMG"
