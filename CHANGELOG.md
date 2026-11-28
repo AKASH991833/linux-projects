@@ -104,3 +104,11 @@ First release: the full ABC Technologies production lab.
 - 14-CIS-Hardening/README.md documents the full loop: profile choice, install/scan/remediate/rescan commands, results, the intentionally-skipped rules (PAM lockout, NOPASSWD rules, separate partitions — lockout/size risks on a test box), and how to rollback or apply the whole profile.
 - Raw evidence: RHEL-Test/raw/28..30 (baseline scan summary, fixes applied, rescan + verification).
 - **Finding #6 (found by the CIS scan):** the repo's sshd_config set `Banner /etc/ssh/banner.txt`, but the CIS rule for SSH warning banner checks for a *remote* banner file; the repo's own banner text also wasn't CIS-format. Fixed the sshd_config template to `Banner /etc/issue.net` (the CIS-format remote banner now deployed everywhere) — the sshd_enable_warning_banner_net rule re-checked: **pass**. Updated in all three copies: 05-Security/configs/sshd_config, 07-Automation-Monitoring/ansible/templates/sshd_config.j2, 13-Ansible-Automation/roles/sshd/templates/sshd_config.j2.
+
+## v1.7.0 — 2026-11-28
+**NEW: `15-Monitoring/` — Prometheus + node_exporter + Grafana stack, installed and verified on the real RHEL 9.8 VM.**
+- Prometheus 2.55.1 + node_exporter 1.8.2 from upstream tarballs, systemd units with dedicated system users; Grafana 13.3.2 from the official RPM repo.
+- Fully provisioned: datasource (`uid: prometheus`), file-based dashboard provider, and a 4-panel "RHEL 9 Node Overview" dashboard (CPU %, memory %, load1, root FS %) — no clicking in the UI.
+- Verified live: both scrape targets `up`, PromQL queries return real data, Grafana datasource-proxy query returns live node_load1, dashboard present via the search API.
+- Raw evidence: RHEL-Test/raw/31..33.
+- **Finding #7:** changing a provisioned Grafana datasource's uid breaks provisioning on restart (Grafana 13 stops serving). Pinned uid from day one + documented the grafana.db reset recovery.

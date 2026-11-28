@@ -1,0 +1,16 @@
+# cmd: install prometheus 2.55.1 + node_exporter 1.8.2 + grafana 13.3.2, systemd services
+# captured: 2026-11-28T04:47:15+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 (t2.micro) | Red Hat Enterprise Linux release 9.8 (Plow)
+
+prometheus, version 2.55.1 (branch: HEAD, revision: 6d7569113f1ca814f1e149f74176656540043b8d)
+  build user:       root@194e0f5dd5e8
+node_exporter, version 1.8.2 (branch: HEAD, revision: f1e0e8360aa60b6cb5e5cc1560bed348fc2c1895)
+  build user:       root@03d440803209
+grafana-13.3.2-1.x86_64
+
+active
+active
+active
+prometheus: Prometheus Server is Healthy.
+
+# exit code: 0

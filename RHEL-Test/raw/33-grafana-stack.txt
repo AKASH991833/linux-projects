@@ -1,0 +1,16 @@
+# cmd: grafana health + provisioned datasource query + dashboard
+# captured: 2026-11-28T04:47:15+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 (t2.micro) | Red Hat Enterprise Linux release 9.8 (Plow)
+
+--- /api/health:
+{
+  "database": "ok",
+  "version": "13.3.2",
+  "commit": "bd754986872f554d30a147ebd605a7fe15881a28"
+}
+--- query via Grafana datasource proxy (uid prometheus):
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"__name__":"node_load1","instance":"localhost:9100","job":"node"},"value":[1795841235.516,"3.51"]}]}}
+--- provisioned dashboard found:
+"title":"RHEL 9 Node Overview"
+
+# exit code: 0

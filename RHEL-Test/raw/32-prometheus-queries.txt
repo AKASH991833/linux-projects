@@ -1,0 +1,20 @@
+# cmd: prometheus targets + sample PromQL queries
+# captured: 2026-11-28T04:47:15+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 (t2.micro) | Red Hat Enterprise Linux release 9.8 (Plow)
+
+--- targets (both jobs):
+"job":"node"
+"job":"node"
+"health":"up"
+"job":"prometheus"
+"job":"prometheus"
+"health":"up"
+
+--- node_load1:
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"__name__":"node_load1","instance":"localhost:9100","job":"node"},"value":[1795841235.329,"3.51"]}]}}
+--- memory used %:
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"instance":"localhost:9100","job":"node"},"value":[1795841235.339,"52.40090896500074"]}]}}
+--- metric count from node_exporter:
+505
+
+# exit code: 0
