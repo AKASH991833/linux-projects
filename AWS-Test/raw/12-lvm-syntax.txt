@@ -1,0 +1,17 @@
+# cmd: bash linux-projects/03-Storage-Management/scripts/lvm-setup.sh  (plan mode: prints the exact LVM commands; t2.micro has no second disk)
+# host: ip-172-31-10-168 | AWS EC2 i-0c872bc8c57971e78 (t2.micro) ami=ami-01a00762f46d584a1 region=ap-south-1 | Ubuntu 26.04 LTS
+# captured: 2026-11-28T03:05:19+00:00
+
+--- lsblk (no spare disk) ---
+NAME     MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
+xvda     202:0    0    8G  0 disk 
+├─xvda1  202:1    0  6.9G  0 part /
+├─xvda13 202:13   0 1023M  0 part /boot
+├─xvda14 202:14   0    4M  0 part 
+└─xvda15 202:15   0  106M  0 part /boot/efi
+
+--- lvm-setup.sh plan output ---
+LVM plan for /dev/sdb (run with --apply to execute):
++ pvcreate /dev/sdb
+
+# exit code: 0

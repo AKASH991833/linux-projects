@@ -1,0 +1,39 @@
+# cmd: bash /home/ubuntu/linux-projects/07-Automation-Monitoring/scripts/sys-health.sh
+# captured: 2026-11-28T03:02:31+00:00
+# host: ip-172-31-10-168 | AWS EC2 i-0c872bc8c57971e78 (t2.micro) ami=ami-01a00762f46d584a1 region=ap-south-1 | Ubuntu 26.04 LTS
+
+================ SERVER HEALTH REPORT ================
+Host: ip-172-31-10-168    Date: 2026-11-28 03:02:31 UTC
+
+-- System --
+Kernel:                      Linux 7.0.0-1006-aws
+Uptime:                      up 5 weeks, 6 days, 21 hours, 12 minutes
+Load average:                0.06 0.10 0.09 (CPUs: 1)
+
+-- Memory --
+               total        used        free      shared  buff/cache   available
+Mem:           951Mi       455Mi       181Mi       1.9Mi       450Mi       496Mi
+Swap:             0B          0B          0B
+
+-- Disk usage (thresholds: warn 85%, crit 95%) --
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       6.7G  3.1G  3.6G  47% /
+/dev/xvda13     989M  164M  758M  18% /boot
+/dev/xvda15     105M  6.3M   99M   7% /boot/efi
+
+-- Top 5 processes by memory --
+    PID USER     %MEM %CPU COMMAND
+ 218213 root      6.8  0.0 python3
+ 142011 root      3.2  0.0 snapd
+ 168915 root      2.7  0.0 systemd-journal
+    594 root      1.7  0.0 networkd-dispat
+    662 root      1.6  0.0 unattended-upgr
+
+-- Failed systemd services --
+
+-- Recent SSH failures (last 24h, if log is readable) --
+  0 failed-password lines in /var/log/auth.log (all time in file)
+
+================ RESULT: OK ================
+
+# exit code: 0

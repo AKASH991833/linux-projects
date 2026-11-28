@@ -1,0 +1,17 @@
+# cmd: uname -a; lsb_release -a 2>/dev/null; df -h /; free -h; git --version
+# captured: 2026-11-28T03:02:30+00:00
+# host: ip-172-31-10-168 | AWS EC2 i-0c872bc8c57971e78 (t2.micro) ami=ami-01a00762f46d584a1 region=ap-south-1 | Ubuntu 26.04 LTS
+
+Linux ip-172-31-10-168 7.0.0-1006-aws #6-Ubuntu SMP PREEMPT Tue May 26 12:04:34 UTC 2026 x86_64 GNU/Linux
+Distributor ID:	Ubuntu
+Description:	Ubuntu 26.04 LTS
+Release:	26.04
+Codename:	resolute
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       6.7G  3.1G  3.6G  47% /
+               total        used        free      shared  buff/cache   available
+Mem:           951Mi       461Mi       185Mi       1.9Mi       440Mi       490Mi
+Swap:             0B          0B          0B
+git version 2.53.0
+
+# exit code: 0

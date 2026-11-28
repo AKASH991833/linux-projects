@@ -1,0 +1,41 @@
+# cmd: sudo bash linux-projects/05-Security/scripts/security-audit.sh
+# host: ip-172-31-10-168 | AWS EC2 i-0c872bc8c57971e78 (t2.micro) ami=ami-01a00762f46d584a1 region=ap-south-1 | Ubuntu 26.04 LTS
+# captured: 2026-11-28 03:02 UTC (same run batch)
+
+=========== ABC TECHNOLOGIES SECURITY AUDIT ===========
+Host: ip-172-31-10-168   2026-11-28 03:02:33
+
+1. SSH
+  [FAIL] PermitRootLogin is not 'no'
+  [WARN] PasswordAuthentication not 'no' (ok during migration)
+  [WARN] MaxAuthTries not limited
+  [WARN] X11Forwarding not disabled
+2. Firewall
+  [FAIL] ufw not active
+3. SELinux / AppArmor
+  [PASS] AppArmor present
+4. Accounts
+  [PASS] no empty passwords
+  [PASS] only root has UID 0
+  [WARN] PASS_MAX_DAYS is 99999 (want <= 90)
+5. SUID / world-writable sweep (top hits only)
+  SUID files on system: 15 (review unusual ones: find / -xdev -perm -4000)
+  [PASS] no world-writable files in /tmp and /var/tmp
+6. Updates
+  [WARN] 74 package(s) upgradable
+7. Listening services
+  Open listeners:
+    udp    127.0.0.1:323
+    udp    127.0.0.54:53
+    udp    127.0.0.53%lo:53
+    udp    172.31.10.168%enX0:68
+    udp    [::1]:323
+    tcp    127.0.0.54:53
+    tcp    127.0.0.53%lo:53
+    tcp    127.0.0.1:8000
+    tcp    0.0.0.0:443
+    tcp    0.0.0.0:80
+
+=================== SCORE: 36/100 (pass 4, warn 5, fail 2) ===================
+
+# exit code: 0

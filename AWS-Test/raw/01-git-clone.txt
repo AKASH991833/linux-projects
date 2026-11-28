@@ -1,0 +1,17 @@
+# cmd: git clone https://github.com/AKASH991833/linux-projects.git "$HOME/linux-projects" && find "$HOME/linux-projects" -name "*.sh" | sort
+# captured: 2026-11-28T03:02:30+00:00
+# host: ip-172-31-10-168 | AWS EC2 i-0c872bc8c57971e78 (t2.micro) ami=ami-01a00762f46d584a1 region=ap-south-1 | Ubuntu 26.04 LTS
+
+Cloning into '/home/ubuntu/linux-projects'...
+/home/ubuntu/linux-projects/03-Storage-Management/scripts/disk-image-practice.sh
+/home/ubuntu/linux-projects/03-Storage-Management/scripts/lvm-setup.sh
+/home/ubuntu/linux-projects/05-Security/scripts/security-audit.sh
+/home/ubuntu/linux-projects/06-Backup-Recovery/scripts/backup.sh
+/home/ubuntu/linux-projects/06-Backup-Recovery/scripts/restore-drill.sh
+/home/ubuntu/linux-projects/06-Backup-Recovery/scripts/rsync-backup.sh
+/home/ubuntu/linux-projects/07-Automation-Monitoring/scripts/log-watch.sh
+/home/ubuntu/linux-projects/07-Automation-Monitoring/scripts/sys-health.sh
+/home/ubuntu/linux-projects/07-Automation-Monitoring/scripts/user-offboard.sh
+/home/ubuntu/linux-projects/07-Automation-Monitoring/scripts/user-onboard.sh
+
+# exit code: 0

@@ -1,0 +1,13 @@
+# cmd: sudo bash linux-projects/07-Automation-Monitoring/scripts/user-offboard.sh rsharma; id rsharma (exit 1 = user gone, as expected)
+# host: ip-172-31-10-168 | AWS EC2 i-0c872bc8c57971e78 (t2.micro) ami=ami-01a00762f46d584a1 region=ap-south-1 | Ubuntu 26.04 LTS
+# captured: 2026-11-28 03:02 UTC (same run batch)
+
+Offboarding rsharma ...
+  no live sessions
+  home archived to /backup/leaved-users/rsharma_2026-11-28.tar.gz
+userdel: rsharma mail spool (/var/mail/rsharma) not found
+  account removed
+Done. Keep /backup/leaved-users/rsharma_2026-11-28.tar.gz for 90 days, then delete per data policy.
+id: 'rsharma': no such user
+
+# exit code: 1

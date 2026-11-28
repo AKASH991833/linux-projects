@@ -1,0 +1,14 @@
+# cmd: sudo bash linux-projects/06-Backup-Recovery/scripts/restore-drill.sh
+# host: ip-172-31-10-168 | AWS EC2 i-0c872bc8c57971e78 (t2.micro) ami=ami-01a00762f46d584a1 region=ap-south-1 | Ubuntu 26.04 LTS
+# captured: 2026-11-28 03:02 UTC (same run batch)
+
+[2026-11-28 03:02:51] Testing restore of: /backup/ip-172-31-10-168_inc_2026-11-28_03-02.tar.gz
+[2026-11-28 03:02:51] Step 1/4: checking archive integrity
+[2026-11-28 03:02:51] Step 2/4: archive lists 1 files
+[2026-11-28 03:02:51] Step 3/4: extracting into /tmp/restore-drill/2026-11-28_03-02-51
+[2026-11-28 03:02:51] Extracted 1 files
+[2026-11-28 03:02:51] Step 4/4: readability spot-check
+[2026-11-28 03:02:51] DRILL PASSED: 1 files restored and readable from ip-172-31-10-168_inc_2026-11-28_03-02.tar.gz
+[2026-11-28 03:02:51] Restore point is inside /tmp/restore-drill/2026-11-28_03-02-51 - delete it after review.
+
+# exit code: 0

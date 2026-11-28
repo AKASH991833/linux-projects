@@ -41,6 +41,7 @@ screenshot captured from a real run.
 | [10-Patch-Management](10-Patch-Management/) | dnf updates, security-only patching, kernel updates, reboot planning |
 | [11-Runbooks-SOP](11-Runbooks-SOP/) | Step-by-step SOPs a new hire can follow |
 | [12-Docker-Basics](12-Docker-Basics/) | Containers for the same web stack: images, volumes, networks, compose |
+| [AWS-Test](AWS-Test/) | The whole project tested live on a real AWS EC2 server (free tier), raw outputs included |
 | [Network-Diagrams](Network-Diagrams/) | Lab architecture diagram |
 | [Screenshots](Screenshots/) | Index of every screenshot plus the raw text capture behind each one |
 | [Documentation](Documentation/) | Lab setup guide (2 VMs on an 8 GB laptop) |

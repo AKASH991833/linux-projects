@@ -1,0 +1,14 @@
+# cmd: sudo env BACKUP_DIR=/backup bash linux-projects/06-Backup-Recovery/scripts/backup.sh list; sudo ls -lh /backup
+# host: ip-172-31-10-168 | AWS EC2 i-0c872bc8c57971e78 (t2.micro) ami=ami-01a00762f46d584a1 region=ap-south-1 | Ubuntu 26.04 LTS
+# captured: 2026-11-28 03:02 UTC (same run batch)
+
+[2026-11-28 03:02:51] Backups in /backup:
+-rw-r--r-- 1 root root 2.3M Nov 28 03:02 /backup/ip-172-31-10-168_full_2026-11-28_03-02.tar.gz
+-rw-r--r-- 1 root root  22K Nov 28 03:02 /backup/ip-172-31-10-168_inc_2026-11-28_03-02.tar.gz
+total 2.4M
+-rw-r--r-- 1 root root  51K Nov 28 03:02 backup.snar
+-rw-r--r-- 1 root root 2.3M Nov 28 03:02 ip-172-31-10-168_full_2026-11-28_03-02.tar.gz
+-rw-r--r-- 1 root root  22K Nov 28 03:02 ip-172-31-10-168_inc_2026-11-28_03-02.tar.gz
+drwxr-xr-x 2 root root 4.0K Nov 28 03:02 leaved-users
+
+# exit code: 0

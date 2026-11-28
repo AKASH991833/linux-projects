@@ -1,0 +1,13 @@
+# cmd: sudo env BACKUP_SOURCES='/etc /home /srv/company-data' BACKUP_DIR=/backup bash linux-projects/06-Backup-Recovery/scripts/backup.sh inc
+# host: ip-172-31-10-168 | AWS EC2 i-0c872bc8c57971e78 (t2.micro) ami=ami-01a00762f46d584a1 region=ap-south-1 | Ubuntu 26.04 LTS
+# captured: 2026-11-28 03:02 UTC (same run batch)
+
+[2026-11-28 03:02:51] Starting INCREMENTAL backup of: /etc /home /srv/company-data
+tar: Removing leading `/' from member names
+tar: Removing leading `/' from hard link targets
+[2026-11-28 03:02:51] Incremental backup written: /backup/ip-172-31-10-168_inc_2026-11-28_03-02.tar.gz (24K)
+[2026-11-28 03:02:51] Rotating backups older than 14 days
+[2026-11-28 03:02:51] Verifying archive integrity
+[2026-11-28 03:02:51] OK: /backup/ip-172-31-10-168_inc_2026-11-28_03-02.tar.gz is readable. Done.
+
+# exit code: 0

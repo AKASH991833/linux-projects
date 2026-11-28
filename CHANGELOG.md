@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.2.0 - 2026-11-28
+
+- AWS test: every script cloned fresh onto a real AWS EC2 server (t2.micro free
+  tier, Ubuntu 26.04, ap-south-1) and executed there. 13 raw run captures with
+  instance ID in each header, plus a summary table, in `AWS-Test/`. Backup,
+  restore drill, security audit, user on/offboarding, health report, disk
+  partitioning and log watch all ran for real on the cloud server.
+
 ## v1.1.0 - 2026-11-28
 
 - Two more real screenshots from a live AlmaLinux 9.3 (RHEL-9 family)

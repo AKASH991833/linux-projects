@@ -1,0 +1,55 @@
+# cmd: bash linux-projects/03-Storage-Management/scripts/disk-image-practice.sh ~/practice-disk.img 512
+# captured: 2026-11-28T03:04:11+00:00
+# host: ip-172-31-10-168 | AWS EC2 i-0c872bc8c57971e78 (t2.micro) ami=ami-01a00762f46d584a1 region=ap-south-1 | Ubuntu 26.04 LTS
+# note: first run used /tmp (476MB tmpfs, 96MB free) and failed at mkfs step with ENOSPC; rerun with image on rootfs (3.6G free)
+
+== 1. Create a 512MB file to act as a disk ==
+-rw-rw-r-- 1 ubuntu ubuntu 512M Nov 28 03:04 /home/ubuntu/practice-disk.img
+
+== 2. Partition it: 128MB EFI-style p1, rest as Linux p2 (GPT) ==
+Checking that no-one is using this disk right now ... OK
+
+Disk /home/ubuntu/practice-disk.img: 512 MiB, 536870912 bytes, 1048576 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+>>> Script header accepted.
+>>> Created a new GPT disklabel (GUID: CF319616-03B7-4023-8C3C-510EFE11DEB9).
+/home/ubuntu/practice-disk.img1: Created a new partition 1 of type 'EFI System' and of size 128 MiB.
+/home/ubuntu/practice-disk.img2: Created a new partition 2 of type 'Linux filesystem' and of size 382 MiB.
+/home/ubuntu/practice-disk.img3: Done.
+
+New situation:
+Disklabel type: gpt
+Disk identifier: CF319616-03B7-4023-8C3C-510EFE11DEB9
+
+Device                           Start     End Sectors  Size Type
+/home/ubuntu/practice-disk.img1   2048  264191  262144  128M EFI System
+/home/ubuntu/practice-disk.img2 264192 1046527  782336  382M Linux filesystem
+
+The partition table has been altered.
+
+== 3. Read the partition table back ==
+Disk /home/ubuntu/practice-disk.img: 512 MiB, 536870912 bytes, 1048576 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: gpt
+Disk identifier: CF319616-03B7-4023-8C3C-510EFE11DEB9
+
+Device                           Start     End Sectors  Size Type
+/home/ubuntu/practice-disk.img1   2048  264191  262144  128M EFI System
+/home/ubuntu/practice-disk.img2 264192 1046527  782336  382M Linux filesystem
+
+== 4. Make filesystems on the partitions (offset trick, no root) ==
+p1.img: FAT filesystem created
+p2.img: ext4 filesystem created
+p1.img: DOS/MBR boot sector, code offset 0x3c+2, OEM-ID "mkfs.fat", sectors/cluster 4, reserved sectors 4, root entries 512, Media descriptor 0xf8, sectors/FAT 256, sectors/track 32, heads 8, sectors 262144 (volumes > 32 MB), serial number 0x4af5ff7e, unlabeled, FAT (16 bit)
+p2.img: Linux rev 1.0 ext4 filesystem data, UUID=d5e5d4c2-896a-4a0c-bc99-54642c174ef0 (extents) (64bit) (large files) (huge files)
+
+Done. On a real server the last step would be (needs root):
+  sudo mount -o loop p2.img /mnt/practice
+Cleanup: rm -f /home/ubuntu/practice-disk.img p1.img p2.img
+
+# exit code: 0

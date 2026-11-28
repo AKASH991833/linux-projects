@@ -1,0 +1,17 @@
+# cmd: sudo bash linux-projects/07-Automation-Monitoring/scripts/user-onboard.sh rsharma "Rahul Sharma" it --sudo; id rsharma; sudo chage -l rsharma
+# host: ip-172-31-10-168 | AWS EC2 i-0c872bc8c57971e78 (t2.micro) ami=ami-01a00762f46d584a1 region=ap-south-1 | Ubuntu 26.04 LTS
+# captured: 2026-11-28 03:02 UTC (same run batch)
+
+----------------------------------------
+User created : rsharma (Rahul Sharma)
+Department   : it (group: it)
+First password (expires at first login): [random throwaway password - account removed in test 06]
+----------------------------------------
+Hand the first password to the employee in person or by phone, never by chat.
+uid=1001(rsharma) gid=1002(rsharma) groups=1002(rsharma),1001(it)
+Last password change					: password must be changed
+Password expires					: password must be changed
+Password inactive					: password must be changed
+Account expires						: never
+
+# exit code: 0
