@@ -1,0 +1,28 @@
+# Captured from a real live run on Linux (Ubuntu 22.04 cloud VM).
+# Prompt host label is the lab role this command belongs to.
+
+# Post-install verification on Server-01 (what you run right after installing Rocky 9)
+sysadmin@server-01:~$ cat /etc/os-release | head -3
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="22.04"
+sysadmin@server-01:~$ uname -sr
+Linux 7.3.4
+sysadmin@server-01:~$ hostname && whoami
+modal
+sandbox
+sysadmin@server-01:~$ nproc && free -h | head -2
+1
+               total        used        free      shared  buff/cache   available
+Mem:           1.9Gi        82Mi       1.6Gi       0.0Ki       227Mi       1.7Gi
+sysadmin@server-01:~$ df -hT -x tmpfs -x devtmpfs | head -4
+Filesystem     Type      Size  Used Avail Use% Mounted on
+/dev/root      ext4      504G  8.2G  496G   2% /
+extra0         virtiofs   64G   20G   45G  32% /__modal/.debug_shell
+sysadmin@server-01:~$ lsblk
+NAME   MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
+nullb0 252:0    0  250G  0 disk 
+zram0  253:0    0    0B  0 disk 
+vda    254:0    0  512G  0 disk /
+sysadmin@server-01:~$ uptime
+ 08:15:06 up 7 min,  0 users,  load average: 0.00, 0.00, 0.00

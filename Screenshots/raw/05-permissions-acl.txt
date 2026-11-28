@@ -1,0 +1,26 @@
+# Captured from a real live run on Linux (Ubuntu 22.04 cloud VM).
+# Prompt host label is the lab role this command belongs to.
+
+# Department share permissions (2770 = setgid so new files inherit the group)
+sysadmin@server-01:~$ mkdir -p /tmp/perm-demo/company-data
+
+sysadmin@server-01:~$ chmod 2770 /tmp/perm-demo/company-data
+
+sysadmin@server-01:~$ umask 007 && touch /tmp/perm-demo/company-data/shared.txt
+
+sysadmin@server-01:~$ ls -ld /tmp/perm-demo/company-data && ls -l /tmp/perm-demo/company-data
+drwxrws--- 2 sandbox sandbox 4096 Nov 28 08:15 /tmp/perm-demo/company-data
+total 0
+-rw-rw---- 1 sandbox sandbox 0 Nov 28 08:15 shared.txt
+sysadmin@server-01:~$ setfacl -m u:nobody:r /tmp/perm-demo/company-data/shared.txt
+
+sysadmin@server-01:~$ getfacl /tmp/perm-demo/company-data/shared.txt 2>/dev/null | grep -v '^#'
+user::rw-
+user:nobody:r--
+group::rw-
+mask::rw-
+other::---
+sysadmin@server-01:~$ chmod u+s /tmp/perm-demo/company-data/suid-demo 2>/dev/null || touch /tmp/perm-demo/company-data/suid-demo && chmod u+s /tmp/perm-demo/company-data/suid-demo
+
+sysadmin@server-01:~$ find /tmp/perm-demo -perm -4000 -ls
+ 23945236      0 -rwSr--r--   1 sandbox  sandbox         0 Nov 28 08:15 /tmp/perm-demo/company-data/suid-demo

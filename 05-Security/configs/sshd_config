@@ -1,0 +1,30 @@
+# ABC Technologies hardened sshd_config (Rocky Linux 9)
+# Deploy to /etc/ssh/sshd_config, test with: sshd -t && systemctl reload sshd
+Port 22
+AddressFamily inet
+Protocol 2
+
+# Authentication
+PermitRootLogin no
+PasswordAuthentication no
+PubkeyAuthentication yes
+MaxAuthTries 3
+MaxSessions 4
+LoginGraceTime 30
+PermitEmptyPasswords no
+
+# Only sysadmin group may log in (create: groupadd sshusers)
+AllowGroups sshusers
+
+# Hardening
+X11Forwarding no
+AllowAgentForwarding no
+AllowTcpForwarding no
+PermitTunnel no
+ClientAliveInterval 300
+ClientAliveCountMax 2
+Banner /etc/ssh/banner.txt
+
+# Logging (fed into rsyslog/journald; see 09-Log-Management)
+SyslogFacility AUTH
+LogLevel VERBOSE

@@ -1,0 +1,26 @@
+# Captured from a real live run on Linux (Ubuntu 22.04 cloud VM).
+# Prompt host label is the lab role this command belongs to.
+
+# Full backup of company data with backup.sh (real archive written to /tmp/abc-backup)
+sysadmin@server-01:~$ mkdir -p /tmp/abc-backup
+
+sysadmin@server-01:~$ BACKUP_SOURCES='/tmp/abc-data' BACKUP_DIR=/tmp/abc-backup bash /tmp/lp/linux-projects/06-Backup-Recovery/scripts/backup.sh full
+[2026-11-28 08:15:08] Starting FULL backup of: /tmp/abc-data
+[2026-11-28 08:15:08] Full backup written: /tmp/abc-backup/modal_full_2026-11-28_08-15.tar.gz (4.0K)
+[2026-11-28 08:15:08] Rotating backups older than 14 days
+[2026-11-28 08:15:08] Verifying archive integrity
+[2026-11-28 08:15:08] OK: /tmp/abc-backup/modal_full_2026-11-28_08-15.tar.gz is readable. Done.
+tar: Removing leading `/' from member names
+sysadmin@server-01:~$ echo 'finance/Q4-budget.xlsx (demo binary)' >> /tmp/abc-data/finance/report.csv
+
+sysadmin@server-01:~$ BACKUP_SOURCES='/tmp/abc-data' BACKUP_DIR=/tmp/abc-backup bash /tmp/lp/linux-projects/06-Backup-Recovery/scripts/backup.sh inc
+[2026-11-28 08:15:08] Starting INCREMENTAL backup of: /tmp/abc-data
+[2026-11-28 08:15:08] Incremental backup written: /tmp/abc-backup/modal_inc_2026-11-28_08-15.tar.gz (4.0K)
+[2026-11-28 08:15:08] Rotating backups older than 14 days
+[2026-11-28 08:15:08] Verifying archive integrity
+[2026-11-28 08:15:08] OK: /tmp/abc-backup/modal_inc_2026-11-28_08-15.tar.gz is readable. Done.
+tar: Removing leading `/' from member names
+sysadmin@server-01:~$ BACKUP_SOURCES='/tmp/abc-data' BACKUP_DIR=/tmp/abc-backup bash /tmp/lp/linux-projects/06-Backup-Recovery/scripts/backup.sh list
+[2026-11-28 08:15:08] Backups in /tmp/abc-backup:
+-rw-r--r-- 1 sandbox sandbox 583 Nov 28 08:15 /tmp/abc-backup/modal_full_2026-11-28_08-15.tar.gz
+-rw-r--r-- 1 sandbox sandbox 376 Nov 28 08:15 /tmp/abc-backup/modal_inc_2026-11-28_08-15.tar.gz

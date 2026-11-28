@@ -1,0 +1,18 @@
+# /etc/logrotate.d/abc-tech - rotation for ABC application and backup logs
+/var/log/abc-backup.log /var/log/abc-rsync.log /var/log/abc-app/*.log {
+    weekly
+    rotate 12
+    compress
+    delaycompress
+    missingok
+    notifempty
+    create 0640 root adm
+    sharedscripts
+    postrotate
+        # tell rsyslog to reopen files if it was writing here
+        /usr/bin/systemctl try-reload-or-restart rsyslog >/dev/null 2>&1 || true
+    endscript
+}
+
+# Test without changing anything:  logrotate -d /etc/logrotate.d/abc-tech
+# Force a rotation now:            logrotate -f /etc/logrotate.d/abc-tech

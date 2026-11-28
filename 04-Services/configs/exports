@@ -1,0 +1,6 @@
+# /etc/exports on Server-01 - NFS export of company data to the internal LAN only
+/srv/company-data  192.168.10.0/24(rw,sync,no_subtree_check,root_squash)
+/backup            server-02.abc.local(rw,sync,no_subtree_check,no_root_squash)
+
+# Apply:  sudo exportfs -ra && sudo firewall-cmd --permanent --add-service=nfs && sudo firewall-cmd --reload
+# Client mount:  sudo mount -t nfs server-01.abc.local:/srv/company-data /mnt/company-data

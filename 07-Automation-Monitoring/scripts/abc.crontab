@@ -1,0 +1,20 @@
+# Cron schedule used at ABC Technologies (/etc/cron.d/abc)
+# time        user   job
+SHELL=/bin/bash
+PATH=/sbin:/bin:/usr/sbin:/usr/bin
+
+# Backups: full Sunday 1 AM, incremental Mon-Sat 1 AM
+0 1 * * 0    root   /opt/abc-scripts/backup.sh full >> /var/log/abc-backup.log 2>&1
+0 1 * * 1-6  root   /opt/abc-scripts/backup.sh inc  >> /var/log/abc-backup.log 2>&1
+
+# Mirror to Server-02 at 2 AM
+0 2 * * *    root   /opt/abc-scripts/rsync-backup.sh >> /var/log/abc-rsync.log 2>&1
+
+# Log watch every 15 minutes
+*/15 * * * * root   /opt/abc-scripts/log-watch.sh 15 >> /var/log/abc-app/log-watch.log 2>&1
+
+# Monthly restore drill, 1st of month 6 AM (disaster-recovery TEST)
+0 6 1 * *    root   /opt/abc-scripts/restore-drill.sh >> /var/log/abc-backup.log 2>&1
+
+# Health report every morning 8 AM
+0 8 * * *    root   /opt/abc-scripts/sys-health.sh >> /var/log/abc-app/health.log 2>&1

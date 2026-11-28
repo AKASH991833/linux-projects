@@ -1,0 +1,30 @@
+version: "3.8"
+# The ABC web stack in containers (see 12-Docker-Basics/README.md)
+services:
+  web:
+    image: nginx:stable
+    ports:
+      - "8080:80"
+    volumes:
+      - ./website:/usr/share/nginx/html:ro
+    restart: unless-stopped
+
+  app-db:
+    image: mariadb:11
+    environment:
+      MARIADB_DATABASE: abcdb
+      MARIADB_USER: abcapp
+      MARIADB_PASSWORD_FILE: /run/secrets/db_password
+      MARIADB_RANDOM_ROOT_PASSWORD: "yes"
+    volumes:
+      - db_data:/var/lib/mysql
+    secrets:
+      - db_password
+    restart: unless-stopped
+
+volumes:
+  db_data:
+
+secrets:
+  db_password:
+    file: ./db_password.txt   # never commit the real file; see README

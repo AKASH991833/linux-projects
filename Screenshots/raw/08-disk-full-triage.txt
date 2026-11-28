@@ -1,0 +1,18 @@
+# Captured from a real live run on Linux (Ubuntu 22.04 cloud VM).
+# Prompt host label is the lab role this command belongs to.
+
+# SCENARIO: disk alert on Server-01 - find what is eating the disk (demo tree at /tmp/triage)
+sysadmin@server-01:~$ df -h /
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       504G  8.4G  496G   2% /
+sysadmin@server-01:~$ du -h --max-depth=2 /tmp/triage 2>/dev/null | sort -rh | head -5
+361M	/tmp/triage/var/log
+361M	/tmp/triage/var
+361M	/tmp/triage
+sysadmin@server-01:~$ find /tmp/triage -xdev -type f -size +50M -exec ls -lh {} \;
+-rw-r--r-- 1 sandbox sandbox 60M Nov 28 08:15 /tmp/triage/var/log/old-dump.bin
+-rw-r--r-- 1 sandbox sandbox 300M Nov 28 08:15 /tmp/triage/var/log/huge-app.log
+sysadmin@server-01:~$ find /tmp/triage -xdev -type f -size +50M -delete && echo 'oversized files removed (after confirming they were logs/dumps)'
+oversized files removed (after confirming they were logs/dumps)
+sysadmin@server-01:~$ du -sh /tmp/triage
+12K	/tmp/triage

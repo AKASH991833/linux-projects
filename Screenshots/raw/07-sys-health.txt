@@ -1,0 +1,36 @@
+# Captured from a real live run on Linux (Ubuntu 22.04 cloud VM).
+# Prompt host label is the lab role this command belongs to.
+
+# Morning health check with sys-health.sh
+sysadmin@server-01:~$ bash /tmp/lp/linux-projects/07-Automation-Monitoring/scripts/sys-health.sh
+================ SERVER HEALTH REPORT ================
+Host: modal    Date: 2026-11-28 08:15:08 IST
+
+-- System --
+Kernel:                      Linux 7.3.4
+Uptime:                      up 7 minutes
+Load average:                0.08 0.02 0.01 (CPUs: 1)
+
+-- Memory --
+               total        used        free      shared  buff/cache   available
+Mem:           1.9Gi       179Mi       907Mi       0.0Ki       906Mi       1.6Gi
+Swap:             0B          0B          0B
+
+-- Disk usage (thresholds: warn 85%, crit 95%) --
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       504G  8.4G  496G   2% /
+
+-- Top 5 processes by memory --
+   PID USER     %MEM %CPU COMMAND
+  1359 sandbox   0.8  0.0 python3
+   791 root      0.4  0.0 agent-exec-serv
+  1360 sandbox   0.1  0.0 bash
+  1212 sandbox   0.1  0.0 bash
+  1378 sandbox   0.1  0.0 ps
+
+-- Failed systemd services --
+(systemd not available here)
+
+-- Recent SSH failures (last 24h, if log is readable) --
+
+================ RESULT: OK ================

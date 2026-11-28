@@ -1,0 +1,16 @@
+# ABC backup timer - the systemd way to schedule instead of cron.
+# Files: /etc/systemd/system/abc-backup.service and abc-backup.timer
+# Enable:  systemctl enable --now abc-backup.timer
+# Check:   systemctl list-timers abc-backup.timer
+
+# ---- abc-backup.service ----
+[Unit]
+Description=ABC nightly backup
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/abc-scripts/backup.sh inc
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7

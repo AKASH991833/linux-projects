@@ -1,0 +1,26 @@
+# Captured from a real live run on Linux (Ubuntu 22.04 cloud VM).
+# Prompt host label is the lab role this command belongs to.
+
+# Web log analysis - top visitors, error codes, and brute-force suspects
+sysadmin@server-01:~$ wc -l /tmp/demo-access.log
+400 /tmp/demo-access.log
+sysadmin@server-01:~$ awk '{print $1}' /tmp/demo-access.log | sort | uniq -c | sort -rn | head -5
+    124 203.0.113.9
+    122 192.168.10.31
+     81 198.51.100.4
+     73 192.168.10.45
+sysadmin@server-01:~$ awk '{print $9}' /tmp/demo-access.log | sort | uniq -c | sort -rn | head -6
+    143 200
+     67 500
+     58 404
+     49 403
+     46 301
+     37 401
+sysadmin@server-01:~$ awk '$9==401 || $9==403 {print $1, $7, $9}' /tmp/demo-access.log | sort | uniq -c | sort -rn | head -5
+      6 192.168.10.31 / 401
+      5 203.0.113.9 /portal 403
+      5 192.168.10.31 /products 403
+      4 192.168.10.45 /login 403
+      4 192.168.10.31 /wp-login.php 401
+sysadmin@server-01:~$ grep -c 'wp-login' /tmp/demo-access.log
+69

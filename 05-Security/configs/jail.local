@@ -1,0 +1,23 @@
+# fail2ban jail for ABC servers - /etc/fail2ban/jail.local
+# Protects SSH and the web stack from brute force.
+[DEFAULT]
+bantime  = 1h
+findtime = 10m
+maxretry = 5
+banaction = firewallcmd-ipset
+backend = systemd
+
+[sshd]
+enabled = true
+port    = ssh
+logpath = %(sshd_log)s
+maxretry = 3
+
+[nginx-http-auth]
+enabled = true
+port    = http,https
+logpath = /var/log/nginx/error.log
+
+# Recap: 3 failed SSH logins in 10 minutes -> IP banned for 1 hour.
+# Check bans:  fail2ban-client status sshd
+# Unban:       fail2ban-client set sshd unbanip 203.0.113.9

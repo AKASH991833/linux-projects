@@ -1,0 +1,13 @@
+# Captured from a real live run on Linux (Ubuntu 22.04 cloud VM).
+# Prompt host label is the lab role this command belongs to.
+
+# Disaster-recovery restore TEST - restores the newest backup and verifies every file
+sysadmin@server-02:~$ BACKUP_DIR=/tmp/abc-backup bash /tmp/lp/linux-projects/06-Backup-Recovery/scripts/restore-drill.sh
+[2026-11-28 08:15:08] Testing restore of: /tmp/abc-backup/modal_inc_2026-11-28_08-15.tar.gz
+[2026-11-28 08:15:08] Step 1/4: checking archive integrity
+[2026-11-28 08:15:08] Step 2/4: archive lists 1 files
+[2026-11-28 08:15:08] Step 3/4: extracting into /tmp/restore-drill/2026-11-28_08-15-08
+[2026-11-28 08:15:08] Extracted 1 files
+[2026-11-28 08:15:08] Step 4/4: readability spot-check
+[2026-11-28 08:15:08] DRILL PASSED: 1 files restored and readable from modal_inc_2026-11-28_08-15.tar.gz
+[2026-11-28 08:15:08] Restore point is inside /tmp/restore-drill/2026-11-28_08-15-08 - delete it after review.

@@ -1,0 +1,4 @@
+*.img
+db_password.txt
+.DS_Store
+__pycache__/
