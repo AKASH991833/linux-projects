@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.22.0 - 2026-11-28
+**NEW: `28-Containers/` — rootless podman on RHEL 9.8, full cycle live (list-2 item 8).**
+- podman 5.8.2 (ships with RHEL 9, no daemon, no root): pulled the free Red Hat UBI 9 minimal base (no login), built practice-web:1.0 from a Containerfile, ran it detached with host port 8090 -> container 8000, curled the page back, exec'd inside, proved PID-namespace isolation (5 PIDs vs 162 on the host) and SELinux confinement (container_t under Enforcing). Evidence: RHEL-Test/raw/57.
+- **Two real bugs hit and documented:** port 8080 was already claimed by the HAProxy frontend from 17-High-Availability ("Failed to bind port 8080" -> moved to 8090), and the failed first run still claimed the container name ("web1 is already in use" -> podman rm before retry).
+- Rootless notes captured: loginctl enable-linger fixes the cgroup warnings; pasta userspace networking means no bridge IP, ports publish via the host.
+- Cleanup verified: container stopped/removed, images removed, disk back to 87%.
+
 ## v1.21.0 - 2026-11-28
 **NEW: `27-Terraform/` — Terraform run for real on the jump host, free-tier safe (list-2 item 7).**
 - Terraform 1.17.2 installed from releases.hashicorp.com (no signup, no cost); fmt/init/validate captured live (RHEL-Test/raw/56).

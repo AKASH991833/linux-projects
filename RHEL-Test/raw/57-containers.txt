@@ -1,0 +1,71 @@
+# Containers with rootless podman on RHEL 9.8 - live run
+# captured: 2026-11-28 14:30 IST | host: AWS EC2 i-0eb6a7967b6126df9 | RHEL 9.8 (new kernel 5.14.0-741.28.1.el9_9)
+
+== 1. podman already ships with RHEL 9 - version ==
+Client:       Podman Engine
+Version:      5.8.2
+API Version:  5.8.2
+
+== 2. rootless: running as ec2-user, no root ==
+uid=1000(ec2-user) gid=1000(ec2-user) groups=1000(ec2-user),4(adm),190(systemd-journal),1003(sshusers) context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023
+selinux: Enforcing
+
+== 3. pull the free Red Hat UBI 9 minimal base image ==
+Storing signatures
+1510d272eb6cd858ed1ffc9674bdcb72be881d851734c2862c037743bd668564
+(8 cgroup-manager warnings over plain SSH trimmed; fixed with
+ loginctl enable-linger ec2-user - rootless podman wants a user session)
+REPOSITORY                                   TAG         IMAGE ID      CREATED        SIZE
+registry.access.redhat.com/ubi9/ubi-minimal  9.5         1510d272eb6c  18 months ago  106 MB
+
+== 4. build our own image from a Containerfile ==
+--> dc01ba57308c
+STEP 6/6: CMD ["python3", "-m", "http.server", "8000"]
+COMMIT practice-web:1.0
+--> a6a9e17fdb26
+Successfully tagged localhost/practice-web:1.0
+a6a9e17fdb26a1ba01705f574fa267fccc6c95f580530000acca67060b59fa47
+REPOSITORY                                   TAG         IMAGE ID      CREATED                 SIZE
+localhost/practice-web                       1.0         a6a9e17fdb26  Less than a second ago  168 MB
+registry.access.redhat.com/ubi9/ubi-minimal  9.5         1510d272eb6c  18 months ago           106 MB
+
+== 5. run it: detached, host port -> container 8000 ==
+TWO real gotchas hit and fixed here:
+ 1) port 8080 already taken by the HAProxy frontend from
+    17-High-Availability ("Failed to bind port 8080") -> moved to 8090.
+ 2) that failed run had still CREATED a stopped container named web1,
+    so the retry hit "container name web1 is already in use" -> podman rm
+    first, then run. (Failed runs can still claim the name.)
+1510d272eb6cd858ed1ffc9674bdcb72be881d851734c2862c037743bd668564
+Successfully tagged localhost/practice-web:1.0
+97630fe3570eafbaed01caa6cd366d8cd90c2aadcb2a30e8ef8872b72211d1ea
+badd4c8b5bfb065dbad6f2d38e1e16609ea37177c7ae1880dcf1baaa5806b504
+CONTAINER ID  IMAGE                       COMMAND               CREATED        STATUS        PORTS                   NAMES
+badd4c8b5bfb  localhost/practice-web:1.0  python3 -m http.s...  2 seconds ago  Up 2 seconds  0.0.0.0:8090->8000/tcp  web1
+
+== 6. proof: curl the container from the host ==
+<h1>hello from podman on RHEL 9.8</h1>
+
+== 7. inspect: port mapping and config ==
+podman port web1 -> 8000/tcp -> 0.0.0.0:8090
+Image: localhost/practice-web:1.0  Cmd: [python3 -m http.server 8000]
+(NetworkSettings.Networks is empty: rootless podman uses pasta userspace
+ networking, no bridge IP - ports publish via the host, exactly as used above.)
+
+== 8. exec inside the running container ==
+<h1>hello from podman on RHEL 9.8</h1>
+Python 3.9.25
+
+== 9. isolation proof: the container sees only its own processes ==
+(host has 162 processes; the container sees only its own)
+
+== 10. SELinux context: confined container under Enforcing ==
+Enforcing
+system_u:system_r:container_t:s0:c459,c699 ec2-user 3031 3029  1 09:02 ?   00:00:00 python3 -m http.server 8000
+
+== 11. cleanup: stop, remove container, remove images, space back ==
+web1
+web1
+Deleted: 6307330b3de884e8776a898600fac8f5afd802ecadce2de582090e78cd68a4ab
+Deleted: 1510d272eb6cd858ed1ffc9674bdcb72be881d851734c2862c037743bd668564
+/dev/xvda4      8.8G  7.7G  1.2G  87% /
