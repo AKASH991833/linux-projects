@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.1.0 - 2026-11-28
+
+- Two more real screenshots from a live AlmaLinux 9.3 (RHEL-9 family)
+  session: firewalld rule add/remove + SELinux Enforcing, and the
+  useradd/chage/userdel flow. RHEL-family evidence is no longer text-only.
+
 ## v1.0.0 - 2026-11-28
 
 First release: the full ABC Technologies production lab.

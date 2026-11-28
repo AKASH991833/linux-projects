@@ -1,0 +1,29 @@
+# Captured from a REAL AlmaLinux 9.3 (RHEL-9 family) live session, 2026-11-28.
+# Transcribed from the terminal screenshot rhel-selinux-firewalld.png.
+
+[liveuser@localhost ~]$ sudo firewall-cmd --add-service=http
+success
+[liveuser@localhost ~]$ sudo firewall-cmd --list-services
+cockpit dhcpv6-client http mdns ssh
+[liveuser@localhost ~]$ sudo firewall-cmd --remove-service=http
+success
+[liveuser@localhost ~]$ sudo firewall-cmd --list-services
+cockpit dhcpv6-client mdns ssh
+[liveuser@localhost ~]$ getenforce
+Enforcing
+[liveuser@localhost ~]$ sestatus
+SELinux status:                 enabled
+SELinuxfs mount:                /sys/fs/selinux
+SELinux root directory:         /etc/selinux
+Loaded policy name:             targeted
+Current mode:                   enforcing
+Mode from config file:          enforcing
+Policy MLS status:              enabled
+Policy deny_unknown status:     allowed
+Memory protection checking:     actual (secure)
+Max kernel policy version:      33
+
+# Also verified in the same session:
+#   cat /etc/redhat-release  -> AlmaLinux release 9.3 (Shamrock Pampas Cat)
+#   rpm -q kernel            -> kernel-5.14.0-362.8.1.el9_3.x86_64
+#   systemctl status firewalld -> active (running), enabled

@@ -20,6 +20,14 @@ The health script on a real run:
 
 Raw capture: [../Screenshots/raw/07-sys-health.txt](../Screenshots/raw/07-sys-health.txt)
 
+The same account-creation flow on a real RHEL-family box (AlmaLinux 9.3
+live session). Note `chage -l` showing the RHEL default of 99999 days,
+which is exactly why the script forces 90:
+
+![user management on AlmaLinux 9](screenshots/rhel-user-management.png)
+
+Raw capture: [../Screenshots/raw/11-rhel-user-management.txt](../Screenshots/raw/11-rhel-user-management.txt)
+
 ## Scheduling: cron AND systemd timers
 
 Same nightly backup, both ways, because interviewers ask for both:

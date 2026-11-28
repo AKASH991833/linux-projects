@@ -64,7 +64,15 @@ sudo systemctl enable --now fail2ban
 sudo fail2ban-client status sshd
 ```
 
-## SELinux (Rocky)
+## SELinux and firewalld on a real RHEL-family box
+
+These outputs are from a live AlmaLinux 9.3 session (Rocky's twin in the
+RHEL-9 family): a firewalld rule added and removed for real, then SELinux
+status showing what you want on every production box:
+
+![SELinux enforcing and firewalld on AlmaLinux 9](screenshots/rhel-selinux-firewalld.png)
+
+Raw capture: [../Screenshots/raw/10-rhel-selinux-firewalld.txt](../Screenshots/raw/10-rhel-selinux-firewalld.txt)
 
 ```bash
 getenforce                              # want: Enforcing

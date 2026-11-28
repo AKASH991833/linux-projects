@@ -1,0 +1,20 @@
+# Captured from a REAL AlmaLinux 9.3 (RHEL-9 family) live session, 2026-11-28.
+# Transcribed from the terminal screenshot rhel-user-management.png.
+
+[liveuser@localhost ~]$ sudo useradd -c "Rahul Sharma" rsharma
+[liveuser@localhost ~]$ id rsharma
+uid=1001(rsharma) gid=1001(rsharma) groups=1001(rsharma)
+[liveuser@localhost ~]$ sudo chage -l rsharma
+Last password change                                    : Nov 28, 2026
+Password expires                                        : never
+Password inactive                                       : never
+Account expires                                         : never
+Minimum number of days between password change          : 0
+Maximum number of days between password change          : 99999
+Number of days of warning before password expires       : 7
+[liveuser@localhost ~]$ sudo userdel -r rsharma
+[liveuser@localhost ~]$ echo user-created-checked-removed
+user-created-checked-removed
+
+# Note the default: RHEL ships PASS_MAX_DAYS 99999, which is why this project
+# sets 90 days in user-onboard.sh and 05-Security.
