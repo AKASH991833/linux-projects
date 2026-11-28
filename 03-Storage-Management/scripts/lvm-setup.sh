@@ -9,7 +9,10 @@ VG="${VG:-vg_data}"
 APPLY=0
 [[ "${1:-}" == "--apply" ]] && APPLY=1
 
-run() { echo "+ $*"; [[ $APPLY -eq 1 ]] && eval "$*"; }
+# NOTE: an if/then, not [[ ]] && ... - under set -e the && form returns 1 when
+# APPLY=0 and killed the safe dry-run after the first line (found by the
+# Distro-Test matrix, 2026-11-28).
+run() { echo "+ $*"; if [[ $APPLY -eq 1 ]]; then eval "$*"; fi; return 0; }
 
 echo "LVM plan for $DISK (run with --apply to execute):"
 run "pvcreate $DISK"

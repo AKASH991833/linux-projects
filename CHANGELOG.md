@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.24.0 - 2026-11-28
+**3 real bugs found and fixed by the expanded multi-distro test matrix (8 distros x 11 test blocks, Docker on the AWS free-tier host).**
+- `lvm-setup.sh`: the SAFE default dry-run died after the first plan line. Cause: `run()` used `[[ $APPLY -eq 1 ]] && eval`, which returns 1 when APPLY=0 and `set -e` then kills the script. Replaced with an if/then. Now the dry-run prints the full plan on every distro.
+- `db-backup.sh`: died on any fresh server with `/srv/backups/db/...: No such file or directory` (redirect target dir never created), and a failed dump still left a gzip file because there was no error handling. Now: `set -euo pipefail` + `mkdir -p` + a confirmation line.
+- `check-evidence-refs.sh`: reported false MISSING for range references like `RHEL-Test/raw/46-47` (= captures 46 and 47, both on disk). The checker now expands numeric ranges.
+- New distro coverage in this round: Ubuntu 24.04, Debian 12, Amazon Linux 2023 - plus re-runs of Rocky 9, Alma 9, CentOS Stream 9, Fedora, UBI 9. Full matrix + raw captures land in `Distro-Test/` with the next commit.
+
 ## v1.23.0 - 2026-11-28
 **NEW: `RESUME.md` — the whole project turned into interview-ready resume bullets (list-2 item 9, final).**
 - 15 resume bullets with strong verbs and real numbers, every one linked to the repo section and raw captures that prove it (12-service stack, 57 evidence captures, 157 security packages, GTID replication, SELinux module iterations, HA failover, CIS before/after scans, 4 incident drills, 10+ real bugs root-caused).
