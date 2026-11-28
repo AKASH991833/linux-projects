@@ -95,3 +95,12 @@ First release: the full ABC Technologies production lab.
 - 9 screenshots captured from real runs, with raw text captures in
   Screenshots/raw/
 - Network diagram, lab setup guide, LEARN.md and INTERVIEW.md
+
+## v1.6.0 — 2026-11-28
+**NEW: `14-CIS-Hardening/` — CIS benchmark scan + hardening loop, run for real on RHEL 9.8.**
+- Installed OpenSCAP + RHEL 9 SCAP Security Guide and ran a full **CIS Benchmark for RHEL 9, Level 1 - Server** scan on the real AWS RHEL 9.8 VM: **367 rules, baseline score 61.25 (178 pass / 189 fail / 34 N/A)**. Full HTML report + results XML kept on the VM.
+- Applied the targeted, rollback-safe fixes the scan called out: installed **AIDE**, built the initial database (`aide --init` + promote) and scheduled daily `aide --check` via /etc/cron.d; enabled sudo **`use_pty`** and a **sudo logfile** (/etc/sudoers.d/90-cis-hardening); deployed proper CIS-format login banners (/etc/issue, /etc/issue.net, /etc/motd).
+- Rescanned: **61.25 → 62.25, passing rules 178 → 185**; every fix verified passing in the rescan.
+- 14-CIS-Hardening/README.md documents the full loop: profile choice, install/scan/remediate/rescan commands, results, the intentionally-skipped rules (PAM lockout, NOPASSWD rules, separate partitions — lockout/size risks on a test box), and how to rollback or apply the whole profile.
+- Raw evidence: RHEL-Test/raw/28..30 (baseline scan summary, fixes applied, rescan + verification).
+- **Finding #6 (found by the CIS scan):** the repo's sshd_config set `Banner /etc/ssh/banner.txt`, but the CIS rule for SSH warning banner checks for a *remote* banner file; the repo's own banner text also wasn't CIS-format. Fixed the sshd_config template to `Banner /etc/issue.net` (the CIS-format remote banner now deployed everywhere) — the sshd_enable_warning_banner_net rule re-checked: **pass**. Updated in all three copies: 05-Security/configs/sshd_config, 07-Automation-Monitoring/ansible/templates/sshd_config.j2, 13-Ansible-Automation/roles/sshd/templates/sshd_config.j2.

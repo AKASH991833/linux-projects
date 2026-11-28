@@ -1,0 +1,37 @@
+# cmd: oscap xccdf eval --profile cis (CIS RHEL 9 Benchmark L1 Server) - baseline scan
+# captured: 2026-11-28T04:38:54+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 (t2.micro) | Red Hat Enterprise Linux release 9.8 (Plow)
+
+<score system="urn:xccdf:scoring:default" maximum="100.000000">61.252644
+    189 Result	fail
+     34 Result	notapplicable
+    178 Result	pass
+
+--- the 25 first failures (of 189):
+Title	Install AIDE	Result	fail
+Title	Build and Test AIDE Database	Result	fail
+Title	Configure AIDE to Verify the Audit Tools	Result	fail
+Title	Configure Periodic Execution of AIDE	Result	fail
+Title	Implement Custom Crypto Policy Modules for CIS Benchmark	Result	fail
+Title	Ensure /home Located On Separate Partition	Result	fail
+Title	Ensure /tmp Located On Separate Partition	Result	fail
+Title	Ensure /var Located On Separate Partition	Result	fail
+Title	Ensure /var/log Located On Separate Partition	Result	fail
+Title	Ensure /var/log/audit Located On Separate Partition	Result	fail
+Title	Ensure /var/tmp Located On Separate Partition	Result	fail
+Title	Ensure Only Users Logged In To Real tty Can Execute Sudo - sudo use_pty	Result	fail
+Title	Ensure Sudo Logfile Exists - sudo logfile	Result	fail
+Title	Ensure Users Re-Authenticate for Privilege Escalation - sudo NOPASSWD	Result	fail
+Title	Require Re-Authentication When Using the sudo Command	Result	fail
+Title	Ensure Local Login Warning Banner Is Configured Properly	Result	fail
+Title	Ensure Remote Login Warning Banner Is Configured Properly	Result	fail
+Title	Ensure Active Authselect Profile Includes PAM Modules	Result	fail
+Title	Configure the Use of the pam_faillock.so Module in the /etc/pam.d/password-auth File.	Result	fail
+Title	Configure the Use of the pam_faillock.so Module in the /etc/pam.d/system-auth File.	Result	fail
+Title	Ensure Password History Is Enforced for the Root User	Result	fail
+Title	Limit Password Reuse: password-auth	Result	fail
+Title	Limit Password Reuse: system-auth	Result	fail
+Title	Lock Accounts After Failed Password Attempts	Result	fail
+Title	Ensure Root Account Lockout on Failed Password Attempts	Result	fail
+
+# exit code: 0

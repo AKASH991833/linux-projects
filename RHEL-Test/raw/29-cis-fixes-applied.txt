@@ -1,0 +1,12 @@
+# cmd: targeted CIS fixes (AIDE install+db+cron, sudo use_pty+logfile, login banners)
+# captured: 2026-11-28T04:35:30+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 (t2.micro) | Red Hat Enterprise Linux release 9.8 (Plow)
+
+aide-0.19.2-7.el9.x86_64
+-rw-------. 1 root root 4728109 Nov 28 04:36 /var/lib/aide/aide.db.gz
+0 3 * * * root /usr/sbin/aide --check
+Defaults use_pty
+Defaults logfile="/var/log/sudo.log"
+ABC Technologies internal system. Authorized access only. Activity is monitored and logged.
+
+# exit code: 0

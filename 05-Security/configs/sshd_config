@@ -23,7 +23,7 @@ AllowTcpForwarding no
 PermitTunnel no
 ClientAliveInterval 300
 ClientAliveCountMax 2
-Banner /etc/ssh/banner.txt
+Banner /etc/issue.net
 
 # Logging (fed into rsyslog/journald; see 09-Log-Management)
 SyslogFacility AUTH
