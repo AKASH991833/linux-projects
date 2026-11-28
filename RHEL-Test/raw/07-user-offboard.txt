@@ -1,0 +1,12 @@
+# cmd: sudo -n bash /home/ec2-user/linux-projects-rhel/07-Automation-Monitoring/scripts/user-offboard.sh testuser; id testuser
+# captured: 2026-11-28T03:28:40+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | Linux 5.14.0-687.10.1.el9_8.x86_64
+
+Offboarding testuser ...
+  no live sessions
+  home archived to /backup/leaved-users/testuser_2026-11-28.tar.gz
+  account removed
+Done. Keep /backup/leaved-users/testuser_2026-11-28.tar.gz for 90 days, then delete per data policy.
+id: ‘testuser’: no such user
+
+# exit code: 0

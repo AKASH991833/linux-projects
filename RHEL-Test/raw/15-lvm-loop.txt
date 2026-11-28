@@ -1,0 +1,103 @@
+# cmd: set -x
+IMG=/root/lvm-disk.img
+sudo dd if=/dev/zero of=$IMG bs=1M count=1024 status=none
+LOOP=$(sudo losetup -f --show $IMG); echo "loop device: $LOOP"
+echo "=== repo script, plan mode (as shipped) ==="
+sudo env DISK=$LOOP bash /home/ec2-user/linux-projects-rhel/03-Storage-Management/scripts/lvm-setup.sh
+echo "=== real build, scaled to the 1G loop disk (lab layout: vg_data + lv_shared + lv_backup) ==="
+sudo pvcreate $LOOP
+sudo vgcreate vg_data $LOOP
+sudo lvcreate -L 300M -n lv_shared vg_data
+sudo lvcreate -L 400M -n lv_backup vg_data
+sudo mkfs.xfs /dev/vg_data/lv_shared
+sudo mkfs.xfs /dev/vg_data/lv_backup
+sudo mkdir -p /srv/company-data /mnt/lv-backup
+sudo mount /dev/vg_data/lv_shared /srv/company-data
+sudo mount /dev/vg_data/lv_backup /mnt/lv-backup
+echo "shared data file" | sudo tee /srv/company-data/dept-shared.txt
+echo --- lvs/pvs:; sudo lvs; sudo pvs
+echo --- blkid for fstab:; sudo blkid /dev/vg_data/lv_shared /dev/vg_data/lv_backup
+echo --- mounted:; df -h /srv/company-data /mnt/lv-backup
+ls -l /srv/company-data/
+# captured: 2026-11-28T03:31:39+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 (t2.micro) ami=ami-0af7e19d7f4a36103 region=ap-south-1 | Red Hat Enterprise Linux release 9.8 (Plow)
+
+++ IMG=/root/lvm-disk.img
+++ sudo dd if=/dev/zero of=/root/lvm-disk.img bs=1M count=1024 status=none
++++ sudo losetup -f --show /root/lvm-disk.img
+++ LOOP=/dev/loop0
+++ echo 'loop device: /dev/loop0'
+loop device: /dev/loop0
+++ echo '=== repo script, plan mode (as shipped) ==='
+=== repo script, plan mode (as shipped) ===
+++ sudo env DISK=/dev/loop0 bash /home/ec2-user/linux-projects-rhel/03-Storage-Management/scripts/lvm-setup.sh
+LVM plan for /dev/loop0 (run with --apply to execute):
++ pvcreate /dev/loop0
+++ echo '=== real build, scaled to the 1G loop disk (lab layout: vg_data + lv_shared + lv_backup) ==='
+=== real build, scaled to the 1G loop disk (lab layout: vg_data + lv_shared + lv_backup) ===
+++ sudo pvcreate /dev/loop0
+  Physical volume "/dev/loop0" successfully created.
+  Creating devices file /etc/lvm/devices/system.devices
+++ sudo vgcreate vg_data /dev/loop0
+  Volume group "vg_data" successfully created
+++ sudo lvcreate -L 300M -n lv_shared vg_data
+  Logical volume "lv_shared" created.
+++ sudo lvcreate -L 400M -n lv_backup vg_data
+  Logical volume "lv_backup" created.
+++ sudo mkfs.xfs /dev/vg_data/lv_shared
+meta-data=/dev/vg_data/lv_shared isize=512    agcount=4, agsize=19200 blks
+         =                       sectsz=512   attr=2, projid32bit=1
+         =                       crc=1        finobt=1, sparse=1, rmapbt=0
+         =                       reflink=1    bigtime=1 inobtcount=1 nrext64=0
+data     =                       bsize=4096   blocks=76800, imaxpct=25
+         =                       sunit=0      swidth=0 blks
+naming   =version 2              bsize=4096   ascii-ci=0, ftype=1
+log      =internal log           bsize=4096   blocks=16384, version=2
+         =                       sectsz=512   sunit=0 blks, lazy-count=1
+realtime =none                   extsz=4096   blocks=0, rtextents=0
+Discarding blocks...Done.
+++ sudo mkfs.xfs /dev/vg_data/lv_backup
+meta-data=/dev/vg_data/lv_backup isize=512    agcount=4, agsize=25600 blks
+         =                       sectsz=512   attr=2, projid32bit=1
+         =                       crc=1        finobt=1, sparse=1, rmapbt=0
+         =                       reflink=1    bigtime=1 inobtcount=1 nrext64=0
+data     =                       bsize=4096   blocks=102400, imaxpct=25
+         =                       sunit=0      swidth=0 blks
+naming   =version 2              bsize=4096   ascii-ci=0, ftype=1
+log      =internal log           bsize=4096   blocks=16384, version=2
+         =                       sectsz=512   sunit=0 blks, lazy-count=1
+realtime =none                   extsz=4096   blocks=0, rtextents=0
+Discarding blocks...Done.
+++ sudo mkdir -p /srv/company-data /mnt/lv-backup
+++ sudo mount /dev/vg_data/lv_shared /srv/company-data
+++ sudo mount /dev/vg_data/lv_backup /mnt/lv-backup
+++ sudo tee /srv/company-data/dept-shared.txt
+++ echo 'shared data file'
+shared data file
+++ echo --- lvs/pvs:
+--- lvs/pvs:
+++ sudo lvs
+  LV        VG      Attr       LSize   Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert
+  lv_backup vg_data -wi-ao---- 400.00m                                                    
+  lv_shared vg_data -wi-ao---- 300.00m                                                    
+++ sudo pvs
+  PV         VG      Fmt  Attr PSize    PFree  
+  /dev/loop0 vg_data lvm2 a--  1020.00m 320.00m
+++ echo --- blkid for fstab:
+--- blkid for fstab:
+++ sudo blkid /dev/vg_data/lv_shared /dev/vg_data/lv_backup
+/dev/vg_data/lv_shared: UUID="663918a6-a12e-47ac-9e1d-72883c536c9e" TYPE="xfs"
+/dev/vg_data/lv_backup: UUID="2a6eb347-c66e-4165-a733-02ad1ae4d55e" TYPE="xfs"
+++ echo --- mounted:
+--- mounted:
+++ df -h /srv/company-data /mnt/lv-backup
+Filesystem                     Size  Used Avail Use% Mounted on
+/dev/mapper/vg_data-lv_shared  236M   17M  220M   8% /srv/company-data
+/dev/mapper/vg_data-lv_backup  336M   23M  314M   7% /mnt/lv-backup
+++ ls -l /srv/company-data/
+total 4
+-rw-r--r--. 1 root root 17 Nov 28 03:31 dept-shared.txt
++ echo
+
++ echo '# exit code: 0'
+# exit code: 0

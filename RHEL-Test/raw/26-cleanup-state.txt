@@ -1,0 +1,23 @@
+# cmd: sudo umount /srv/company-data /mnt/lv-backup 2>/dev/null; sudo lvremove -y vg_data; sudo vgremove vg_data; LOOP=$(losetup -j /root/lvm-disk.img | cut -d: -f1); [ -n "$LOOP" ] && sudo pvremove -y $LOOP && sudo losetup -d $LOOP; sudo rm -f /root/lvm-disk.img; sudo rm -rf /var/www/html/selinux-demo /etc/httpd/conf.d/abc-sites.conf /etc/fail2ban/jail.local
+sudo systemctl stop httpd 2>/dev/null; sudo systemctl disable httpd >/dev/null 2>&1
+echo "--- final state:"; systemctl is-active firewalld nginx sshd; getenforce; df -h / | tail -1
+echo "--- practice terminal still serving:"; curl -sk -o /dev/null -w "terminal https: %{http_code}\n" https://127.0.0.1/
+curl -s http://169.254.169.254/latest/meta-data/instance-id -H "X-aws-ec2-metadata-token: AQAEAAbKhgGcxyi6f4F4892E62LHEHPbLfaT6D17mAhHIjrKNGhNrQ=="; echo
+# captured: 2026-11-28T03:39:33+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 (t2.micro) ami=ami-0af7e19d7f4a36103 region=ap-south-1 | Red Hat Enterprise Linux release 9.8 (Plow)
+
+  Logical volume "lv_shared" successfully removed.
+  Logical volume "lv_backup" successfully removed.
+  Volume group "vg_data" successfully removed
+  Labels on physical volume "/dev/loop0" successfully wiped.
+--- final state:
+active
+active
+active
+Enforcing
+/dev/xvda4      8.8G  5.4G  3.5G  62% /
+--- practice terminal still serving:
+terminal https: 401
+i-0eb6a7967b6126df9
+
+# exit code: 0

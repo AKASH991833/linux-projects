@@ -1,0 +1,21 @@
+# cmd: sudo nginx -t -c /tmp/nginx-e2e/nginx.conf && sudo nginx -c /tmp/nginx-e2e/nginx.conf; sleep 1
+echo '--- repo proxy: HTTP vhost should 301 to HTTPS:'; curl -s -o /dev/null -w '%{http_code} -> %{redirect_url}\n' -H 'Host: www.abctech.local' http://127.0.0.1:8081/
+echo '--- HTTPS through the proxy to httpd :8080:'; curl -sk -H 'Host: www.abctech.local' https://127.0.0.1:8443/
+echo '--- security headers from the repo config:'; curl -skI -H 'Host: www.abctech.local' https://127.0.0.1:8443/ | grep -iE 'x-content|x-frame'
+sudo nginx -c /tmp/nginx-e2e/nginx.conf -s stop 2>/dev/null; echo '(test nginx stopped; live nginx untouched)'; systemctl is-active nginx
+# captured: 2026-11-28T03:35:05+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 (t2.micro) ami=ami-0af7e19d7f4a36103 region=ap-south-1 | Red Hat Enterprise Linux release 9.8 (Plow)
+
+nginx: the configuration file /tmp/nginx-e2e/nginx.conf syntax is ok
+nginx: configuration file /tmp/nginx-e2e/nginx.conf test is successful
+--- repo proxy: HTTP vhost should 301 to HTTPS:
+301 -> https://www.abctech.local/
+--- HTTPS through the proxy to httpd :8080:
+<h1>ABC Technologies - public site</h1>
+--- security headers from the repo config:
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+(test nginx stopped; live nginx untouched)
+active
+
+# exit code: 0

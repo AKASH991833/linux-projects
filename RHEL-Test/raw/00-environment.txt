@@ -1,0 +1,27 @@
+# cmd: date -Is; cat /etc/redhat-release; uname -a; df -h /; free -h; sestatus; whoami; sudo -n true && echo SUDO_OK; echo "instance: i-0eb6a7967b6126df9 (t2.micro) ami=ami-0af7e19d7f4a36103"
+# captured: 2026-11-28T03:27:00+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 (t2.micro) ami=ami-0af7e19d7f4a36103 region=ap-south-1 | Red Hat Enterprise Linux release 9.8 (Plow)
+
+2026-11-28T03:27:00+00:00
+Red Hat Enterprise Linux release 9.8 (Plow)
+Linux ip-172-31-1-129.ap-south-1.compute.internal 5.14.0-687.10.1.el9_8.x86_64 #1 SMP PREEMPT_DYNAMIC Mon May 18 15:13:25 EDT 2026 x86_64 x86_64 x86_64 GNU/Linux
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/xvda4      8.8G  4.3G  4.5G  50% /
+               total        used        free      shared  buff/cache   available
+Mem:           761Mi       239Mi       389Mi       5.0Mi       226Mi       521Mi
+Swap:          2.0Gi          0B       2.0Gi
+SELinux status:                 enabled
+SELinuxfs mount:                /sys/fs/selinux
+SELinux root directory:         /etc/selinux
+Loaded policy name:             targeted
+Current mode:                   enforcing
+Mode from config file:          enforcing
+Policy MLS status:              enabled
+Policy deny_unknown status:     allowed
+Memory protection checking:     actual (secure)
+Max kernel policy version:      33
+ec2-user
+SUDO_OK
+instance: i-0eb6a7967b6126df9 (t2.micro) ami=ami-0af7e19d7f4a36103
+
+# exit code: 0

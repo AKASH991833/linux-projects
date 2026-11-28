@@ -1,0 +1,180 @@
+# image: almalinux:9
+# captured: 2026-11-28T03:47:26+00:00
+# how: docker run --rm --privileged on AWS EC2 t2.micro (Ubuntu 26.04 host, ap-south-1), repo mounted read-only, no systemd in a container
+
+Unable to find image 'almalinux:9' locally
+9: Pulling from library/almalinux
+ef535f2a6c41: Pulling fs layer
+605e4c15f3ff: Download complete
+e96ac8cb05fc: Download complete
+ef535f2a6c41: Download complete
+ef535f2a6c41: Pull complete
+Digest: sha256:02df05719ef287ebd0df0a1eedb9172a00bd70703aed7b25660e426b8e0d6047
+Status: Downloaded newer image for almalinux:9
+== os-release ==
+NAME="AlmaLinux"
+VERSION="9.9 (Chartreuse Bobcat)"
+ID="almalinux"
+
+== dnf version ==
+4.14.0
+
+== install test prerequisites (tar procps-ng e2fsprogs dosfstools util-linux) ==
+  libss-1.46.5-8.el9.x86_64                procps-ng-3.3.17-15.el9.x86_64      
+
+
+== 1. sys-health.sh ==
+================ SERVER HEALTH REPORT ================
+Host: 6d9ea3f2c2f2    Date: 2026-11-28 03:47:41 UTC
+
+-- System --
+Kernel:                      Linux 7.0.0-1006-aws
+Uptime:                      up 5 weeks, 6 days, 21 hours, 57 minutes
+Load average:                0.63 0.63 0.44 (CPUs: 1)
+
+-- Memory --
+               total        used        free      shared  buff/cache   available
+Mem:           951Mi       580Mi       107Mi       5.0Mi       393Mi       371Mi
+Swap:             0B          0B          0B
+
+-- Disk usage (thresholds: warn 85%, crit 95%) --
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       6.7G  4.2G  2.5G  63% /src
+
+-- Top 5 processes by memory --
+    PID USER     %MEM %CPU COMMAND
+      1 root      0.3  0.2 bash
+     39 root      0.3  0.0 bash
+     57 root      0.3  0.0 ps
+     58 root      0.2  0.0 head
+
+-- Failed systemd services --
+(systemd not available here)
+
+-- Recent SSH failures (last 24h, if log is readable) --
+
+================ RESULT: OK ================
+(exit 0)
+
+== 2. disk-image-practice.sh (256M image, real mkfs) ==
+== 1. Create a 256MB file to act as a disk ==
+-rw-r--r-- 1 root root 256M Nov 28 03:47 /root/practice-disk.img
+
+== 2. Partition it: 128MB EFI-style p1, rest as Linux p2 (GPT) ==
+Checking that no-one is using this disk right now ... OK
+
+Disk /root/practice-disk.img: 256 MiB, 268435456 bytes, 524288 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+>>> Script header accepted.
+>>> Created a new GPT disklabel (GUID: 93827E62-99F4-3F4E-B6BD-5902D43E02D0).
+/root/practice-disk.img1: Created a new partition 1 of type 'EFI System' and of size 128 MiB.
+/root/practice-disk.img2: Created a new partition 2 of type 'Linux filesystem' and of size 127 MiB.
+/root/practice-disk.img3: Done.
+
+New situation:
+Disklabel type: gpt
+Disk identifier: 93827E62-99F4-3F4E-B6BD-5902D43E02D0
+
+Device                    Start    End Sectors  Size Type
+/root/practice-disk.img1   2048 264191  262144  128M EFI System
+/root/practice-disk.img2 264192 524254  260063  127M Linux filesystem
+
+The partition table has been altered.
+Syncing disks.
+
+== 3. Read the partition table back ==
+Disk /root/practice-disk.img: 256 MiB, 268435456 bytes, 524288 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: gpt
+Disk identifier: 93827E62-99F4-3F4E-B6BD-5902D43E02D0
+
+Device                    Start    End Sectors  Size Type
+/root/practice-disk.img1   2048 264191  262144  128M EFI System
+/root/practice-disk.img2 264192 524254  260063  127M Linux filesystem
+
+== 4. Make filesystems on the partitions (offset trick, no root) ==
+Cannot initialize conversion from codepage 850 to ANSI_X3.4-1968: Invalid argument
+Cannot initialize conversion from ANSI_X3.4-1968 to codepage 850: Invalid argument
+Using internal CP850 conversion table
+p1.img: FAT filesystem created
+p2.img: ext4 filesystem created
+/src/03-Storage-Management/scripts/disk-image-practice.sh: line 51: file: command not found
+(exit 0)
+
+== 3. security-audit.sh (as root) ==
+=========== ABC TECHNOLOGIES SECURITY AUDIT ===========
+Host: 6d9ea3f2c2f2   2026-11-28 03:47:43
+
+1. SSH
+  [WARN] cannot read /etc/ssh/sshd_config
+2. Firewall
+  [WARN] no firewalld/ufw found
+3. SELinux / AppArmor
+  [WARN] no MAC system detected
+4. Accounts
+  [PASS] no empty passwords
+  [PASS] only root has UID 0
+  [WARN] PASS_MAX_DAYS is 99999 (want <= 90)
+5. SUID / world-writable sweep (top hits only)
+  SUID files on system: 8 (review unusual ones: find / -xdev -perm -4000)
+  [PASS] no world-writable files in /tmp and /var/tmp
+6. Updates
+  [WARN] 5 security update line(s) pending - see 10-Patch-Management
+7. Listening services
+  Open listeners:
+
+=================== SCORE: 37/100 (pass 3, warn 5, fail 0) ===================
+(exit 0)
+
+== 4. user-onboard.sh testuser ==
+sudo is not installed here (minimal container?). Skipping sudo grant.
+----------------------------------------
+User created : testuser (Test User)
+Department   : it (group: it)
+First password (expires at first login): KqR+sM/FbvW5Qsyo
+----------------------------------------
+Hand the first password to the employee in person or by phone, never by chat.
+uid=1000(testuser) gid=1001(testuser) groups=1001(testuser),1000(it)
+(exit 0)
+
+== 5. user-offboard.sh testuser ==
+Offboarding testuser ...
+  no live sessions
+  home archived to /backup/leaved-users/testuser_2026-11-28.tar.gz
+  account removed
+Done. Keep /backup/leaved-users/testuser_2026-11-28.tar.gz for 90 days, then delete per data policy.
+id: 'testuser': no such user
+
+== 6. backup.sh full + inc ==
+[2026-11-28 03:47:44] Starting FULL backup of: /etc/hosts /etc/passwd /etc/group /home
+tar: Removing leading `/' from member names
+tar: Removing leading `/' from hard link targets
+[2026-11-28 03:47:44] Full backup written: /backup/6d9ea3f2c2f2_full_2026-11-28_03-47.tar.gz (4.0K)
+[2026-11-28 03:47:44] Rotating backups older than 14 days
+[2026-11-28 03:47:44] Verifying archive integrity
+[2026-11-28 03:47:44] OK: /backup/6d9ea3f2c2f2_full_2026-11-28_03-47.tar.gz is readable. Done.
+[2026-11-28 03:47:45] Starting INCREMENTAL backup of: /etc/hosts /etc/passwd /etc/group /home
+tar: Removing leading `/' from member names
+tar: Removing leading `/' from hard link targets
+[2026-11-28 03:47:45] Incremental backup written: /backup/6d9ea3f2c2f2_inc_2026-11-28_03-47.tar.gz (4.0K)
+[2026-11-28 03:47:45] Rotating backups older than 14 days
+[2026-11-28 03:47:45] Verifying archive integrity
+[2026-11-28 03:47:45] OK: /backup/6d9ea3f2c2f2_inc_2026-11-28_03-47.tar.gz is readable. Done.
+
+== 7. restore-drill.sh ==
+[2026-11-28 03:47:45] Testing restore of: /backup/6d9ea3f2c2f2_inc_2026-11-28_03-47.tar.gz
+[2026-11-28 03:47:45] Step 1/4: checking archive integrity
+[2026-11-28 03:47:45] Step 2/4: archive lists 1 files
+[2026-11-28 03:47:45] Step 3/4: extracting into /tmp/restore-drill/2026-11-28_03-47-45
+[2026-11-28 03:47:45] Extracted 1 files
+[2026-11-28 03:47:45] Step 4/4: readability spot-check
+[2026-11-28 03:47:45] DRILL PASSED: 1 files restored and readable from 6d9ea3f2c2f2_inc_2026-11-28_03-47.tar.gz
+[2026-11-28 03:47:45] Restore point is inside /tmp/restore-drill/2026-11-28_03-47-45 - delete it after review.
+(exit 0)
+
+# docker exit code: 0

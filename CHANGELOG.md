@@ -1,5 +1,32 @@
 # Changelog
 
+## v1.4.0 - 2026-11-28
+
+- RHEL test: the whole project cloned fresh onto a real Red Hat Enterprise
+  Linux 9.8 server (AWS EC2 t2.micro, free tier, ap-south-1, SELinux
+  Enforcing) and executed there - suite, dnf patching, firewalld, SELinux
+  relabel demo, real LVM build on a loop disk, the Ansible baseline applied
+  for real, Apache vhosts served (200 / 403), nginx proxy with TLS + security
+  headers, NFS, Samba, fail2ban, logrotate/rsyslog validation, systemd timer
+  firing a real backup, rsync snapshots, and the compose stack's images on
+  RHEL-native podman. 33 raw run captures in `RHEL-Test/`.
+- Distro matrix: the portable scripts run inside fresh Rocky Linux 9,
+  AlmaLinux 9, CentOS Stream 9, Fedora and Red Hat UBI 9 containers (docker,
+  privileged; honestly labeled - no systemd in containers). Raw captures in
+  `Distro-Test/`.
+- Fixes found BY the RHEL test:
+  - ansible/baseline.yml referenced `templates/sshd_config.j2`, which was
+    missing from the repo - the playbook could never have run. Template added
+    (the hardened config from 05-Security); playbook now green on real RHEL 9.
+  - rsync-backup.sh failed against a fresh Server-02 (rsync will not create a
+    missing DEST_ROOT) - added `--mkpath` (rsync >= 3.2.3).
+  - user-onboard.sh crashed writing /etc/sudoers.d on systems without sudo
+    (minimal containers) - now checks and skips with a clear message.
+- Honest findings (not repo bugs): the AWS RHEL 9.8 AMI ships without
+  firewalld and lvm2; logrotate refuses non-root-owned config files; RHEL's
+  SELinux policy keeps test port 8080 out of http_port_t until semanage adds
+  it; UBI 9 has no e2fsprogs/dosfstools without a subscription.
+
 ## v1.3.0 - 2026-11-28
 
 - Second live AWS test batch (same EC2 free-tier server): Apache vhosts really

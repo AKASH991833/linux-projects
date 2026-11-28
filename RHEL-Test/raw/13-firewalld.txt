@@ -1,0 +1,33 @@
+# cmd: sudo systemctl enable --now firewalld; firewall-cmd --state; sudo firewall-cmd --permanent --add-service=ssh --add-service=http --add-service=https; sudo firewall-cmd --reload; echo --- public zone:; sudo firewall-cmd --list-all; echo --- demo add/remove a port:; sudo firewall-cmd --add-port=8080/tcp; sudo firewall-cmd --list-ports; sudo firewall-cmd --remove-port=8080/tcp; sudo firewall-cmd --list-ports; echo --- terminal still reachable:; curl -sk -o /dev/null -w "launcher https status: %{http_code}\n" https://127.0.0.1/
+# captured: 2026-11-28T03:31:13+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 (t2.micro) ami=ami-0af7e19d7f4a36103 region=ap-south-1 | Red Hat Enterprise Linux release 9.8 (Plow)
+
+Authorization failed.
+    Make sure polkit agent is running or run the application as superuser.
+Warning: ALREADY_ENABLED: ssh
+success
+success
+--- public zone:
+public (active)
+  target: default
+  icmp-block-inversion: no
+  interfaces: eth0
+  sources: 
+  services: cockpit dhcpv6-client http https ssh
+  ports: 
+  protocols: 
+  forward: yes
+  masquerade: no
+  forward-ports: 
+  source-ports: 
+  icmp-blocks: 
+  rich rules: 
+--- demo add/remove a port:
+success
+8080/tcp
+success
+
+--- terminal still reachable:
+launcher https status: 401
+
+# exit code: 0

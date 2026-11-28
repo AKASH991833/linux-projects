@@ -1,0 +1,37 @@
+# cmd: echo '--- logrotate -d on the repo rotation config:'; sudo logrotate -d /home/ec2-user/linux-projects-rhel/09-Log-Management/configs/abc-tech.logrotate 2>&1 | grep -vE '^$' | head -25
+echo; echo '--- rsyslogd -N1 on a conf that includes the repo forwarding rules:'
+printf 'global(workDirectory="/var/lib/rsyslog")\nmodule(load="builtin:omfile")\n' > /tmp/rsyslog-abc.conf
+grep -vE '^\s*#' /home/ec2-user/linux-projects-rhel/09-Log-Management/configs/50-abc.conf | grep -vE '^\s*$' >> /tmp/rsyslog-abc.conf
+sudo rsyslogd -N1 -f /tmp/rsyslog-abc.conf
+# captured: 2026-11-28T03:35:25+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 (t2.micro) ami=ami-0af7e19d7f4a36103 region=ap-south-1 | Red Hat Enterprise Linux release 9.8 (Plow)
+
+--- logrotate -d on the repo rotation config:
+WARNING: logrotate in debug mode does nothing except printing debug messages!  Consider using verbose mode (-v) instead if this is not what you want.
+error: Ignoring /home/ec2-user/linux-projects-rhel/09-Log-Management/configs/abc-tech.logrotate because the file owner is wrong (should be root or user with uid 0).
+Reading state from file: /var/lib/logrotate/logrotate.status
+Allocating hash table for state file, size 64 entries
+Creating new state
+Creating new state
+Creating new state
+Creating new state
+Creating new state
+Creating new state
+Creating new state
+Creating new state
+Creating new state
+Creating new state
+Creating new state
+Creating new state
+Creating new state
+Creating new state
+Creating new state
+Creating new state
+Creating new state
+Handling 0 logs
+
+--- rsyslogd -N1 on a conf that includes the repo forwarding rules:
+rsyslogd: version 8.2510.0-2.el9, config validation run (level 1), master config /tmp/rsyslog-abc.conf
+rsyslogd: End of config validation run. Bye.
+
+# exit code: 0

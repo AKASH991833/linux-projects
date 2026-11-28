@@ -1,0 +1,26 @@
+# cmd: echo "--- repo exports file (targets the lab LAN; single-VM adaptation: export to localhost):"; cat /home/ec2-user/linux-projects-rhel/04-Services/configs/exports
+echo "/srv/company-data 127.0.0.1(rw,sync,no_subtree_check,no_root_squash)" | sudo tee /etc/exports.d/abc-test.exports
+sudo systemctl start nfs-server; sudo exportfs -ra; sudo exportfs -v | grep company-data
+showmount -e localhost
+sudo mkdir -p /mnt/nfs-test; sudo mount -t nfs localhost:/srv/company-data /mnt/nfs-test
+ls -l /mnt/nfs-test/; cat /mnt/nfs-test/dept-shared.txt
+sudo umount /mnt/nfs-test; sudo systemctl stop nfs-server; sudo rm -f /etc/exports.d/abc-test.exports; sudo exportfs -ra
+# captured: 2026-11-28T03:35:17+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 (t2.micro) ami=ami-0af7e19d7f4a36103 region=ap-south-1 | Red Hat Enterprise Linux release 9.8 (Plow)
+
+--- repo exports file (targets the lab LAN; single-VM adaptation: export to localhost):
+# /etc/exports on Server-01 - NFS export of company data to the internal LAN only
+/srv/company-data  192.168.10.0/24(rw,sync,no_subtree_check,root_squash)
+/backup            server-02.abc.local(rw,sync,no_subtree_check,no_root_squash)
+
+# Apply:  sudo exportfs -ra && sudo firewall-cmd --permanent --add-service=nfs && sudo firewall-cmd --reload
+# Client mount:  sudo mount -t nfs server-01.abc.local:/srv/company-data /mnt/company-data
+/srv/company-data 127.0.0.1(rw,sync,no_subtree_check,no_root_squash)
+/srv/company-data
+Export list for localhost:
+/srv/company-data 127.0.0.1
+total 4
+-rw-r--r--. 1 root root 17 Nov 28 03:31 dept-shared.txt
+shared data file
+
+# exit code: 0

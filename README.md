@@ -6,7 +6,7 @@ admin workstation and a client desktop). Every task is documented the way a real
 company would want it: the problem, the exact commands, the config files, and a
 screenshot captured from a real run.
 
-![Linux](https://img.shields.io/badge/Linux-Rocky%209%20%2F%20Ubuntu-blue)
+![Linux](https://img.shields.io/badge/Linux-Rocky%209%20%2F%20RHEL%209%20%2F%20Ubuntu-blue)
 ![Level](https://img.shields.io/badge/level-production-green)
 ![Phases](https://img.shields.io/badge/phases-8-orange)
 ![Scenarios](https://img.shields.io/badge/real%20scenarios-11-red)
@@ -42,6 +42,8 @@ screenshot captured from a real run.
 | [11-Runbooks-SOP](11-Runbooks-SOP/) | Step-by-step SOPs a new hire can follow |
 | [12-Docker-Basics](12-Docker-Basics/) | Containers for the same web stack: images, volumes, networks, compose |
 | [AWS-Test](AWS-Test/) | The whole project tested live on a real AWS EC2 server (free tier), raw outputs included |
+| [RHEL-Test](RHEL-Test/) | The whole project tested live on real Red Hat Enterprise Linux 9.8 (AWS free tier), raw outputs included |
+| [Distro-Test](Distro-Test/) | The portable scripts run across Rocky 9, AlmaLinux 9, CentOS Stream 9, Fedora and UBI 9, raw outputs included |
 | [Network-Diagrams](Network-Diagrams/) | Lab architecture diagram |
 | [Screenshots](Screenshots/) | Index of every screenshot plus the raw text capture behind each one |
 | [Documentation](Documentation/) | Lab setup guide (2 VMs on an 8 GB laptop) |

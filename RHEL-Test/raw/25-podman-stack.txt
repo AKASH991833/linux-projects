@@ -1,0 +1,55 @@
+# cmd: sudo podman network create abcnet 2>/dev/null
+sudo podman run -d --name abc-db --network abcnet -e MARIADB_DATABASE=abcdb -e MARIADB_USER=abcapp -e MARIADB_PASSWORD_FILE=/run/secrets/db_password -e MARIADB_RANDOM_ROOT_PASSWORD=yes -v /tmp/abc-stack/db_password.txt:/run/secrets/db_password:ro,Z docker.io/library/mariadb:11
+sudo podman run -d --name abc-web --network abcnet -p 8082:80 -v /tmp/abc-stack/website:/usr/share/nginx/html:ro,Z docker.io/library/nginx:stable
+sleep 3; sudo podman ps --format 'table {{.Names}} {{.Image}} {{.Status}}'
+echo '--- web answers on 8082:'; curl -s http://127.0.0.1:8082/
+echo '--- waiting for mariadb to accept connections:'
+for i in $(seq 1 12); do sudo podman exec abc-db mariadb -uabcapp -pabc-secret-pw abcdb -e 'select 1 as ok' 2>/dev/null && break; sleep 5; done
+echo '--- images are the same tags as the repo docker-compose.yml, engine is podman (RHEL-native):'; grep -E 'image:' /home/ec2-user/linux-projects-rhel/12-Docker-Basics/docker-compose.yml
+sudo podman rm -f abc-web abc-db; sudo podman network rm abcnet; sudo rm -rf /tmp/abc-stack; echo '(stack removed)'
+# captured: 2026-11-28T03:36:59+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 (t2.micro) ami=ami-0af7e19d7f4a36103 region=ap-south-1 | Red Hat Enterprise Linux release 9.8 (Plow)
+
+abcnet
+Trying to pull docker.io/library/mariadb:11...
+Getting image source signatures
+Copying blob sha256:376a883dbf3d4f19e791d2618827c5b3625fd6832f1e922231b0ba3e3d0f1bce
+Copying blob sha256:8e8df94085bf9af8de500d2042195f1819a4c381b7f3be2a6b920cab65039050
+Copying blob sha256:1a8c62f555e8754421783564cc422461a7f445cf3c4aad714f6d46e5e691b5e8
+Copying blob sha256:3b4cb71eac5fcbd62f1cc0462cd76db9704170604b048c2c1f522262dab3bfbb
+Copying blob sha256:b6e5f9191c13d5414c696afd1ae9d11bf94cb07a1fdee2d13a3616b2cfe94b48
+Copying blob sha256:14373d962eb268e60fd9ec6c8427476bc87f6c9109ec45db3db5fffa7a0b09ae
+Copying blob sha256:00c71c91d998f1103b387950eb1f667a5306e68792f2378a635e06e1e6ec031e
+Copying blob sha256:e548220743e071a588196721f7cc417f8ee49aafdbc2317ac03b77fe1e083994
+Copying config sha256:10257c00055f1f6a244dc170e19d54b13b3bfc293b93c25716707715b70e3416
+Writing manifest to image destination
+087f4cb05fcc08fbc6b9fc6aa4754969a576d57c990b4eb33d522b4d6317124f
+Trying to pull docker.io/library/nginx:stable...
+Getting image source signatures
+Copying blob sha256:6666119ed60630ef702be4ba4ecf472fa7479206fec559d9f360376214f3dbe7
+Copying blob sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861
+Copying blob sha256:6ceef181c6145b27e864df5db732bcd9c1158bac884a90edda00be8d3b198923
+Copying blob sha256:2aa14e7b2c461a6bbcbc9129ec499c564291b64972e680ef7f94d57a0c07ed8e
+Copying blob sha256:ee1d33bfeafb03647646c943d303ca3962d66353876f36cc60a279074e586b29
+Copying blob sha256:3228aab0b81dbbfdf28db9cc1d3b74c85dedf6290d8d2f3bb7ca21170d1380b2
+Copying blob sha256:8dca759e8d6f162ae92b15c3298cc79da8c841f3c75f8484bd6f1cccb6c0984a
+Copying config sha256:77a4afeb99e02e0b067b4cb9c21e59eb8d9265d61289ab5a87510706ace581b5
+Writing manifest to image destination
+a373a471083f6a40194ef41328cdeb69bf54a4b604e76e5fb49f4531d3bbe920
+NAMES       IMAGE                           STATUS
+abc-db      docker.io/library/mariadb:11    Up 16 seconds
+abc-web     docker.io/library/nginx:stable  Up 3 seconds
+--- web answers on 8082:
+<h1>ABC stack on RHEL podman</h1>
+--- waiting for mariadb to accept connections:
+ok
+1
+--- images are the same tags as the repo docker-compose.yml, engine is podman (RHEL-native):
+    image: nginx:stable
+    image: mariadb:11
+abc-web
+abc-db
+abcnet
+(stack removed)
+
+# exit code: 0

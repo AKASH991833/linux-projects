@@ -1,0 +1,11 @@
+# cmd: git clone https://github.com/AKASH991833/linux-projects.git /home/ec2-user/linux-projects-rhel && cd /home/ec2-user/linux-projects-rhel && git log --oneline -3 && git describe --tags 2>/dev/null; find . -name '*.sh' | wc -l
+# captured: 2026-11-28T03:28:26+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 (t2.micro) ami=ami-0af7e19d7f4a36103 region=ap-south-1 | Red Hat Enterprise Linux release 9.8 (Plow)
+
+Cloning into '/home/ec2-user/linux-projects-rhel'...
+56ce359 v1.3.0: second live AWS test batch (services, timer, docker) + 3 config fixes found by testing
+ec5899f v1.2.1: disk-image free-space guard (found in live AWS test) + run-all-tests.sh
+768ef9a v1.2.0: full test on live AWS EC2 (t2.micro free tier, Ubuntu 26.04) - 13 raw run captures
+11
+
+# exit code: 0

@@ -1,0 +1,14 @@
+# cmd: sudo -n bash /home/ec2-user/linux-projects-rhel/06-Backup-Recovery/scripts/restore-drill.sh
+# captured: 2026-11-28T03:28:48+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | Linux 5.14.0-687.10.1.el9_8.x86_64
+
+[2026-11-28 03:28:48] Testing restore of: /backup/ip-172-31-1-129_inc_2026-11-28_03-28.tar.gz
+[2026-11-28 03:28:48] Step 1/4: checking archive integrity
+[2026-11-28 03:28:48] Step 2/4: archive lists 3 files
+[2026-11-28 03:28:48] Step 3/4: extracting into /tmp/restore-drill/2026-11-28_03-28-48
+[2026-11-28 03:28:48] Extracted 3 files
+[2026-11-28 03:28:48] Step 4/4: readability spot-check
+[2026-11-28 03:28:48] DRILL PASSED: 3 files restored and readable from ip-172-31-1-129_inc_2026-11-28_03-28.tar.gz
+[2026-11-28 03:28:48] Restore point is inside /tmp/restore-drill/2026-11-28_03-28-48 - delete it after review.
+
+# exit code: 0

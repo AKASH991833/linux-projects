@@ -1,0 +1,338 @@
+# cmd: dnf repolist; echo ---; sudo dnf check-update; echo "(100 = updates available, 0 = none)"; echo ---; sudo dnf updateinfo list security 2>/dev/null | tail -8; echo ---; sudo dnf history | head -8
+# captured: 2026-11-28T03:31:06+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 (t2.micro) ami=ami-0af7e19d7f4a36103 region=ap-south-1 | Red Hat Enterprise Linux release 9.8 (Plow)
+
+Not root, Subscription Management repositories not updated
+repo id                     repo name
+epel                        Extra Packages for Enterprise Linux 9 - x86_64
+epel-cisco-openh264         Extra Packages for Enterprise Linux 9 openh264 (From Cisco) - x86_64
+rhel-9-appstream-rhui-rpms  Red Hat Enterprise Linux 9 for x86_64 - AppStream from RHUI (RPMs)
+rhel-9-baseos-rhui-rpms     Red Hat Enterprise Linux 9 for x86_64 - BaseOS from RHUI (RPMs)
+rhui-client-config-server-9 Red Hat Enterprise Linux 9 Client Configuration
+---
+Updating Subscription Management repositories.
+Unable to read consumer identity
+
+This system is not registered with an entitlement server. You can use "rhc" or "subscription-manager" to register.
+
+Last metadata expiration check: 0:02:57 ago on Sat 28 Nov 2026 03:28:11 AM UTC.
+
+NetworkManager.x86_64                     1:1.54.4-3.el9                 rhel-9-baseos-rhui-rpms    
+NetworkManager-cloud-setup.x86_64         1:1.54.4-3.el9                 rhel-9-appstream-rhui-rpms 
+NetworkManager-libnm.x86_64               1:1.54.4-3.el9                 rhel-9-baseos-rhui-rpms    
+NetworkManager-team.x86_64                1:1.54.4-3.el9                 rhel-9-baseos-rhui-rpms    
+NetworkManager-tui.x86_64                 1:1.54.4-3.el9                 rhel-9-baseos-rhui-rpms    
+aardvark-dns.x86_64                       3:1.17.1-1.el9                 rhel-9-appstream-rhui-rpms 
+acl.x86_64                                2.4.0-2.el9                    rhel-9-baseos-rhui-rpms    
+attr.x86_64                               2.6.0-2.el9                    rhel-9-baseos-rhui-rpms    
+audit.x86_64                              3.1.5-9.el9                    rhel-9-baseos-rhui-rpms    
+audit-libs.x86_64                         3.1.5-9.el9                    rhel-9-baseos-rhui-rpms    
+authselect.x86_64                         1.2.7-1.el9                    rhel-9-baseos-rhui-rpms    
+authselect-compat.x86_64                  1.2.7-1.el9                    rhel-9-appstream-rhui-rpms 
+authselect-libs.x86_64                    1.2.7-1.el9                    rhel-9-baseos-rhui-rpms    
+bluez.x86_64                              5.87+1.git30db66dc971b-1.el9_8 rhel-9-baseos-rhui-rpms    
+ca-certificates.noarch                    2026.2.92_v9.0.319-90.3.el9_8  rhel-9-baseos-rhui-rpms    
+cloud-init.noarch                         24.4-8.el9_8.1                 rhel-9-appstream-rhui-rpms 
+conmon.x86_64                             3:2.2.1-2.el9_8                rhel-9-appstream-rhui-rpms 
+container-selinux.noarch                  4:2.250.0-1.el9                rhel-9-appstream-rhui-rpms 
+containers-common.x86_64                  5:5.8-2.el9                    rhel-9-appstream-rhui-rpms 
+coreutils.x86_64                          8.32-43.el9                    rhel-9-baseos-rhui-rpms    
+coreutils-common.x86_64                   8.32-43.el9                    rhel-9-baseos-rhui-rpms    
+criu.x86_64                               3.19-6.el9                     rhel-9-appstream-rhui-rpms 
+criu-libs.x86_64                          3.19-6.el9                     rhel-9-appstream-rhui-rpms 
+crun.x86_64                               1.29.1-1.el9                   rhel-9-appstream-rhui-rpms 
+crypto-policies.noarch                    20260714-1.git65b74f7.el9      rhel-9-baseos-rhui-rpms    
+crypto-policies-scripts.noarch            20260714-1.git65b74f7.el9      rhel-9-baseos-rhui-rpms    
+cryptsetup-libs.x86_64                    2.8.6-2.el9                    rhel-9-baseos-rhui-rpms    
+curl.x86_64                               7.76.1-44.el9_9.1              rhel-9-baseos-rhui-rpms    
+dbus.x86_64                               1:1.12.20-10.el9               rhel-9-baseos-rhui-rpms    
+dbus-broker.x86_64                        28-10.el9_9                    rhel-9-baseos-rhui-rpms    
+dbus-common.noarch                        1:1.12.20-10.el9               rhel-9-baseos-rhui-rpms    
+dbus-libs.x86_64                          1:1.12.20-10.el9               rhel-9-baseos-rhui-rpms    
+dbus-tools.x86_64                         1:1.12.20-10.el9               rhel-9-baseos-rhui-rpms    
+device-mapper.x86_64                      9:1.02.207-6.el9               rhel-9-baseos-rhui-rpms    
+device-mapper-libs.x86_64                 9:1.02.207-6.el9               rhel-9-baseos-rhui-rpms    
+dhcp-client.x86_64                        12:4.4.2-22.b1.el9_9.1         rhel-9-baseos-rhui-rpms    
+dhcp-common.noarch                        12:4.4.2-22.b1.el9_9.1         rhel-9-baseos-rhui-rpms    
+dnf.noarch                                4.14.0-37.el9                  rhel-9-baseos-rhui-rpms    
+dnf-data.noarch                           4.14.0-37.el9                  rhel-9-baseos-rhui-rpms    
+dnf-plugins-core.noarch                   4.3.0-27.el9                   rhel-9-baseos-rhui-rpms    
+dracut.x86_64                             057-126.git20260813.el9        rhel-9-baseos-rhui-rpms    
+dracut-config-generic.x86_64              057-126.git20260813.el9        rhel-9-baseos-rhui-rpms    
+dracut-network.x86_64                     057-126.git20260813.el9        rhel-9-baseos-rhui-rpms    
+dracut-squash.x86_64                      057-126.git20260813.el9        rhel-9-baseos-rhui-rpms    
+elfutils-debuginfod-client.x86_64         0.195-1.el9                    rhel-9-baseos-rhui-rpms    
+elfutils-default-yama-scope.noarch        0.195-1.el9                    rhel-9-baseos-rhui-rpms    
+elfutils-libelf.x86_64                    0.195-1.el9                    rhel-9-baseos-rhui-rpms    
+elfutils-libs.x86_64                      0.195-1.el9                    rhel-9-baseos-rhui-rpms    
+ethtool.x86_64                            2:6.19-1.el9                   rhel-9-baseos-rhui-rpms    
+expat.x86_64                              2.5.0-9.el9_9.8                rhel-9-baseos-rhui-rpms    
+file.x86_64                               5.39-19.el9                    rhel-9-baseos-rhui-rpms    
+file-libs.x86_64                          5.39-19.el9                    rhel-9-baseos-rhui-rpms    
+fuse-overlayfs.x86_64                     1.17-1.el9                     rhel-9-appstream-rhui-rpms 
+fwupd.x86_64                              2.1.6-1.el9                    rhel-9-baseos-rhui-rpms    
+gawk.x86_64                               5.1.0-7.el9                    rhel-9-baseos-rhui-rpms    
+gawk-all-langpacks.x86_64                 5.1.0-7.el9                    rhel-9-appstream-rhui-rpms 
+glib2.x86_64                              2.68.4-29.el9_9.1              rhel-9-baseos-rhui-rpms    
+glibc.x86_64                              2.34-290.el9_9                 rhel-9-baseos-rhui-rpms    
+glibc-common.x86_64                       2.34-290.el9_9                 rhel-9-baseos-rhui-rpms    
+glibc-gconv-extra.x86_64                  2.34-290.el9_9                 rhel-9-baseos-rhui-rpms    
+glibc-langpack-en.x86_64                  2.34-290.el9_9                 rhel-9-baseos-rhui-rpms    
+gnutls.x86_64                             3.8.10-9.el9_8                 rhel-9-baseos-rhui-rpms    
+grub2-common.noarch                       1:2.06-134.el9                 rhel-9-baseos-rhui-rpms    
+grub2-efi-x64.x86_64                      1:2.06-134.el9                 rhel-9-baseos-rhui-rpms    
+grub2-pc.x86_64                           1:2.06-134.el9                 rhel-9-baseos-rhui-rpms    
+grub2-pc-modules.noarch                   1:2.06-134.el9                 rhel-9-baseos-rhui-rpms    
+grub2-tools.x86_64                        1:2.06-134.el9                 rhel-9-baseos-rhui-rpms    
+grub2-tools-minimal.x86_64                1:2.06-134.el9                 rhel-9-baseos-rhui-rpms    
+gzip.x86_64                               1.12-2.el9_8                   rhel-9-baseos-rhui-rpms    
+hwdata.noarch                             0.348-9.24.el9                 rhel-9-baseos-rhui-rpms    
+ima-evm-utils.x86_64                      1.6.2-4.el9                    rhel-9-baseos-rhui-rpms    
+initscripts-rename-device.x86_64          10.11.9-2.el9                  rhel-9-baseos-rhui-rpms    
+initscripts-service.noarch                10.11.9-2.el9                  rhel-9-baseos-rhui-rpms    
+insights-client.noarch                    3.9.5-1.el9                    rhel-9-appstream-rhui-rpms 
+insights-core.noarch                      3.8.4-1.el9_9                  rhel-9-appstream-rhui-rpms 
+insights-core-selinux.noarch              3.8.4-1.el9_9                  rhel-9-appstream-rhui-rpms 
+iproute.x86_64                            6.17.0-3.el9                   rhel-9-baseos-rhui-rpms    
+iproute-tc.x86_64                         6.17.0-3.el9                   rhel-9-baseos-rhui-rpms    
+jq.x86_64                                 1.6-21.el9_9                   rhel-9-baseos-rhui-rpms    
+kbd.x86_64                                2.4.0-12.el9_8                 rhel-9-baseos-rhui-rpms    
+kbd-legacy.noarch                         2.4.0-12.el9_8                 rhel-9-baseos-rhui-rpms    
+kbd-misc.noarch                           2.4.0-12.el9_8                 rhel-9-baseos-rhui-rpms    
+kernel.x86_64                             5.14.0-741.28.1.el9_9          rhel-9-baseos-rhui-rpms    
+kernel-core.x86_64                        5.14.0-741.28.1.el9_9          rhel-9-baseos-rhui-rpms    
+kernel-modules.x86_64                     5.14.0-741.28.1.el9_9          rhel-9-baseos-rhui-rpms    
+kernel-modules-core.x86_64                5.14.0-741.28.1.el9_9          rhel-9-baseos-rhui-rpms    
+kernel-tools.x86_64                       5.14.0-741.28.1.el9_9          rhel-9-baseos-rhui-rpms    
+kernel-tools-libs.x86_64                  5.14.0-741.28.1.el9_9          rhel-9-baseos-rhui-rpms    
+kexec-tools.x86_64                        2.0.29-18.el9                  rhel-9-baseos-rhui-rpms    
+kpartx.x86_64                             0.8.7-47.el9                   rhel-9-baseos-rhui-rpms    
+krb5-libs.x86_64                          1.21.1-10.el9_9.2              rhel-9-baseos-rhui-rpms    
+libacl.x86_64                             2.4.0-2.el9                    rhel-9-baseos-rhui-rpms    
+libarchive.x86_64                         3.5.3-11.el9_8                 rhel-9-baseos-rhui-rpms    
+libattr.x86_64                            2.6.0-2.el9                    rhel-9-baseos-rhui-rpms    
+libblkid.x86_64                           2.37.4-28.el9_9.1              rhel-9-baseos-rhui-rpms    
+libblockdev.x86_64                        2.28-17.el9                    rhel-9-appstream-rhui-rpms 
+libblockdev-crypto.x86_64                 2.28-17.el9                    rhel-9-appstream-rhui-rpms 
+libblockdev-fs.x86_64                     2.28-17.el9                    rhel-9-appstream-rhui-rpms 
+libblockdev-loop.x86_64                   2.28-17.el9                    rhel-9-appstream-rhui-rpms 
+libblockdev-mdraid.x86_64                 2.28-17.el9                    rhel-9-appstream-rhui-rpms 
+libblockdev-part.x86_64                   2.28-17.el9                    rhel-9-appstream-rhui-rpms 
+libblockdev-swap.x86_64                   2.28-17.el9                    rhel-9-appstream-rhui-rpms 
+libblockdev-utils.x86_64                  2.28-17.el9                    rhel-9-appstream-rhui-rpms 
+libbrotli.x86_64                          1.0.9-10.el9_8.1               rhel-9-baseos-rhui-rpms    
+libcap.x86_64                             2.48-10.el9_8.1                rhel-9-baseos-rhui-rpms    
+libcurl.x86_64                            7.76.1-44.el9_9.1              rhel-9-baseos-rhui-rpms    
+libdnf.x86_64                             0.69.0-20.el9                  rhel-9-baseos-rhui-rpms    
+libdnf-plugin-subscription-manager.x86_64 1.29.55-1.el9                  rhel-9-baseos-rhui-rpms    
+libeconf.x86_64                           0.4.1-7.el9_8                  rhel-9-baseos-rhui-rpms    
+libevent.x86_64                           2.1.13-1.el9_8                 rhel-9-baseos-rhui-rpms    
+libfdisk.x86_64                           2.37.4-28.el9_9.1              rhel-9-baseos-rhui-rpms    
+libgcc.x86_64                             11.5.0-17.el9_9                rhel-9-baseos-rhui-rpms    
+libgcrypt.x86_64                          1.10.0-13.el9_8                rhel-9-baseos-rhui-rpms    
+libgomp.x86_64                            11.5.0-17.el9_9                rhel-9-baseos-rhui-rpms    
+libkcapi.x86_64                           1.4.0-3.el9_8                  rhel-9-baseos-rhui-rpms    
+libkcapi-hmaccalc.x86_64                  1.4.0-3.el9_8                  rhel-9-baseos-rhui-rpms    
+libldb.x86_64                             4.24.5-2.el9                   rhel-9-baseos-rhui-rpms    
+libmount.x86_64                           2.37.4-28.el9_9.1              rhel-9-baseos-rhui-rpms    
+libnghttp2.x86_64                         1.43.0-8.el9                   rhel-9-baseos-rhui-rpms    
+libseccomp.x86_64                         2.5.6-1.el9                    rhel-9-baseos-rhui-rpms    
+libselinux.x86_64                         3.6-4.el9                      rhel-9-baseos-rhui-rpms    
+libselinux-utils.x86_64                   3.6-4.el9                      rhel-9-baseos-rhui-rpms    
+libsmartcols.x86_64                       2.37.4-28.el9_9.1              rhel-9-baseos-rhui-rpms    
+libsolv.x86_64                            0.7.24-6.el9_8                 rhel-9-baseos-rhui-rpms    
+libssh.x86_64                             0.10.4-19.el9_8                rhel-9-baseos-rhui-rpms    
+libssh-config.noarch                      0.10.4-19.el9_8                rhel-9-baseos-rhui-rpms    
+libsss_certmap.x86_64                     2.9.9-3.el9                    rhel-9-baseos-rhui-rpms    
+libsss_idmap.x86_64                       2.9.9-3.el9                    rhel-9-baseos-rhui-rpms    
+libsss_nss_idmap.x86_64                   2.9.9-3.el9                    rhel-9-baseos-rhui-rpms    
+libsss_sudo.x86_64                        2.9.9-3.el9                    rhel-9-baseos-rhui-rpms    
+libstdc++.x86_64                          11.5.0-17.el9_9                rhel-9-baseos-rhui-rpms    
+libtalloc.x86_64                          2.4.4-1.el9                    rhel-9-baseos-rhui-rpms    
+libtasn1.x86_64                           4.16.0-10.el9_8                rhel-9-baseos-rhui-rpms    
+libtdb.x86_64                             1.4.15-1.el9                   rhel-9-baseos-rhui-rpms    
+libudisks2.x86_64                         2.9.4-15.el9_9                 rhel-9-appstream-rhui-rpms 
+libusbx.x86_64                            1.0.30-1.el9_8                 rhel-9-baseos-rhui-rpms    
+libuuid.x86_64                            2.37.4-28.el9_9.1              rhel-9-baseos-rhui-rpms    
+libxml2.x86_64                            2.9.13-18.el9_9.1              rhel-9-baseos-rhui-rpms    
+libxmlb.x86_64                            0.3.28-1.el9                   rhel-9-baseos-rhui-rpms    
+linux-firmware.noarch                     20261026-161.5.el9_8           rhel-9-baseos-rhui-rpms    
+linux-firmware-whence.noarch              20261026-161.5.el9_8           rhel-9-baseos-rhui-rpms    
+lmdb-libs.x86_64                          0.9.32-1.el9                   rhel-9-baseos-rhui-rpms    
+lsscsi.x86_64                             0.32-8.el9                     rhel-9-baseos-rhui-rpms    
+mdadm.x86_64                              4.4-4.el9_9.1                  rhel-9-baseos-rhui-rpms    
+microcode_ctl.noarch                      4:20260812-1.el9               rhel-9-baseos-rhui-rpms    
+mokutil.x86_64                            2:0.7.2-6.el9_9                rhel-9-baseos-rhui-rpms    
+netavark.x86_64                           3:1.17.2-3.el9                 rhel-9-appstream-rhui-rpms 
+nftables.x86_64                           1:1.0.9-9.el9_8                rhel-9-baseos-rhui-rpms    
+nginx.x86_64                              2:1.20.1-32.el9_9.2            rhel-9-appstream-rhui-rpms 
+nginx-core.x86_64                         2:1.20.1-32.el9_9.2            rhel-9-appstream-rhui-rpms 
+nginx-filesystem.noarch                   2:1.20.1-32.el9_9.2            rhel-9-appstream-rhui-rpms 
+nspr.x86_64                               4.39.0-5.el9_6                 rhel-9-appstream-rhui-rpms 
+nss.x86_64                                3.124.0-5.el9_6                rhel-9-appstream-rhui-rpms 
+nss-softokn.x86_64                        3.124.0-5.el9_6                rhel-9-appstream-rhui-rpms 
+nss-softokn-freebl.x86_64                 3.124.0-5.el9_6                rhel-9-appstream-rhui-rpms 
+nss-sysinit.x86_64                        3.124.0-5.el9_6                rhel-9-appstream-rhui-rpms 
+nss-util.x86_64                           3.124.0-5.el9_6                rhel-9-appstream-rhui-rpms 
+openldap.x86_64                           2.6.13-1.el9                   rhel-9-baseos-rhui-rpms    
+openssh.x86_64                            9.9p1-17.el9_9                 rhel-9-baseos-rhui-rpms    
+openssh-clients.x86_64                    9.9p1-17.el9_9                 rhel-9-baseos-rhui-rpms    
+openssh-server.x86_64                     9.9p1-17.el9_9                 rhel-9-baseos-rhui-rpms    
+openssl.x86_64                            1:3.5.9-1.el9_9                rhel-9-baseos-rhui-rpms    
+openssl-fips-provider.x86_64              3.0.7-11.el9_8                 rhel-9-baseos-rhui-rpms    
+openssl-fips-provider-so.x86_64           3.0.7-11.el9_8                 rhel-9-baseos-rhui-rpms    
+openssl-libs.x86_64                       1:3.5.9-1.el9_9                rhel-9-baseos-rhui-rpms    
+p11-kit.x86_64                            0.26.4-1.el9_8                 rhel-9-baseos-rhui-rpms    
+p11-kit-trust.x86_64                      0.26.4-1.el9_8                 rhel-9-baseos-rhui-rpms    
+pam.x86_64                                1.5.1-29.el9                   rhel-9-baseos-rhui-rpms    
+passt.x86_64                              0^20260728.gf8df3f1-1.el9      rhel-9-appstream-rhui-rpms 
+passt-selinux.noarch                      0^20260728.gf8df3f1-1.el9      rhel-9-appstream-rhui-rpms 
+pciutils.x86_64                           3.7.0-8.el9                    rhel-9-baseos-rhui-rpms    
+pciutils-libs.x86_64                      3.7.0-8.el9                    rhel-9-baseos-rhui-rpms    
+pcre2.x86_64                              10.40-7.el9_8                  rhel-9-baseos-rhui-rpms    
+pcre2-syntax.noarch                       10.40-7.el9_8                  rhel-9-baseos-rhui-rpms    
+perl-AutoLoader.noarch                    5.74-484.el9_8                 rhel-9-appstream-rhui-rpms 
+perl-B.x86_64                             1.80-484.el9_8                 rhel-9-appstream-rhui-rpms 
+perl-Class-Struct.noarch                  0.66-484.el9_8                 rhel-9-appstream-rhui-rpms 
+perl-Errno.x86_64                         1.30-484.el9_8                 rhel-9-appstream-rhui-rpms 
+perl-Fcntl.x86_64                         1.13-484.el9_8                 rhel-9-appstream-rhui-rpms 
+perl-File-Basename.noarch                 2.85-484.el9_8                 rhel-9-appstream-rhui-rpms 
+perl-File-stat.noarch                     1.09-484.el9_8                 rhel-9-appstream-rhui-rpms 
+perl-FileHandle.noarch                    2.03-484.el9_8                 rhel-9-appstream-rhui-rpms 
+perl-Getopt-Std.noarch                    1.12-484.el9_8                 rhel-9-appstream-rhui-rpms 
+perl-IO.x86_64                            1.43-484.el9_8                 rhel-9-appstream-rhui-rpms 
+perl-IPC-Open3.noarch                     1.21-484.el9_8                 rhel-9-appstream-rhui-rpms 
+perl-NDBM_File.x86_64                     1.15-484.el9_8                 rhel-9-appstream-rhui-rpms 
+perl-Net-SSLeay.x86_64                    1.94-4.el9                     rhel-9-appstream-rhui-rpms 
+perl-POSIX.x86_64                         1.94-484.el9_8                 rhel-9-appstream-rhui-rpms 
+perl-SelectSaver.noarch                   1.02-484.el9_8                 rhel-9-appstream-rhui-rpms 
+perl-Symbol.noarch                        1.08-484.el9_8                 rhel-9-appstream-rhui-rpms 
+perl-URI.noarch                           5.09-4.el9_9                   rhel-9-appstream-rhui-rpms 
+perl-base.noarch                          2.27-484.el9_8                 rhel-9-appstream-rhui-rpms 
+perl-if.noarch                            0.60.800-484.el9_8             rhel-9-appstream-rhui-rpms 
+perl-interpreter.x86_64                   4:5.32.1-484.el9_8             rhel-9-appstream-rhui-rpms 
+perl-libs.x86_64                          4:5.32.1-484.el9_8             rhel-9-appstream-rhui-rpms 
+perl-mro.x86_64                           1.23-484.el9_8                 rhel-9-appstream-rhui-rpms 
+perl-overload.noarch                      1.31-484.el9_8                 rhel-9-appstream-rhui-rpms 
+perl-overloading.noarch                   0.02-484.el9_8                 rhel-9-appstream-rhui-rpms 
+perl-subs.noarch                          1.03-484.el9_8                 rhel-9-appstream-rhui-rpms 
+perl-vars.noarch                          1.05-484.el9_8                 rhel-9-appstream-rhui-rpms 
+podman.x86_64                             6:5.8.5-5.el9_9                rhel-9-appstream-rhui-rpms 
+policycoreutils.x86_64                    3.6-9.el9                      rhel-9-baseos-rhui-rpms    
+policycoreutils-python-utils.noarch       3.6-9.el9                      rhel-9-appstream-rhui-rpms 
+polkit.x86_64                             0.117-16.el9                   rhel-9-baseos-rhui-rpms    
+polkit-libs.x86_64                        0.117-16.el9                   rhel-9-baseos-rhui-rpms    
+procps-ng.x86_64                          3.3.17-15.el9                  rhel-9-baseos-rhui-rpms    
+python-unversioned-command.noarch         3.9.25-16.el9_9                rhel-9-appstream-rhui-rpms 
+python3.x86_64                            3.9.25-16.el9_9                rhel-9-baseos-rhui-rpms    
+python3-audit.x86_64                      3.1.5-9.el9                    rhel-9-appstream-rhui-rpms 
+python3-cloud-what.x86_64                 1.29.55-1.el9                  rhel-9-baseos-rhui-rpms    
+python3-dnf.noarch                        4.14.0-37.el9                  rhel-9-baseos-rhui-rpms    
+python3-dnf-plugins-core.noarch           4.3.0-27.el9                   rhel-9-baseos-rhui-rpms    
+python3-file-magic.noarch                 5.39-19.el9                    rhel-9-appstream-rhui-rpms 
+python3-hawkey.x86_64                     0.69.0-20.el9                  rhel-9-baseos-rhui-rpms    
+python3-idna.noarch                       2.10-8.el9_8                   rhel-9-baseos-rhui-rpms    
+python3-libdnf.x86_64                     0.69.0-20.el9                  rhel-9-baseos-rhui-rpms    
+python3-libs.x86_64                       3.9.25-16.el9_9                rhel-9-baseos-rhui-rpms    
+python3-libselinux.x86_64                 3.6-4.el9                      rhel-9-appstream-rhui-rpms 
+python3-nftables.x86_64                   1:1.0.9-9.el9_8                rhel-9-baseos-rhui-rpms    
+python3-oauthlib.noarch                   3.1.1-5.el9_9.1                rhel-9-appstream-rhui-rpms 
+python3-perf.x86_64                       5.14.0-741.28.1.el9_9          rhel-9-appstream-rhui-rpms 
+python3-pip-wheel.noarch                  21.3.1-2.el9_8                 rhel-9-baseos-rhui-rpms    
+python3-policycoreutils.noarch            3.6-9.el9                      rhel-9-appstream-rhui-rpms 
+python3-rpm.x86_64                        4.16.1.3-43.el9_9              rhel-9-baseos-rhui-rpms    
+python3-subscription-manager-rhsm.x86_64  1.29.55-1.el9                  rhel-9-baseos-rhui-rpms    
+python3-urllib3.noarch                    1.26.5-8.el9_8.2               rhel-9-baseos-rhui-rpms    
+redhat-cloud-client-configuration.noarch  1-17.el9                       rhel-9-appstream-rhui-rpms 
+redhat-release.x86_64                     9.9-1.0.el9                    rhel-9-baseos-rhui-rpms    
+redhat-release-eula.x86_64                9.9-1.0.el9                    rhel-9-baseos-rhui-rpms    
+rh-amazon-rhui-client.noarch              4.0.35-1.el9                   rhui-client-config-server-9
+rhc.x86_64                                1:0.2.7-18.el9_9               rhel-9-appstream-rhui-rpms 
+rpm.x86_64                                4.16.1.3-43.el9_9              rhel-9-baseos-rhui-rpms    
+rpm-build-libs.x86_64                     4.16.1.3-43.el9_9              rhel-9-baseos-rhui-rpms    
+rpm-libs.x86_64                           4.16.1.3-43.el9_9              rhel-9-baseos-rhui-rpms    
+rpm-plugin-audit.x86_64                   4.16.1.3-43.el9_9              rhel-9-baseos-rhui-rpms    
+rpm-plugin-selinux.x86_64                 4.16.1.3-43.el9_9              rhel-9-baseos-rhui-rpms    
+rpm-plugin-systemd-inhibit.x86_64         4.16.1.3-43.el9_9              rhel-9-appstream-rhui-rpms 
+rpm-sign-libs.x86_64                      4.16.1.3-43.el9_9              rhel-9-baseos-rhui-rpms    
+rsync.x86_64                              3.2.7-4.el9_9                  rhel-9-baseos-rhui-rpms    
+rsyslog.x86_64                            8.2604.0-4.el9_9.1             rhel-9-appstream-rhui-rpms 
+rsyslog-logrotate.x86_64                  8.2510.0-2.el9_8.2             rhel-9-appstream-rhui-rpms 
+selinux-policy.noarch                     38.1.86-1.el9                  rhel-9-baseos-rhui-rpms    
+selinux-policy-targeted.noarch            38.1.86-1.el9                  rhel-9-baseos-rhui-rpms    
+sg3_utils.x86_64                          1.47-12.el9                    rhel-9-baseos-rhui-rpms    
+sg3_utils-libs.x86_64                     1.47-12.el9                    rhel-9-baseos-rhui-rpms    
+shadow-utils.x86_64                       2:4.9-17.el9                   rhel-9-baseos-rhui-rpms    
+shadow-utils-subid.x86_64                 2:4.9-17.el9                   rhel-9-baseos-rhui-rpms    
+slirp4netns.x86_64                        1.3.4-1.el9                    rhel-9-appstream-rhui-rpms 
+sqlite-libs.x86_64                        3.34.1-11.el9_8                rhel-9-baseos-rhui-rpms    
+sssd-client.x86_64                        2.9.9-3.el9                    rhel-9-baseos-rhui-rpms    
+sssd-common.x86_64                        2.9.9-3.el9                    rhel-9-baseos-rhui-rpms    
+sssd-kcm.x86_64                           2.9.9-3.el9                    rhel-9-baseos-rhui-rpms    
+subscription-manager.x86_64               1.29.55-1.el9                  rhel-9-baseos-rhui-rpms    
+sudo.x86_64                               1.9.17p2-4.el9_9.3             rhel-9-baseos-rhui-rpms    
+system-reinstall-bootc.x86_64             1.17.1-1.el9_9                 rhel-9-appstream-rhui-rpms 
+systemd.x86_64                            252-79.el9_9.1                 rhel-9-baseos-rhui-rpms    
+systemd-libs.x86_64                       252-79.el9_9.1                 rhel-9-baseos-rhui-rpms    
+systemd-pam.x86_64                        252-79.el9_9.1                 rhel-9-baseos-rhui-rpms    
+systemd-rpm-macros.noarch                 252-79.el9_9.1                 rhel-9-baseos-rhui-rpms    
+systemd-udev.x86_64                       252-79.el9_9.1                 rhel-9-baseos-rhui-rpms    
+tar.x86_64                                2:1.34-13.el9_8                rhel-9-baseos-rhui-rpms    
+tuned.noarch                              2.28.0-1.el9                   rhel-9-baseos-rhui-rpms    
+tzdata.noarch                             2026f-1.el9_9                  rhel-9-baseos-rhui-rpms    
+udisks2.x86_64                            2.9.4-15.el9_9                 rhel-9-appstream-rhui-rpms 
+util-linux.x86_64                         2.37.4-28.el9_9.1              rhel-9-baseos-rhui-rpms    
+util-linux-core.x86_64                    2.37.4-28.el9_9.1              rhel-9-baseos-rhui-rpms    
+vim-minimal.x86_64                        2:8.2.2637-44.el9_9            rhel-9-baseos-rhui-rpms    
+which.x86_64                              2.21-30.el9_6                  rhel-9-baseos-rhui-rpms    
+xfsprogs.x86_64                           6.4.0-10.el9_9                 rhel-9-baseos-rhui-rpms    
+xz.x86_64                                 5.2.5-8.el9_9.1                rhel-9-baseos-rhui-rpms    
+xz-libs.x86_64                            5.2.5-8.el9_9.1                rhel-9-baseos-rhui-rpms    
+yum.noarch                                4.14.0-37.el9                  rhel-9-baseos-rhui-rpms    
+yum-utils.noarch                          4.3.0-27.el9                   rhel-9-baseos-rhui-rpms    
+Obsoleting Packages
+fwupd.x86_64                              2.1.6-1.el9                    rhel-9-baseos-rhui-rpms    
+    fwupd.x86_64                          2.0.19-2.el9_8                 @System                    
+fwupd.x86_64                              2.1.6-1.el9                    rhel-9-baseos-rhui-rpms    
+    fwupd-plugin-flashrom.x86_64          2.0.19-2.el9_8                 @System                    
+grub2-tools.x86_64                        1:2.06-127.el9_8               rhel-9-baseos-rhui-rpms    
+    grub2-tools.x86_64                    1:2.06-126.el9_8               @System                    
+grub2-tools.x86_64                        1:2.06-134.el9                 rhel-9-baseos-rhui-rpms    
+    grub2-tools.x86_64                    1:2.06-126.el9_8               @System                    
+grub2-tools-efi.x86_64                    1:2.06-127.el9_8               rhel-9-baseos-rhui-rpms    
+    grub2-tools.x86_64                    1:2.06-126.el9_8               @System                    
+grub2-tools-efi.x86_64                    1:2.06-134.el9                 rhel-9-baseos-rhui-rpms    
+    grub2-tools.x86_64                    1:2.06-126.el9_8               @System                    
+grub2-tools-extra.x86_64                  1:2.06-127.el9_8               rhel-9-baseos-rhui-rpms    
+    grub2-tools.x86_64                    1:2.06-126.el9_8               @System                    
+grub2-tools-extra.x86_64                  1:2.06-134.el9                 rhel-9-baseos-rhui-rpms    
+    grub2-tools.x86_64                    1:2.06-126.el9_8               @System                    
+grub2-tools-minimal.x86_64                1:2.06-127.el9_8               rhel-9-baseos-rhui-rpms    
+    grub2-tools.x86_64                    1:2.06-126.el9_8               @System                    
+grub2-tools-minimal.x86_64                1:2.06-134.el9                 rhel-9-baseos-rhui-rpms    
+    grub2-tools.x86_64                    1:2.06-126.el9_8               @System                    
+rsyslog.x86_64                            8.2604.0-4.el9                 rhel-9-appstream-rhui-rpms 
+    rsyslog-logrotate.x86_64              8.2510.0-2.el9                 @System                    
+rsyslog.x86_64                            8.2604.0-4.el9_9.1             rhel-9-appstream-rhui-rpms 
+    rsyslog-logrotate.x86_64              8.2510.0-2.el9                 @System                    
+(100 = updates available, 0 = none)
+---
+RHSA-2026:22717  Moderate/Sec.  vim-minimal-2:8.2.2637-26.el9_8.5.x86_64
+RHSA-2026:28209  Moderate/Sec.  vim-minimal-2:8.2.2637-26.el9_8.6.x86_64
+RHSA-2026:100487 Important/Sec. vim-minimal-2:8.2.2637-44.el9_9.x86_64
+RHSA-2026:99661  Important/Sec. xfsprogs-6.4.0-10.el9_9.x86_64
+RHSA-2026:89749  Moderate/Sec.  xz-5.2.5-8.el9_8.1.x86_64
+RHSA-2026:98486  Moderate/Sec.  xz-5.2.5-8.el9_9.1.x86_64
+RHSA-2026:89749  Moderate/Sec.  xz-libs-5.2.5-8.el9_8.1.x86_64
+RHSA-2026:98486  Moderate/Sec.  xz-libs-5.2.5-8.el9_9.1.x86_64
+---
+Updating Subscription Management repositories.
+Unable to read consumer identity
+
+This system is not registered with an entitlement server. You can use "rhc" or "subscription-manager" to register.
+
+ID     | Command line             | Date and time    | Action(s)      | Altered
+-------------------------------------------------------------------------------
+     6 | install -y firewalld     | 2026-11-28 03:31 | Install        |    7 EE
+
+# exit code: 0

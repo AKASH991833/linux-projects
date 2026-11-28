@@ -1,0 +1,37 @@
+# cmd: sudo -n bash /home/ec2-user/linux-projects-rhel/07-Automation-Monitoring/scripts/log-watch.sh 60
+# captured: 2026-11-28T03:28:48+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | Linux 5.14.0-687.10.1.el9_8.x86_64
+
+Log watch - last 60 min (since 2026-11-28 02:28:48)
+== journal (all units): matches in recent entries ==
+Nov 28 03:23:07 localhost systemd[1]: sys-module-fuse.device: Failed to enqueue SYSTEMD_WANTS= job, ignoring: Unit sys-fs-fuse-connections.mount not found.
+Nov 28 03:23:12 ip-172-31-1-129.ap-south-1.compute.internal systemd[1]: nm-cloud-setup.service: Failed with result 'signal'.
+
+== /var/log/messages: matches in recent entries ==
+Nov 28 03:23:07 ip-172-31-1-129 systemd[1]: sys-module-fuse.device: Failed to enqueue SYSTEMD_WANTS= job, ignoring: Unit sys-fs-fuse-connections.mount not found.
+Nov 28 03:23:12 ip-172-31-1-129 systemd[1]: nm-cloud-setup.service: Failed with result 'signal'.
+
+== /var/log/nginx/error.log: matches in recent entries ==
+2026/11/28 03:23:43 [error] 2166#2166: *34 open() "/usr/share/nginx/html/.DS_Store" failed (2: No such file or directory), client: 206.189.95.232, server: _, request: "GET /.DS_Store HTTP/1.1", host: "3-110-188-228.nip.io"
+2026/11/28 03:23:44 [error] 2166#2166: *36 open() "/usr/share/nginx/html/.env" failed (2: No such file or directory), client: 206.189.95.232, server: _, request: "GET /.env HTTP/1.1", host: "3-110-188-228.nip.io"
+2026/11/28 03:23:46 [error] 2166#2166: *40 open() "/usr/share/nginx/html/ecp/Current/exporttool/microsoft.exchange.ediscovery.exporttool.application" failed (2: No such file or directory), client: 206.189.95.232, server: _, request: "GET /ecp/Current/exporttool/microsoft.exchange.ediscovery.exporttool.application HTTP/1.1", host: "3-110-188-228.nip.io"
+2026/11/28 03:23:48 [error] 2166#2166: *42 open() "/usr/share/nginx/html/.git/config" failed (2: No such file or directory), client: 206.189.95.232, server: _, request: "GET /.git/config HTTP/1.1", host: "3-110-188-228.nip.io"
+2026/11/28 03:23:49 [error] 2166#2166: *44 open() "/usr/share/nginx/html/graphql" failed (2: No such file or directory), client: 206.189.95.232, server: _, request: "POST /graphql HTTP/1.1", host: "3-110-188-228.nip.io"
+2026/11/28 03:23:49 [error] 2166#2166: *45 open() "/usr/share/nginx/html/api" failed (2: No such file or directory), client: 206.189.95.232, server: _, request: "POST /api HTTP/1.1", host: "3-110-188-228.nip.io"
+2026/11/28 03:23:49 [error] 2166#2166: *46 open() "/usr/share/nginx/html/api/graphql" failed (2: No such file or directory), client: 206.189.95.232, server: _, request: "POST /api/graphql HTTP/1.1", host: "3-110-188-228.nip.io"
+2026/11/28 03:23:49 [error] 2166#2166: *47 open() "/usr/share/nginx/html/graphql/api" failed (2: No such file or directory), client: 206.189.95.232, server: _, request: "POST /graphql/api HTTP/1.1", host: "3-110-188-228.nip.io"
+2026/11/28 03:23:49 [error] 2166#2166: *48 open() "/usr/share/nginx/html/api/gql" failed (2: No such file or directory), client: 206.189.95.232, server: _, request: "POST /api/gql HTTP/1.1", host: "3-110-188-228.nip.io"
+2026/11/28 03:23:50 [error] 2166#2166: *50 open() "/usr/share/nginx/html/s/832323e2838313e2031313e233/_/;/META-INF/maven/com.atlassian.jira/jira-webapp-dist/pom.properties" failed (2: No such file or directory), client: 206.189.95.232, server: _, request: "GET /s/832323e2838313e2031313e233/_/;/META-INF/maven/com.atlassian.jira/jira-webapp-dist/pom.properties HTTP/1.1", host: "3-110-188-228.nip.io"
+2026/11/28 03:23:51 [error] 2166#2166: *54 open() "/usr/share/nginx/html/config.json" failed (2: No such file or directory), client: 206.189.95.232, server: _, request: "GET /config.json HTTP/1.1", host: "3-110-188-228.nip.io"
+2026/11/28 03:23:53 [error] 2166#2166: *58 open() "/usr/share/nginx/html/telescope/requests" failed (2: No such file or directory), client: 206.189.95.232, server: _, request: "GET /telescope/requests HTTP/1.1", host: "3-110-188-228.nip.io"
+2026/11/28 03:23:53 [error] 2166#2166: *59 open() "/usr/share/nginx/html/info.php" failed (2: No such file or directory), client: 206.189.95.232, server: _, request: "GET /info.php HTTP/1.1", host: "3-110-188-228.nip.io"
+2026/11/28 03:23:54 [error] 2166#2166: *60 open() "/usr/share/nginx/html/.well-known/security.txt" failed (2: No such file or directory), client: 206.189.95.232, server: _, request: "GET /.well-known/security.txt HTTP/1.1", host: "3-110-188-228.nip.io"
+2026/11/28 03:23:55 [error] 2166#2166: *62 open() "/usr/share/nginx/html/actuator/env" failed (2: No such file or directory), client: 206.189.95.232, server: _, request: "GET /actuator/env HTTP/1.1", host: "3-110-188-228.nip.io"
+2026/11/28 03:23:56 [error] 2166#2166: *64 open() "/usr/share/nginx/html/trace.axd" failed (2: No such file or directory), client: 206.189.95.232, server: _, request: "GET /trace.axd HTTP/1.1", host: "3-110-188-228.nip.io"
+2026/11/28 03:23:57 [error] 2166#2166: *66 open() "/usr/share/nginx/html/@vite/env" failed (2: No such file or directory), client: 206.189.95.232, server: _, request: "GET /@vite/env HTTP/1.1", host: "3-110-188-228.nip.io"
+2026/11/28 03:23:58 [error] 2166#2166: *70 open() "/usr/share/nginx/html/.vscode/sftp.json" failed (2: No such file or directory), client: 206.189.95.232, server: _, request: "GET /.vscode/sftp.json HTTP/1.1", host: "3-110-188-228.nip.io"
+2026/11/28 03:24:01 [error] 2166#2166: *84 open() "/usr/share/nginx/html/debug/default/view" failed (2: No such file or directory), client: 206.189.95.232, server: _, request: "GET /debug/default/view?panel=config HTTP/1.1", host: "3-110-188-228.nip.io"
+2026/11/28 03:24:02 [error] 2166#2166: *86 open() "/usr/share/nginx/html/favicon.ico" failed (2: No such file or directory), client: 45.133.193.4, server: _, request: "GET /favicon.ico HTTP/1.1", host: "3-110-188-228.nip.io"
+
+
+# exit code: 0

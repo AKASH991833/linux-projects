@@ -44,6 +44,8 @@ install -m 600 -o "$USER_NAME" -g "$USER_NAME" /dev/null "/home/$USER_NAME/.ssh/
 if [[ "$GRANT_SUDO" == "--sudo" ]]; then
   if [[ "$DEPT" != "it" ]]; then
     echo "Policy: only IT department gets sudo. Skipping sudo grant."
+  elif ! command -v sudo >/dev/null 2>&1; then
+    echo "sudo is not installed here (minimal container?). Skipping sudo grant."
   else
     echo "$USER_NAME ALL=(ALL) ALL" > "/etc/sudoers.d/$USER_NAME"
     chmod 440 "/etc/sudoers.d/$USER_NAME"

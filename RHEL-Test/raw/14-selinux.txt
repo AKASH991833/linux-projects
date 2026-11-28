@@ -1,0 +1,25 @@
+# cmd: getenforce; sestatus; echo ---; ls -laZ /etc/shadow /etc/passwd; echo --- restorecon demo:; sudo mkdir -p /var/www/html/selinux-demo; echo demo | sudo tee /var/www/html/selinux-demo/index.html >/dev/null; sudo chcon -t user_home_t /var/www/html/selinux-demo/index.html; ls -Z /var/www/html/selinux-demo/; sudo restorecon -v /var/www/html/selinux-demo/index.html; ls -Z /var/www/html/selinux-demo/; echo --- recent AVC denials:; sudo ausearch -m avc -ts today 2>/dev/null | tail -5 || echo "(no AVC denials today)"
+# captured: 2026-11-28T03:31:16+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 (t2.micro) ami=ami-0af7e19d7f4a36103 region=ap-south-1 | Red Hat Enterprise Linux release 9.8 (Plow)
+
+Enforcing
+SELinux status:                 enabled
+SELinuxfs mount:                /sys/fs/selinux
+SELinux root directory:         /etc/selinux
+Loaded policy name:             targeted
+Current mode:                   enforcing
+Mode from config file:          enforcing
+Policy MLS status:              enabled
+Policy deny_unknown status:     allowed
+Memory protection checking:     actual (secure)
+Max kernel policy version:      33
+---
+-rw-r--r--. 1 root root system_u:object_r:passwd_file_t:s0 1103 Nov 28 03:28 /etc/passwd
+----------. 1 root root system_u:object_r:shadow_t:s0       582 Nov 28 03:28 /etc/shadow
+--- restorecon demo:
+unconfined_u:object_r:user_home_t:s0 index.html
+Relabeled /var/www/html/selinux-demo/index.html from unconfined_u:object_r:user_home_t:s0 to unconfined_u:object_r:httpd_sys_content_t:s0
+unconfined_u:object_r:httpd_sys_content_t:s0 index.html
+--- recent AVC denials:
+
+# exit code: 0

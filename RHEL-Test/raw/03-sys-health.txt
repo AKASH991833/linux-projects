@@ -1,0 +1,38 @@
+# cmd: bash /home/ec2-user/linux-projects-rhel/07-Automation-Monitoring/scripts/sys-health.sh
+# captured: 2026-11-28T03:28:32+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | Linux 5.14.0-687.10.1.el9_8.x86_64
+
+================ SERVER HEALTH REPORT ================
+Host: ip-172-31-1-129.ap-south-1.compute.internal    Date: 2026-11-28 03:28:32 UTC
+
+-- System --
+Kernel:                      Linux 5.14.0-687.10.1.el9_8.x86_64
+Uptime:                      up 5 minutes
+Load average:                0.68 0.27 0.10 (CPUs: 1)
+
+-- Memory --
+               total        used        free      shared  buff/cache   available
+Mem:           761Mi       204Mi       380Mi       1.0Mi       270Mi       556Mi
+Swap:          2.0Gi        49Mi       2.0Gi
+
+-- Disk usage (thresholds: warn 85%, crit 95%) --
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/xvda4      8.8G  4.4G  4.4G  51% /
+/dev/xvda3      960M  334M  627M  35% /boot
+/dev/xvda2      200M  7.7M  193M   4% /boot/efi
+
+-- Top 5 processes by memory --
+    PID USER     %MEM %CPU COMMAND
+   3427 root      1.5  0.5 sshd-session
+      1 root      1.1  0.2 systemd
+   3430 ec2-user  1.0  0.0 sshd-session
+   2166 nginx     0.8  0.0 nginx
+    695 root      0.7  0.0 NetworkManager
+
+-- Failed systemd services --
+
+-- Recent SSH failures (last 24h, if log is readable) --
+
+================ RESULT: OK ================
+
+# exit code: 0

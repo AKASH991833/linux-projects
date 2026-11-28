@@ -1,0 +1,30 @@
+# cmd: sudo httpd -t; sudo systemctl start httpd; sleep 1; systemctl is-active httpd
+echo "--- if start failed, look for SELinux denial:"
+sudo ausearch -m avc -ts recent 2>/dev/null | grep -m2 "8080" || echo "(no 8080 avc)"
+echo "--- allow httpd to bind 8080 (RHEL default policy does not include it):"
+sudo semanage port -a -t http_port_t -p tcp 8080 2>/dev/null || sudo semanage port -m -t http_port_t -p tcp 8080
+sudo systemctl restart httpd; sleep 1; systemctl is-active httpd
+echo "--- public site vhost:"; curl -s -o /dev/null -w "%{http_code}\n" -H "Host: www.abctech.local" http://127.0.0.1:8080/
+echo "--- internal portal from outside its subnet (expect 403):"; curl -s -o /dev/null -w "%{http_code}\n" -H "Host: portal.abctech.local" http://127.0.0.1:8080/
+echo "--- body of public site:"; curl -s -H "Host: www.abctech.local" http://127.0.0.1:8080/
+# captured: 2026-11-28T03:34:27+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 (t2.micro) ami=ami-0af7e19d7f4a36103 region=ap-south-1 | Red Hat Enterprise Linux release 9.8 (Plow)
+
+Syntax OK
+Job for httpd.service failed because the control process exited with error code.
+See "systemctl status httpd.service" and "journalctl -xeu httpd.service" for details.
+failed
+--- if start failed, look for SELinux denial:
+(no 8080 avc)
+--- allow httpd to bind 8080 (RHEL default policy does not include it):
+Port tcp/8080 already defined, modifying instead
+Job for httpd.service failed because the control process exited with error code.
+See "systemctl status httpd.service" and "journalctl -xeu httpd.service" for details.
+failed
+--- public site vhost:
+000
+--- internal portal from outside its subnet (expect 403):
+000
+--- body of public site:
+
+# exit code: 0

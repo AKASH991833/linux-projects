@@ -1,0 +1,171 @@
+# image: registry.access.redhat.com/ubi9/ubi:latest
+# captured: 2026-11-28T03:49:09+00:00
+# how: docker run --rm --privileged on AWS EC2 t2.micro (Ubuntu 26.04 host, ap-south-1), repo mounted read-only, no systemd in a container
+
+Unable to find image 'registry.access.redhat.com/ubi9/ubi:latest' locally
+latest: Pulling from ubi9/ubi
+99ec3bd342c6: Pulling fs layer
+99ec3bd342c6: Download complete
+99ec3bd342c6: Pull complete
+Digest: sha256:6636b79fba9e5044360366f189333c30b5ce528efd92c40c68b074592b971fcd
+Status: Downloaded newer image for registry.access.redhat.com/ubi9/ubi:latest
+== os-release ==
+NAME="Red Hat Enterprise Linux"
+VERSION="9.9 (Plow)"
+ID="rhel"
+
+== dnf version ==
+4.14.0
+
+== install test prerequisites (tar procps-ng e2fsprogs dosfstools util-linux) ==
+Error: Unable to find a match: e2fsprogs dosfstools
+
+== 1. sys-health.sh ==
+================ SERVER HEALTH REPORT ================
+/src/07-Automation-Monitoring/scripts/sys-health.sh: line 22: hostname: command not found
+Host:     Date: 2026-11-28 03:49:18 UTC
+
+-- System --
+Kernel:                      Linux 7.0.0-1006-aws
+/src/07-Automation-Monitoring/scripts/sys-health.sh: line 27: uptime: command not found
+Uptime:                      
+Load average:                1.14 0.82 0.53 (CPUs: 1)
+
+-- Memory --
+/src/07-Automation-Monitoring/scripts/sys-health.sh: line 36: free: command not found
+
+-- Disk usage (thresholds: warn 85%, crit 95%) --
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       6.7G  4.9G  1.8G  75% /src
+
+-- Top 5 processes by memory --
+/src/07-Automation-Monitoring/scripts/sys-health.sh: line 51: ps: command not found
+
+-- Failed systemd services --
+(systemd not available here)
+
+-- Recent SSH failures (last 24h, if log is readable) --
+
+================ RESULT: OK ================
+(exit 0)
+
+== 2. disk-image-practice.sh (256M image, real mkfs) ==
+== 1. Create a 256MB file to act as a disk ==
+-rw-r--r-- 1 root root 256M Nov 28 03:49 /root/practice-disk.img
+
+== 2. Partition it: 128MB EFI-style p1, rest as Linux p2 (GPT) ==
+Checking that no-one is using this disk right now ... OK
+
+Disk /root/practice-disk.img: 256 MiB, 268435456 bytes, 524288 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+>>> Script header accepted.
+>>> Created a new GPT disklabel (GUID: 9B11B63D-324C-E74F-AC72-A73EDC32C2DE).
+/root/practice-disk.img1: Created a new partition 1 of type 'EFI System' and of size 128 MiB.
+/root/practice-disk.img2: Created a new partition 2 of type 'Linux filesystem' and of size 127 MiB.
+/root/practice-disk.img3: Done.
+
+New situation:
+Disklabel type: gpt
+Disk identifier: 9B11B63D-324C-E74F-AC72-A73EDC32C2DE
+
+Device                    Start    End Sectors  Size Type
+/root/practice-disk.img1   2048 264191  262144  128M EFI System
+/root/practice-disk.img2 264192 524254  260063  127M Linux filesystem
+
+The partition table has been altered.
+Syncing disks.
+
+== 3. Read the partition table back ==
+Disk /root/practice-disk.img: 256 MiB, 268435456 bytes, 524288 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: gpt
+Disk identifier: 9B11B63D-324C-E74F-AC72-A73EDC32C2DE
+
+Device                    Start    End Sectors  Size Type
+/root/practice-disk.img1   2048 264191  262144  128M EFI System
+/root/practice-disk.img2 264192 524254  260063  127M Linux filesystem
+
+== 4. Make filesystems on the partitions (offset trick, no root) ==
+/src/03-Storage-Management/scripts/disk-image-practice.sh: line 49: mkfs.vfat: command not found
+/src/03-Storage-Management/scripts/disk-image-practice.sh: line 50: mkfs.ext4: command not found
+/src/03-Storage-Management/scripts/disk-image-practice.sh: line 51: file: command not found
+(exit 0)
+
+== 3. security-audit.sh (as root) ==
+=========== ABC TECHNOLOGIES SECURITY AUDIT ===========
+/src/05-Security/scripts/security-audit.sh: line 14: hostname: command not found
+Host:    2026-11-28 03:49:20
+
+1. SSH
+  [WARN] cannot read /etc/ssh/sshd_config
+2. Firewall
+  [WARN] no firewalld/ufw found
+3. SELinux / AppArmor
+  [WARN] no MAC system detected
+4. Accounts
+  [PASS] no empty passwords
+  [PASS] only root has UID 0
+  [WARN] PASS_MAX_DAYS is 99999 (want <= 90)
+5. SUID / world-writable sweep (top hits only)
+  SUID files on system: 10 (review unusual ones: find / -xdev -perm -4000)
+  [PASS] no world-writable files in /tmp and /var/tmp
+6. Updates
+  [PASS] no pending security updates
+7. Listening services
+  Open listeners:
+
+=================== SCORE: 50/100 (pass 4, warn 4, fail 0) ===================
+(exit 0)
+
+== 4. user-onboard.sh testuser ==
+sudo is not installed here (minimal container?). Skipping sudo grant.
+----------------------------------------
+User created : testuser (Test User)
+Department   : it (group: it)
+First password (expires at first login): I5iDxF4wPgbg+DkB
+----------------------------------------
+Hand the first password to the employee in person or by phone, never by chat.
+uid=1000(testuser) gid=1001(testuser) groups=1001(testuser),1000(it)
+(exit 0)
+
+== 5. user-offboard.sh testuser ==
+Offboarding testuser ...
+  no live sessions
+  home archived to /backup/leaved-users/testuser_2026-11-28.tar.gz
+  account removed
+Done. Keep /backup/leaved-users/testuser_2026-11-28.tar.gz for 90 days, then delete per data policy.
+id: 'testuser': no such user
+
+== 6. backup.sh full + inc ==
+[2026-11-28 03:49:22] Starting FULL backup of: /etc/hosts /etc/passwd /etc/group /home
+tar: Removing leading `/' from member names
+tar: Removing leading `/' from hard link targets
+[2026-11-28 03:49:22] Full backup written: /backup/9e91fd4805fa_full_2026-11-28_03-49.tar.gz (4.0K)
+[2026-11-28 03:49:22] Rotating backups older than 14 days
+[2026-11-28 03:49:22] Verifying archive integrity
+[2026-11-28 03:49:22] OK: /backup/9e91fd4805fa_full_2026-11-28_03-49.tar.gz is readable. Done.
+[2026-11-28 03:49:23] Starting INCREMENTAL backup of: /etc/hosts /etc/passwd /etc/group /home
+tar: Removing leading `/' from member names
+tar: Removing leading `/' from hard link targets
+[2026-11-28 03:49:23] Incremental backup written: /backup/9e91fd4805fa_inc_2026-11-28_03-49.tar.gz (4.0K)
+[2026-11-28 03:49:23] Rotating backups older than 14 days
+[2026-11-28 03:49:23] Verifying archive integrity
+[2026-11-28 03:49:23] OK: /backup/9e91fd4805fa_inc_2026-11-28_03-49.tar.gz is readable. Done.
+
+== 7. restore-drill.sh ==
+[2026-11-28 03:49:23] Testing restore of: /backup/9e91fd4805fa_inc_2026-11-28_03-49.tar.gz
+[2026-11-28 03:49:23] Step 1/4: checking archive integrity
+[2026-11-28 03:49:23] Step 2/4: archive lists 1 files
+[2026-11-28 03:49:23] Step 3/4: extracting into /tmp/restore-drill/2026-11-28_03-49-23
+[2026-11-28 03:49:23] Extracted 1 files
+[2026-11-28 03:49:23] Step 4/4: readability spot-check
+[2026-11-28 03:49:23] DRILL PASSED: 1 files restored and readable from 9e91fd4805fa_inc_2026-11-28_03-49.tar.gz
+[2026-11-28 03:49:23] Restore point is inside /tmp/restore-drill/2026-11-28_03-49-23 - delete it after review.
+(exit 0)
+
+# docker exit code: 0

@@ -1,0 +1,13 @@
+# cmd: logrotate -d /etc/logrotate.d/abc-tech (root-owned copy) + rsyslogd -N1 (rerun of 22 with correct ownership)
+# captured: 2026-11-28T03:35:35+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 (t2.micro) | RHEL 9.8
+
+rotating pattern: /var/log/abc-backup.log /var/log/abc-rsync.log /var/log/abc-app/*.log  weekly (12 rotations)
+considering log /var/log/abc-backup.log
+considering log /var/log/abc-rsync.log
+considering log /var/log/abc-app/*.log
+--- rsyslogd -N1:
+rsyslogd: version 8.2510.0-2.el9, config validation run (level 1), master config /tmp/rsyslog-abc.conf
+rsyslogd: End of config validation run. Bye.
+
+# exit code: 0

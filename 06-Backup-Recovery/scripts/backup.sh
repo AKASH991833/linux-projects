@@ -18,7 +18,7 @@ BACKUP_SOURCES="${BACKUP_SOURCES:-/etc /home /var/www /srv/company-data}"
 BACKUP_DIR="${BACKUP_DIR:-/backup}"
 SNAPSHOT="${SNAPSHOT:-$BACKUP_DIR/backup.snar}"
 RETENTION_DAYS="${RETENTION_DAYS:-14}"
-HOST_TAG="$(hostname -s 2>/dev/null || hostname)"
+HOST_TAG="$(hostname -s 2>/dev/null || uname -n)"  # minimal images may lack the hostname binary; uname -n always works
 DATE_TAG="$(date +%F_%H-%M)"
 
 log() { echo "[$(date '+%F %T')] $*"; }

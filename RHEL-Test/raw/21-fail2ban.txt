@@ -1,0 +1,21 @@
+# cmd: sudo fail2ban-client -t && echo "repo jail.local: config test OK"; sudo systemctl start fail2ban; sleep 2; sudo fail2ban-client ping; sudo fail2ban-client status; sudo fail2ban-client status sshd 2>/dev/null | head -8; sudo systemctl stop fail2ban; sudo systemctl disable fail2ban >/dev/null 2>&1; echo "(fail2ban stopped, nothing was banned - test only)"
+# captured: 2026-11-28T03:35:22+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 (t2.micro) ami=ami-0af7e19d7f4a36103 region=ap-south-1 | Red Hat Enterprise Linux release 9.8 (Plow)
+
+OK: configuration test is successful
+repo jail.local: config test OK
+Server replied: pong
+Status
+|- Number of jail:	2
+`- Jail list:	nginx-http-auth, sshd
+Status for the jail: sshd
+|- Filter
+|  |- Currently failed:	0
+|  |- Total failed:	0
+|  `- Journal matches:	_SYSTEMD_UNIT=sshd.service + _COMM=sshd + _COMM=sshd-session
+`- Actions
+   |- Currently banned:	0
+   |- Total banned:	0
+(fail2ban stopped, nothing was banned - test only)
+
+# exit code: 0

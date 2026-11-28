@@ -1,0 +1,21 @@
+# cmd: bash run-all-tests.sh /home/ec2-user/rhel-raw/suite
+# captured: 2026-11-28T03:28:32+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 (t2.micro) ami=ami-0af7e19d7f4a36103 region=ap-south-1 | Red Hat Enterprise Linux release 9.8 (Plow)
+
+== 01-sys-health -> /home/ec2-user/rhel-raw/suite/01-sys-health.txt
+== 02-disk-image -> /home/ec2-user/rhel-raw/suite/02-disk-image.txt
+== 03-security-audit -> /home/ec2-user/rhel-raw/suite/03-security-audit.txt
+== 04-user-onboard -> /home/ec2-user/rhel-raw/suite/04-user-onboard.txt
+== 05-user-offboard -> /home/ec2-user/rhel-raw/suite/05-user-offboard.txt
+== 06-backup-full -> /home/ec2-user/rhel-raw/suite/06-backup-full.txt
+== 07-backup-inc -> /home/ec2-user/rhel-raw/suite/07-backup-inc.txt
+== 08-restore-drill -> /home/ec2-user/rhel-raw/suite/08-restore-drill.txt
+== 09-log-watch -> /home/ec2-user/rhel-raw/suite/09-log-watch.txt
+
+Done. Review the raw outputs in /home/ec2-user/rhel-raw/suite
+Not run here (need extra machines or hardware, see the folder READMEs):
+  - rsync-backup.sh      (needs Server-02; DEST_HOST=localhost simulates it)
+  - lvm-setup.sh --apply (needs a spare disk)
+  - ansible baseline     (RHEL-family: dnf/firewalld; run on Rocky/Alma)
+
+# exit code: 0

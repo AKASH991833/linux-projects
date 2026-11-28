@@ -1,0 +1,15 @@
+# cmd: fix Listen clash (nginx owns 80 on this VM; httpd test on 8080) then serve both repo vhosts
+# captured: 2026-11-28T03:34:57+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 (t2.micro) | Red Hat Enterprise Linux release 9.8 (Plow)
+
+Listen 8080
+Syntax OK
+active
+--- public site vhost (expect 200):
+200
+--- internal portal from outside its subnet (expect 403):
+403
+--- body of public site:
+<h1>ABC Technologies - public site</h1>
+
+# exit code: 0

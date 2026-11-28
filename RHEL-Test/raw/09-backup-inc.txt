@@ -1,0 +1,13 @@
+# cmd: sudo -n env BACKUP_SOURCES='/etc /home' BACKUP_DIR=/backup bash /home/ec2-user/linux-projects-rhel/06-Backup-Recovery/scripts/backup.sh inc
+# captured: 2026-11-28T03:28:48+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | Linux 5.14.0-687.10.1.el9_8.x86_64
+
+[2026-11-28 03:28:48] Starting INCREMENTAL backup of: /etc /home
+tar: Removing leading `/' from member names
+tar: Removing leading `/' from hard link targets
+[2026-11-28 03:28:48] Incremental backup written: /backup/ip-172-31-1-129_inc_2026-11-28_03-28.tar.gz (20K)
+[2026-11-28 03:28:48] Rotating backups older than 14 days
+[2026-11-28 03:28:48] Verifying archive integrity
+[2026-11-28 03:28:48] OK: /backup/ip-172-31-1-129_inc_2026-11-28_03-28.tar.gz is readable. Done.
+
+# exit code: 0

@@ -1,0 +1,44 @@
+# cmd: ansible-playbook -i /home/ec2-user/inventory-local.ini baseline.yml; echo ---; grep -E '^(AllowGroups|PasswordAuthentication|PermitRootLogin)' /etc/ssh/sshd_config; sudo sshd -t && echo 'sshd config OK'; crontab -l 2>/dev/null | grep abc; sudo crontab -l 2>/dev/null | grep abc; systemctl is-active firewalld; getenforce
+# captured: 2026-11-28T03:34:03+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 (t2.micro) ami=ami-0af7e19d7f4a36103 region=ap-south-1 | Red Hat Enterprise Linux release 9.8 (Plow)
+
+[WARNING]: Collection ansible.posix does not support Ansible version 2.14.18
+
+PLAY [Baseline for all ABC servers] ********************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [localhost]
+
+TASK [Install baseline packages] ***********************************************
+ok: [localhost]
+
+TASK [Start and enable firewalld] **********************************************
+ok: [localhost]
+
+TASK [Allow only SSH and HTTP/HTTPS in the public zone] ************************
+ok: [localhost] => (item=ssh)
+ok: [localhost] => (item=http)
+ok: [localhost] => (item=https)
+
+TASK [Deploy hardened sshd_config] *********************************************
+ok: [localhost]
+
+TASK [Set SELinux to enforcing for next boot] **********************************
+ok: [localhost]
+
+TASK [Nightly full backup on Sunday, incremental Mon-Sat] **********************
+changed: [localhost] => (item={'day': '0', 'mode': 'full'})
+changed: [localhost] => (item={'day': '1-6', 'mode': 'inc'})
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=7    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+---
+grep: /etc/ssh/sshd_config: Permission denied
+sshd config OK
+#Ansible: abc backup
+0 1 * * 1-6 /opt/abc-scripts/backup.sh inc >> /var/log/abc-backup.log 2>&1
+active
+Enforcing
+
+# exit code: 0

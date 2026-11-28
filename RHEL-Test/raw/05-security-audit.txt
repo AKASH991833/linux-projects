@@ -1,0 +1,39 @@
+# cmd: sudo -n bash /home/ec2-user/linux-projects-rhel/05-Security/scripts/security-audit.sh
+# captured: 2026-11-28T03:28:36+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | Linux 5.14.0-687.10.1.el9_8.x86_64
+
+=========== ABC TECHNOLOGIES SECURITY AUDIT ===========
+Host: ip-172-31-1-129.ap-south-1.compute.internal   2026-11-28 03:28:36
+
+1. SSH
+  [FAIL] PermitRootLogin is not 'no'
+  [PASS] password auth off (keys only)
+  [WARN] MaxAuthTries not limited
+  [WARN] X11Forwarding not disabled
+2. Firewall
+  [WARN] no firewalld/ufw found
+3. SELinux / AppArmor
+  [PASS] SELinux Enforcing
+4. Accounts
+  [PASS] no empty passwords
+  [PASS] only root has UID 0
+  [WARN] PASS_MAX_DAYS is 99999 (want <= 90)
+5. SUID / world-writable sweep (top hits only)
+  SUID files on system: 16 (review unusual ones: find / -xdev -perm -4000)
+  [PASS] no world-writable files in /tmp and /var/tmp
+6. Updates
+  [WARN] 159 security update line(s) pending - see 10-Patch-Management
+7. Listening services
+  Open listeners:
+    udp    127.0.0.1:323
+    udp    [::1]:323
+    tcp    0.0.0.0:22
+    tcp    127.0.0.1:7681
+    tcp    0.0.0.0:80
+    tcp    0.0.0.0:443
+    tcp    [::]:22
+    tcp    [::]:80
+
+=================== SCORE: 45/100 (pass 5, warn 5, fail 1) ===================
+
+# exit code: 0

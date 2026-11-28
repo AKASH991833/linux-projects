@@ -21,7 +21,7 @@ DRY_RUN="${DRY_RUN:-0}"
 log() { echo "[$(date '+%F %T')] $*"; }
 
 SSH="ssh -o BatchMode=yes -o ConnectTimeout=10"
-RSYNC_OPTS=(-a --delete --human-readable --itemize-changes)
+RSYNC_OPTS=(-a --mkpath --delete --human-readable --itemize-changes)  # --mkpath: create DEST_ROOT if missing (rsync >= 3.2.3)
 [[ "$DRY_RUN" == "1" ]] && RSYNC_OPTS+=(--dry-run) && log "DRY RUN - nothing will change"
 
 TODAY="$(date +%F)"

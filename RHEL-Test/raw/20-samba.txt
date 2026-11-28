@@ -1,0 +1,29 @@
+# cmd: testparm -s /home/ec2-user/linux-projects-rhel/04-Services/configs/smb.conf 2>&1 | head -25
+# captured: 2026-11-28T03:35:18+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 (t2.micro) ami=ami-0af7e19d7f4a36103 region=ap-south-1 | Red Hat Enterprise Linux release 9.8 (Plow)
+
+Load smb config files from /home/ec2-user/linux-projects-rhel/04-Services/configs/smb.conf
+Loaded services file OK.
+Weak crypto is allowed by GnuTLS (e.g. NTLM as a compatibility fallback)
+
+Server role: ROLE_STANDALONE
+
+# Global parameters
+[global]
+	log file = /var/log/samba/log.%m
+	netbios name = ABCSERVER01
+	security = USER
+	server string = ABC File Server
+	workgroup = ABCTECH
+	idmap config * : backend = tdb
+
+
+[company-data]
+	comment = Shared department data
+	create mask = 0660
+	directory mask = 02770
+	path = /srv/company-data
+	read only = No
+	valid users = @hr @finance @sales @it @operations
+
+# exit code: 0

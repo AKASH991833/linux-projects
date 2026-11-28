@@ -1,0 +1,29 @@
+# cmd: cd /home/ec2-user/linux-projects-rhel
+echo '--- run 1 (full copy):'
+sudo -n env SOURCE=/srv/company-data/ DEST_HOST=localhost DEST_USER=ec2-user DEST_ROOT=/home/ec2-user/snapshots KEEP=3 bash 06-Backup-Recovery/scripts/rsync-backup.sh
+echo; echo '--- change one file, run 2 (only the change should transfer, hard links for the rest):'
+echo 'updated Sat Nov 28 03:35:40 AM UTC 2026' | sudo tee /srv/company-data/dept-shared.txt >/dev/null
+echo 'second doc' | sudo tee /srv/company-data/notes.txt >/dev/null
+sudo -n env SOURCE=/srv/company-data/ DEST_HOST=localhost DEST_USER=ec2-user DEST_ROOT=/home/ec2-user/snapshots KEEP=3 bash 06-Backup-Recovery/scripts/rsync-backup.sh
+echo '--- snapshots on disk:'; ls -l /home/ec2-user/snapshots/ 2>/dev/null
+# captured: 2026-11-28T03:35:40+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 (t2.micro) ami=ami-0af7e19d7f4a36103 region=ap-south-1 | Red Hat Enterprise Linux release 9.8 (Plow)
+
+--- run 1 (full copy):
+[2026-11-28 03:35:40] Finding previous snapshot for hard-link reference
+Host key verification failed.
+[2026-11-28 03:35:40] Syncing /srv/company-data/ -> ec2-user@localhost:/home/ec2-user/snapshots/2026-11-28
+Host key verification failed.
+rsync: connection unexpectedly closed (0 bytes received so far) [sender]
+rsync error: error in rsync protocol data stream (code 12) at io.c(228) [sender=3.2.5]
+
+--- change one file, run 2 (only the change should transfer, hard links for the rest):
+[2026-11-28 03:35:40] Finding previous snapshot for hard-link reference
+Host key verification failed.
+[2026-11-28 03:35:40] Syncing /srv/company-data/ -> ec2-user@localhost:/home/ec2-user/snapshots/2026-11-28
+Host key verification failed.
+rsync: connection unexpectedly closed (0 bytes received so far) [sender]
+rsync error: error in rsync protocol data stream (code 12) at io.c(228) [sender=3.2.5]
+--- snapshots on disk:
+
+# exit code: 0

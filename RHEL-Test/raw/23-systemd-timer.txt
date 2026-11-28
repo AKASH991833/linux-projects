@@ -1,0 +1,25 @@
+# cmd: sudo systemctl daemon-reload; sudo systemctl enable --now abc-backup.timer 2>&1; systemctl list-timers abc-backup.timer --no-pager; echo "--- force one run:"; sudo systemctl start abc-backup.service; sleep 3; sudo journalctl -u abc-backup.service --no-pager | tail -6; echo "--- new archive written by the timer unit:"; ls -lh /backup/ | tail -4; sudo systemctl disable --now abc-backup.timer 2>&1 | tail -1; sudo rm -f /etc/systemd/system/abc-backup.{service,timer}; sudo systemctl daemon-reload
+# captured: 2026-11-28T03:35:35+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 (t2.micro) ami=ami-0af7e19d7f4a36103 region=ap-south-1 | Red Hat Enterprise Linux release 9.8 (Plow)
+
+Created symlink /etc/systemd/system/timers.target.wants/abc-backup.timer → /etc/systemd/system/abc-backup.timer.
+NEXT                        LEFT     LAST PASSED UNIT             ACTIVATES
+Sun 2026-11-29 01:00:00 UTC 21h left -    -      abc-backup.timer abc-backup.service
+
+1 timers listed.
+Pass --all to see loaded but inactive timers, too.
+--- force one run:
+Nov 28 03:35:36 ip-172-31-1-129.ap-south-1.compute.internal backup.sh[10072]: [2026-11-28 03:35:36] Incremental backup written: /backup/ip-172-31-1-129_inc_2026-11-28_03-35.tar.gz (1.3M)
+Nov 28 03:35:36 ip-172-31-1-129.ap-south-1.compute.internal backup.sh[10072]: [2026-11-28 03:35:36] Rotating backups older than 14 days
+Nov 28 03:35:36 ip-172-31-1-129.ap-south-1.compute.internal backup.sh[10072]: [2026-11-28 03:35:36] Verifying archive integrity
+Nov 28 03:35:37 ip-172-31-1-129.ap-south-1.compute.internal backup.sh[10072]: [2026-11-28 03:35:37] OK: /backup/ip-172-31-1-129_inc_2026-11-28_03-35.tar.gz is readable. Done.
+Nov 28 03:35:37 ip-172-31-1-129.ap-south-1.compute.internal systemd[1]: abc-backup.service: Deactivated successfully.
+Nov 28 03:35:37 ip-172-31-1-129.ap-south-1.compute.internal systemd[1]: Finished ABC nightly backup.
+--- new archive written by the timer unit:
+-rw-r--r--. 1 root root 7.1M Nov 28 03:28 ip-172-31-1-129_full_2026-11-28_03-28.tar.gz
+-rw-r--r--. 1 root root  20K Nov 28 03:28 ip-172-31-1-129_inc_2026-11-28_03-28.tar.gz
+-rw-r--r--. 1 root root 1.3M Nov 28 03:35 ip-172-31-1-129_inc_2026-11-28_03-35.tar.gz
+drwxr-xr-x. 2 root root   40 Nov 28 03:28 leaved-users
+Removed "/etc/systemd/system/timers.target.wants/abc-backup.timer".
+
+# exit code: 0

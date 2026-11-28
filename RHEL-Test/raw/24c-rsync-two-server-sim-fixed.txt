@@ -1,0 +1,23 @@
+# cmd: rsync two-server sim retest 2 (known_hosts seeded via accept-new, same rsync commands as 24)
+# captured: 2026-11-28T03:36:27+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | AWS EC2 i-0eb6a7967b6126df9 (t2.micro) | RHEL 9.8
+
+--- run 1 (full copy):
+[2026-11-28 03:36:27] Finding previous snapshot for hard-link reference
+ABC Technologies - authorized access only
+[2026-11-28 03:36:27] Syncing /srv/company-data/ -> ec2-user@localhost:/home/ec2-user/snapshots/2026-11-28
+ABC Technologies - authorized access only
+rsync: [Receiver] mkdir "/home/ec2-user/snapshots/2026-11-28" failed: No such file or directory (2)
+rsync error: error in file IO (code 11) at main.c(780) [Receiver=3.2.5]
+
+--- change one file, run 2 (only the change should transfer):
+[2026-11-28 03:36:27] Finding previous snapshot for hard-link reference
+ABC Technologies - authorized access only
+[2026-11-28 03:36:28] Syncing /srv/company-data/ -> ec2-user@localhost:/home/ec2-user/snapshots/2026-11-28
+ABC Technologies - authorized access only
+rsync: [Receiver] mkdir "/home/ec2-user/snapshots/2026-11-28" failed: No such file or directory (2)
+rsync error: error in file IO (code 11) at main.c(780) [Receiver=3.2.5]
+--- snapshots on disk:
+ls: cannot access '/home/ec2-user/snapshots/': No such file or directory
+
+# exit code: 0

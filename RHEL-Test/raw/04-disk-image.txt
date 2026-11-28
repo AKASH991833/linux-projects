@@ -1,0 +1,55 @@
+# cmd: bash /home/ec2-user/linux-projects-rhel/03-Storage-Management/scripts/disk-image-practice.sh ~/practice-disk.img 512; rm -f ~/practice-disk.img ~/p1.img ~/p2.img
+# captured: 2026-11-28T03:28:32+00:00
+# host: ip-172-31-1-129.ap-south-1.compute.internal | Linux 5.14.0-687.10.1.el9_8.x86_64
+
+== 1. Create a 512MB file to act as a disk ==
+-rw-r--r--. 1 ec2-user ec2-user 512M Nov 28 03:28 /home/ec2-user/practice-disk.img
+
+== 2. Partition it: 128MB EFI-style p1, rest as Linux p2 (GPT) ==
+Checking that no-one is using this disk right now ... OK
+
+Disk /home/ec2-user/practice-disk.img: 512 MiB, 536870912 bytes, 1048576 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+>>> Script header accepted.
+>>> Created a new GPT disklabel (GUID: 398A19ED-6777-D649-A8C5-CF7ACB4613D6).
+/home/ec2-user/practice-disk.img1: Created a new partition 1 of type 'EFI System' and of size 128 MiB.
+/home/ec2-user/practice-disk.img2: Created a new partition 2 of type 'Linux filesystem' and of size 383 MiB.
+/home/ec2-user/practice-disk.img3: Done.
+
+New situation:
+Disklabel type: gpt
+Disk identifier: 398A19ED-6777-D649-A8C5-CF7ACB4613D6
+
+Device                             Start     End Sectors  Size Type
+/home/ec2-user/practice-disk.img1   2048  264191  262144  128M EFI System
+/home/ec2-user/practice-disk.img2 264192 1048542  784351  383M Linux filesystem
+
+The partition table has been altered.
+Syncing disks.
+
+== 3. Read the partition table back ==
+Disk /home/ec2-user/practice-disk.img: 512 MiB, 536870912 bytes, 1048576 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: gpt
+Disk identifier: 398A19ED-6777-D649-A8C5-CF7ACB4613D6
+
+Device                             Start     End Sectors  Size Type
+/home/ec2-user/practice-disk.img1   2048  264191  262144  128M EFI System
+/home/ec2-user/practice-disk.img2 264192 1048542  784351  383M Linux filesystem
+
+== 4. Make filesystems on the partitions (offset trick, no root) ==
+p1.img: FAT filesystem created
+p2.img: ext4 filesystem created
+p1.img: DOS/MBR boot sector, code offset 0x3c+2, OEM-ID "mkfs.fat", sectors/cluster 4, reserved sectors 4, root entries 512, Media descriptor 0xf8, sectors/FAT 256, sectors/track 32, heads 8, sectors 262144 (volumes > 32 MB), serial number 0xa630f0fa, unlabeled, FAT (16 bit)
+p2.img: Linux rev 1.0 ext4 filesystem data, UUID=f0c6c520-d8cf-4c8e-8770-8e6751d310ae (extents) (64bit) (large files) (huge files)
+
+Done. On a real server the last step would be (needs root):
+  sudo mount -o loop p2.img /mnt/practice
+Cleanup: rm -f /home/ec2-user/practice-disk.img p1.img p2.img
+
+# exit code: 0
