@@ -1,0 +1,17 @@
+---
+- name: Create the application install directory
+  ansible.builtin.file:
+    path: "{{ abc_install_dir }}"
+    state: directory
+    owner: "{{ abc_install_owner | default(omit) }}"
+    group: "{{ abc_install_group | default(omit) }}"
+    mode: "0755"
+
+- name: Install the Python demo service
+  ansible.builtin.copy:
+    src: "{{ playbook_dir }}/../service.py"
+    dest: "{{ abc_install_dir }}/service.py"
+    owner: "{{ abc_install_owner | default(omit) }}"
+    group: "{{ abc_install_group | default(omit) }}"
+    mode: "0644"
+  register: abc_code_copy

@@ -1,0 +1,13 @@
+centos/centos:stream9 @ sha256:bd00b4943722a8cafa920edb436318462d45437ec20fd6fa7abce842c4ec34d3
+Backup-chain integration | x86_64 | 2026-12-04 01:57:38 UTC
+PRETTY_NAME="CentOS Stream 9"
+tar (GNU tar) 1.34
+PASS: rejected no committed backup
+PASS: rejected must be separate
+BACKUP PASS: full archive committed
+BACKUP PASS: inc archive committed
+BACKUP PASS: inc archive committed
+PASS: rejected store is busy
+PASS: rejected Permission denied
+PASS: rejected source differs
+tests/backup-chain-smoke.sh: line 49: cmp: command not found

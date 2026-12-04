@@ -1,15 +1,33 @@
 # Linux Projects: Production-Level Server Infrastructure and Administration
 
-A complete Linux System Administrator project built around a fictional company,
+A production-style Linux System Administration lab built around a fictional company,
 **ABC Technologies Pvt. Ltd.** (50 employees, 5 departments, 2 Linux servers, an
 admin workstation and a client desktop). Every task is documented the way a real
 company would want it: the problem, the exact commands, the config files, and a
 screenshot captured from a real run.
 
 ![Linux](https://img.shields.io/badge/Linux-Rocky%209%20%2F%20RHEL%209%20%2F%20Ubuntu-blue)
-![Level](https://img.shields.io/badge/level-production-green)
+![Scope](https://img.shields.io/badge/scope-sysadmin%20lab-2563eb)
 ![Phases](https://img.shields.io/badge/phases-8-orange)
 ![Scenarios](https://img.shields.io/badge/real%20scenarios-11-red)
+
+## Start here
+
+- **Watch a full service outage:** [service recovery, Ansible, failover and failback](29-Service-Recovery/).
+- **Run a recovery drill:** `bash tests/backup-chain-smoke.sh` (no root; creates and cleans its own fixtures).
+- **Inspect the evidence:** [distro results, environment details and raw logs](tests/README.md).
+- **Run the full lab:** [two-VM setup](Documentation/lab-setup.md) and [operator runbook](21-Architecture/).
+
+The automated backup regression verifies that a full backup and two
+incrementals restore exact file contents and deletions. It also forces a
+corrupted or missing archive and checks that failed restores do not publish
+partial data. This is a file-level recovery test, not a production
+certification of the rest of the lab.
+
+[![Verified recovery drill terminal evidence](tests/evidence/debian-13-native.png)](tests/evidence/debian-13-native.txt)
+
+*Screenshot of rendered stdout from the Debian 13 run. Click for the
+unaltered terminal transcript; each distro has its own evidence in the matrix.*
 
 ## The company
 
@@ -41,9 +59,10 @@ screenshot captured from a real run.
 | [10-Patch-Management](10-Patch-Management/) | dnf updates, security-only patching, kernel updates, reboot planning |
 | [11-Runbooks-SOP](11-Runbooks-SOP/) | Step-by-step SOPs a new hire can follow |
 | [12-Docker-Basics](12-Docker-Basics/) | Containers for the same web stack: images, volumes, networks, compose |
-| [AWS-Test](AWS-Test/) | The whole project tested live on a real AWS EC2 server (free tier), raw outputs included |
-| [RHEL-Test](RHEL-Test/) | The whole project tested live on real Red Hat Enterprise Linux 9.8 (AWS free tier), raw outputs included |
-| [Distro-Test](Distro-Test/) | The portable scripts run across Rocky 9, AlmaLinux 9, CentOS Stream 9, Fedora and UBI 9, raw outputs included |
+| [AWS-Test](AWS-Test/) | Historical AWS lab runs with raw captures; not required for the free regression |
+| [RHEL-Test](RHEL-Test/) | Historical RHEL 9.8 VM runs with raw captures |
+| [Distro-Test](Distro-Test/) | Historical eight-distro test matrix, including skips and container limitations |
+| [tests](tests/) | Verified incremental-restore regression, current test matrix and evidence |
 | [13-Ansible-Automation](13-Ansible-Automation/) | The whole baseline as Ansible roles (common, users, sshd, backup) - applied for real on RHEL 9.8, idempotent |
 | 14-CIS-Hardening/ | CIS scan + hardening loop on RHEL 9.8 (v1.6) |
 | 15-Monitoring/ | Prometheus + node_exporter + Grafana on RHEL 9.8 (v1.7) + Alertmanager rules and a real receiver, proven by breaking node_exporter (v1.16) |
@@ -60,11 +79,13 @@ screenshot captured from a real run.
 | 26-Safe-Patching/ | live security-only patching run, kernel initramfs bug found+fixed, reboot + health proof (v1.20) |
 | 27-Terraform/ | terraform 1.17 live: validated free-tier AWS code + full local-provider workflow (v1.21) |
 | 28-Containers/ | rootless podman full cycle on RHEL 9.8, SELinux-confined, 2 real gotchas documented (v1.22) |
+| [29-Service-Recovery](29-Service-Recovery/) | Two-node HTTP + SQLite outage exercise with verified failover, reconciled failback and incident evidence |
 
-**[RESUME.md](RESUME.md)** — interview-ready bullets + talking points, every claim linked to repo evidence (v1.23).
 | [Network-Diagrams](Network-Diagrams/) | Lab architecture diagram |
 | [Screenshots](Screenshots/) | Index of every screenshot plus the raw text capture behind each one |
 | [Documentation](Documentation/) | Lab setup guide (2 VMs on an 8 GB laptop) |
+
+**[Resume and interview guide](RESUME.md)** links portfolio talking points to lab evidence.
 
 ## Quick start
 
@@ -76,9 +97,8 @@ cd linux-projects
 bash 03-Storage-Management/scripts/disk-image-practice.sh   # partition a disk IMAGE, real mkfs
 bash 07-Automation-Monitoring/scripts/sys-health.sh         # live health report
 
-# On a real server (root):
-sudo bash 06-Backup-Recovery/scripts/backup.sh full
-sudo bash 06-Backup-Recovery/scripts/restore-drill.sh       # prove the backup restores
+# Verify recovery using sample data, as an ordinary user:
+bash tests/backup-chain-smoke.sh
 ```
 
 ## About the screenshots

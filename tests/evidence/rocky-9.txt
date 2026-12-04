@@ -1,0 +1,24 @@
+library/rockylinux:9 @ sha256:99ce36ba9fd0abe9237a7afe2f7f5f2d9dc2ec400197f568b2848bf183ba616f
+Backup-chain integration | x86_64 | 2026-12-04 01:59:57 UTC
+PRETTY_NAME="Rocky Linux 9.9 (Blue Onyx)"
+tar (GNU tar) 1.34
+PASS: rejected no committed backup
+PASS: rejected must be separate
+BACKUP PASS: full archive committed
+BACKUP PASS: inc archive committed
+BACKUP PASS: inc archive committed
+PASS: rejected store is busy
+PASS: rejected Permission denied
+PASS: rejected source differs
+PASS: rejected backup left HEAD unchanged
+VERIFY PASS: replayed 3 archive(s) in 0s
+PASS: full + two incrementals match fixture paths and SHA-256 hashes; deletion preserved
+PASS: rejected already exists
+PASS: rejected destination is a symlink
+PASS: rejected missing chain entry
+PASS: rejected hash mismatch
+PASS: failed restores did not publish partial data
+BACKUP PASS: full archive committed
+VERIFY PASS: replayed 1 archive(s) in 0s
+PASS: a new full resets the active chain
+RESULT: PASS

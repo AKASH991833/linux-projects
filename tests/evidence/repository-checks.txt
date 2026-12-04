@@ -1,0 +1,7 @@
+$ find . -name "*.sh" -print0 | xargs -0 -n1 bash -n
+PASS: 18 shell scripts parsed
+$ bash 20-CI/check-evidence-refs.sh
+raw captures on disk: 65
+all referenced evidence files exist
+PASS: workflow YAML parses; nine unique cases and read-only contents permission
+GitHub Actions runtime: not run; local distro results are recorded separately
