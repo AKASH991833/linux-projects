@@ -6,10 +6,28 @@ admin workstation and a client desktop). Every task is documented the way a real
 company would want it: the problem, the exact commands, the config files, and a
 screenshot captured from a real run.
 
-![Linux](https://img.shields.io/badge/Linux-Rocky%209%20%2F%20RHEL%209%20%2F%20Ubuntu-blue)
-![Level](https://img.shields.io/badge/level-production-green)
-![Phases](https://img.shields.io/badge/phases-8-orange)
+[![CI](https://github.com/AKASH991833/linux-projects/actions/workflows/ci.yml/badge.svg)](https://github.com/AKASH991833/linux-projects/actions/workflows/ci.yml)
+![Sections](https://img.shields.io/badge/sections-28-orange)
+![Distros](https://img.shields.io/badge/tested%20on-8%20distros-blue)
 ![Scenarios](https://img.shields.io/badge/real%20scenarios-11-red)
+![Distro list](https://img.shields.io/badge/Rocky%20%7C%20Alma%20%7C%20CentOS%20Stream%20%7C%20RHEL%20%7C%20Ubuntu%20%7C%20Debian%20%7C%20Fedora%20%7C%20Amazon%20Linux-lightgrey)
+
+## Start here (2 minutes)
+
+| If you want to see... | Open |
+|---|---|
+| Interview-ready bullets, every claim linked to evidence | [RESUME.md](RESUME.md) |
+| Proof it runs on 8 distros (raw output, 11 test blocks each) | [Distro-Test](Distro-Test/) |
+| Everything tested live on real RHEL 9.8 and Ubuntu | [RHEL-Test](RHEL-Test/) and [AWS-Test](AWS-Test/) |
+| Questions an interviewer asks from this exact setup | [INTERVIEW.md](INTERVIEW.md) |
+| Learn each topic from zero | [LEARN.md](LEARN.md) |
+| The CI pipeline (ShellCheck, Ansible syntax, evidence check) | [20-CI](20-CI/) |
+
+Best proof screenshots (real runs, raw text next to each one):
+
+| Monitoring | High availability | Incident drills |
+|---|---|---|
+| [![Prometheus and Grafana](15-Monitoring/screenshots/prometheus-grafana-health.png)](15-Monitoring/) | [![HAProxy round robin and VIP](17-High-Availability/screenshots/haproxy-roundrobin-vip.png)](17-High-Availability/) | [![Incident drills](22-Incident-Drills/screenshots/drills-evidence.png)](22-Incident-Drills/) |
 
 ## The company
 
@@ -41,30 +59,30 @@ screenshot captured from a real run.
 | [10-Patch-Management](10-Patch-Management/) | dnf updates, security-only patching, kernel updates, reboot planning |
 | [11-Runbooks-SOP](11-Runbooks-SOP/) | Step-by-step SOPs a new hire can follow |
 | [12-Docker-Basics](12-Docker-Basics/) | Containers for the same web stack: images, volumes, networks, compose |
+| [13-Ansible-Automation](13-Ansible-Automation/) | The whole baseline as Ansible roles (common, users, sshd, backup), applied for real on RHEL 9.8, idempotent |
+| [14-CIS-Hardening](14-CIS-Hardening/) | CIS scan + hardening loop on RHEL 9.8 |
+| [15-Monitoring](15-Monitoring/) | Prometheus + node_exporter + Grafana, Alertmanager rules and a real receiver, proven by breaking node_exporter |
+| [16-Central-Logging](16-Central-Logging/) | rsyslog collector + SSH tunnel + SELinux module |
+| [17-High-Availability](17-High-Availability/) | HAProxy load balancer across both VMs + keepalived VIP |
+| [18-Backup-DR](18-Backup-DR/) | restic backup + offsite copy + DR drill + runbook |
+| [19-Identity-FreeIPA](19-Identity-FreeIPA/) | 389ds LDAP + SSSD cross-VM identity |
+| [20-CI](20-CI/) | GitHub Actions pipeline: ShellCheck + Ansible syntax + evidence check |
+| [21-Architecture](21-Architecture/) | System diagram + master runbook |
+| [22-Incident-Drills](22-Incident-Drills/) | 4 real break-fix drills + runbooks |
+| [23-Database-Replication](23-Database-Replication/) | MariaDB master (RHEL) to replica (Ubuntu) over SSH tunnel, GTID, live write proof, nightly backup/restore |
+| [24-DNS-DHCP](24-DNS-DHCP/) | dnsmasq abc.local zone on both VMs + ISC dhcpd real lease to a netns client, 3 live bugs fixed |
+| [25-HTTPS-LetsEncrypt](25-HTTPS-LetsEncrypt/) | Real Let's Encrypt cert, externally verified, renewal automation |
+| [26-Safe-Patching](26-Safe-Patching/) | Live security-only patching run, kernel initramfs bug found and fixed, reboot + health proof |
+| [27-Terraform](27-Terraform/) | Terraform live: validated free-tier AWS code + full local-provider workflow |
+| [28-Containers](28-Containers/) | Rootless podman full cycle on RHEL 9.8, SELinux-confined, 2 real gotchas documented |
 | [AWS-Test](AWS-Test/) | The whole project tested live on a real AWS EC2 server (free tier), raw outputs included |
-| [RHEL-Test](RHEL-Test/) | The whole project tested live on real Red Hat Enterprise Linux 9.8 (AWS free tier), raw outputs included |
-| [Distro-Test](Distro-Test/) | The portable scripts run across Rocky 9, AlmaLinux 9, CentOS Stream 9, Fedora and UBI 9, raw outputs included |
-| [13-Ansible-Automation](13-Ansible-Automation/) | The whole baseline as Ansible roles (common, users, sshd, backup) - applied for real on RHEL 9.8, idempotent |
-| 14-CIS-Hardening/ | CIS scan + hardening loop on RHEL 9.8 (v1.6) |
-| 15-Monitoring/ | Prometheus + node_exporter + Grafana on RHEL 9.8 (v1.7) + Alertmanager rules and a real receiver, proven by breaking node_exporter (v1.16) |
-| 16-Central-Logging/ | rsyslog collector + SSH tunnel + SELinux module (v1.8) |
-| 17-High-Availability/ | HAProxy LB across both VMs + keepalived VIP (v1.9) |
-| 18-Backup-DR/ | restic backup + offsite copy + DR drill + runbook (v1.10) |
-| 19-Identity-FreeIPA/ | 389ds LDAP + SSSD cross-VM identity (v1.11) |
-| 20-CI/ | GitHub Actions pipeline: shellcheck + ansible + evidence check (v1.12) |
-| 21-Architecture/ | system diagram + master runbook (v1.13) |
-| 22-Incident-Drills/ | 4 real break-fix drills + runbooks (v1.14) |
-| 23-Database-Replication/ | MariaDB master (RHEL) -> replica (Ubuntu) over SSH tunnel, GTID, live write proof + nightly backup/restore (v1.17) |
-| 24-DNS-DHCP/ | dnsmasq abc.local zone (both VMs) + ISC dhcpd real lease to a netns client, 3 live bugs fixed (v1.18) |
-| 25-HTTPS-LetsEncrypt/ | real Let's Encrypt cert on the practice terminal, externally verified + renewal automation (v1.19) |
-| 26-Safe-Patching/ | live security-only patching run, kernel initramfs bug found+fixed, reboot + health proof (v1.20) |
-| 27-Terraform/ | terraform 1.17 live: validated free-tier AWS code + full local-provider workflow (v1.21) |
-| 28-Containers/ | rootless podman full cycle on RHEL 9.8, SELinux-confined, 2 real gotchas documented (v1.22) |
-
-**[RESUME.md](RESUME.md)** — interview-ready bullets + talking points, every claim linked to repo evidence (v1.23).
+| [RHEL-Test](RHEL-Test/) | The whole project tested live on real Red Hat Enterprise Linux 9.8, raw outputs included |
+| [Distro-Test](Distro-Test/) | The scripts run across 8 distros (Rocky, Alma, CentOS Stream, RHEL UBI, Ubuntu, Debian, Fedora, Amazon Linux), raw outputs included |
 | [Network-Diagrams](Network-Diagrams/) | Lab architecture diagram |
 | [Screenshots](Screenshots/) | Index of every screenshot plus the raw text capture behind each one |
 | [Documentation](Documentation/) | Lab setup guide (2 VMs on an 8 GB laptop) |
+
+**[RESUME.md](RESUME.md)**: interview-ready bullets and talking points, every claim linked to repo evidence.
 
 ## Quick start
 
