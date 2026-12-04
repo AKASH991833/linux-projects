@@ -1,0 +1,14 @@
+2026-12-04 07:47:16,202 HTTP ready to accept connections on 127.0.0.1:37997 (primary)
+2026-12-04 07:47:16,318 "GET /health HTTP/1.1" 200 -
+2026-12-04 07:47:16,319 "GET /health HTTP/1.1" 200 -
+2026-12-04 07:47:16,320 "GET /orders HTTP/1.1" 200 -
+2026-12-04 07:47:16,322 "GET /orders HTTP/1.1" 200 -
+2026-12-04 07:47:16,323 "GET /orders HTTP/1.1" 200 -
+2026-12-04 07:47:16,451 "GET /orders HTTP/1.1" 200 -
+2026-12-04 07:47:16,453 "GET /orders HTTP/1.1" 200 -
+2026-12-04 07:47:18,010 HTTP ready to accept connections on 127.0.0.1:37997 (primary)
+2026-12-04 07:47:18,163 "GET /health HTTP/1.1" 200 -
+2026-12-04 07:47:18,165 "GET /health HTTP/1.1" 200 -
+2026-12-04 07:47:18,166 "GET /orders HTTP/1.1" 200 -
+2026-12-04 07:47:18,167 "GET /orders HTTP/1.1" 200 -
+2026-12-04 07:47:18,169 "GET /orders HTTP/1.1" 200 -

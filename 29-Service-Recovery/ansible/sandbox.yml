@@ -1,0 +1,37 @@
+---
+- name: Exercise application staging twice without root or systemd
+  hosts: localhost
+  gather_facts: false
+  connection: local
+  become: false
+  vars:
+    ansible_python_interpreter: "{{ ansible_playbook_python }}"
+  pre_tasks:
+    - name: Limit app staging to an explicitly supplied temporary lab path
+      ansible.builtin.assert:
+        that:
+          - abc_sandbox_dir is defined
+          - abc_sandbox_dir is match('^/tmp/abc-recovery-ansible-[a-zA-Z0-9_-]+$')
+        fail_msg: "Create a fresh directory with mktemp -d /tmp/abc-recovery-ansible-XXXXXX."
+    - name: Check the sandbox parent without following links
+      ansible.builtin.stat:
+        path: "{{ abc_sandbox_dir }}"
+        follow: false
+      register: abc_sandbox_parent
+    - name: Refuse an absent or symlink sandbox parent
+      ansible.builtin.assert:
+        that:
+          - abc_sandbox_parent.stat.isdir | default(false)
+          - not (abc_sandbox_parent.stat.islnk | default(false))
+  tasks:
+    - name: Stage application code in the sandbox
+      ansible.builtin.include_tasks: tasks/stage.yml
+      vars:
+        abc_install_dir: "{{ abc_sandbox_dir }}/opt"
+    - name: Render a sample standby unit without activating it
+      ansible.builtin.template:
+        src: abc-recovery.service.j2
+        dest: "{{ abc_sandbox_dir }}/abc-recovery.service"
+        mode: "0644"
+      vars:
+        abc_node: standby

@@ -1,0 +1,14 @@
+---
+abc_recovery_lab:
+  vars:
+    ansible_connection: ssh
+    ansible_user: labadmin
+  hosts:
+    primary:
+      ansible_host: primary.lab.test
+      abc_node: primary
+      abc_lab_disposable: false
+    standby:
+      ansible_host: standby.lab.test
+      abc_node: standby
+      abc_lab_disposable: false

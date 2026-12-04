@@ -1,14 +1,14 @@
 # Linux Projects: Production-Level Server Infrastructure and Administration
 
-A complete Linux System Administrator project built around a fictional company,
+A production-style Linux System Administration lab built around a fictional company,
 **ABC Technologies Pvt. Ltd.** (50 employees, 5 departments, 2 Linux servers, an
 admin workstation and a client desktop). Every task is documented the way a real
 company would want it: the problem, the exact commands, the config files, and a
 screenshot captured from a real run.
 
 [![CI](https://github.com/AKASH991833/linux-projects/actions/workflows/ci.yml/badge.svg)](https://github.com/AKASH991833/linux-projects/actions/workflows/ci.yml)
-![Sections](https://img.shields.io/badge/sections-28-orange)
-![Distros](https://img.shields.io/badge/tested%20on-8%20distros-blue)
+![Sections](https://img.shields.io/badge/sections-29-orange)
+![Scope](https://img.shields.io/badge/scope-sysadmin%20lab-2563eb)
 ![Scenarios](https://img.shields.io/badge/real%20scenarios-11-red)
 ![Distro list](https://img.shields.io/badge/Rocky%20%7C%20Alma%20%7C%20CentOS%20Stream%20%7C%20RHEL%20%7C%20Ubuntu%20%7C%20Debian%20%7C%20Fedora%20%7C%20Amazon%20Linux-lightgrey)
 
@@ -16,9 +16,11 @@ screenshot captured from a real run.
 
 | If you want to see... | Open |
 |---|---|
+| Recover a real two-VM lab outage | [Service recovery exercise, timings and evidence](29-Service-Recovery/) |
+| Run a verified incremental restore without root | `bash tests/backup-chain-smoke.sh`; [test matrix and raw logs](tests/README.md) |
 | Interview-ready bullets, every claim linked to evidence | [RESUME.md](RESUME.md) |
-| Proof it runs on 8 distros (raw output, 11 test blocks each) | [Distro-Test](Distro-Test/) |
-| Everything tested live on real RHEL 9.8 and Ubuntu | [RHEL-Test](RHEL-Test/) and [AWS-Test](AWS-Test/) |
+| Earlier eight-distro results (see skips and environment limits) | [Distro-Test](Distro-Test/) |
+| Historical RHEL VM and AWS lab evidence | [RHEL-Test](RHEL-Test/) and [AWS-Test](AWS-Test/) |
 | Questions an interviewer asks from this exact setup | [INTERVIEW.md](INTERVIEW.md) |
 | Learn each topic from zero | [LEARN.md](LEARN.md) |
 | The CI pipeline (ShellCheck, Ansible syntax, evidence check) | [20-CI](20-CI/) |
@@ -28,6 +30,17 @@ Best proof screenshots (real runs, raw text next to each one):
 | Monitoring | High availability | Incident drills |
 |---|---|---|
 | [![Prometheus and Grafana](15-Monitoring/screenshots/prometheus-grafana-health.png)](15-Monitoring/) | [![HAProxy round robin and VIP](17-High-Availability/screenshots/haproxy-roundrobin-vip.png)](17-High-Availability/) | [![Incident drills](22-Incident-Drills/screenshots/drills-evidence.png)](22-Incident-Drills/) |
+
+The automated backup regression verifies that a full backup and two
+incrementals restore exact file contents and deletions. It also forces a
+corrupted or missing archive and checks that failed restores do not publish
+partial data. This is a file-level recovery test, not a production
+certification of the rest of the lab.
+
+[![Verified recovery drill terminal evidence](tests/evidence/debian-13-native.png)](tests/evidence/debian-13-native.txt)
+
+*Screenshot of rendered stdout from the Debian 13 run. Click for the
+unaltered terminal transcript; each distro has its own evidence in the matrix.*
 
 ## The company
 
@@ -75,9 +88,11 @@ Best proof screenshots (real runs, raw text next to each one):
 | [26-Safe-Patching](26-Safe-Patching/) | Live security-only patching run, kernel initramfs bug found and fixed, reboot + health proof |
 | [27-Terraform](27-Terraform/) | Terraform live: validated free-tier AWS code + full local-provider workflow |
 | [28-Containers](28-Containers/) | Rootless podman full cycle on RHEL 9.8, SELinux-confined, 2 real gotchas documented |
-| [AWS-Test](AWS-Test/) | The whole project tested live on a real AWS EC2 server (free tier), raw outputs included |
-| [RHEL-Test](RHEL-Test/) | The whole project tested live on real Red Hat Enterprise Linux 9.8, raw outputs included |
-| [Distro-Test](Distro-Test/) | The scripts run across 8 distros (Rocky, Alma, CentOS Stream, RHEL UBI, Ubuntu, Debian, Fedora, Amazon Linux), raw outputs included |
+| [29-Service-Recovery](29-Service-Recovery/) | Two-node HTTP + SQLite outage exercise with verified failover, reconciled failback and incident evidence |
+| [AWS-Test](AWS-Test/) | Historical AWS lab runs with raw captures; not required for the free regression |
+| [RHEL-Test](RHEL-Test/) | Historical RHEL 9.8 VM runs with raw captures |
+| [Distro-Test](Distro-Test/) | Historical eight-distro test matrix, including skips and container limitations |
+| [tests](tests/) | Verified incremental-restore regression, current test matrix and evidence |
 | [Network-Diagrams](Network-Diagrams/) | Lab architecture diagram |
 | [Screenshots](Screenshots/) | Index of every screenshot plus the raw text capture behind each one |
 | [Documentation](Documentation/) | Lab setup guide (2 VMs on an 8 GB laptop) |
@@ -94,9 +109,8 @@ cd linux-projects
 bash 03-Storage-Management/scripts/disk-image-practice.sh   # partition a disk IMAGE, real mkfs
 bash 07-Automation-Monitoring/scripts/sys-health.sh         # live health report
 
-# On a real server (root):
-sudo bash 06-Backup-Recovery/scripts/backup.sh full
-sudo bash 06-Backup-Recovery/scripts/restore-drill.sh       # prove the backup restores
+# Verify recovery using sample data, as an ordinary user:
+bash tests/backup-chain-smoke.sh
 ```
 
 ## About the screenshots

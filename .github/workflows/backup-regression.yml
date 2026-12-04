@@ -1,0 +1,39 @@
+name: Backup chain regression
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  portable-test:
+    name: GNU tar recovery · ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: Ubuntu 24.04, image: 'docker.io/library/ubuntu:24.04'}
+          - {name: Debian 12, image: 'docker.io/library/debian:12'}
+          - {name: Debian 13, image: 'docker.io/library/debian:13'}
+          - {name: Rocky 9, image: 'docker.io/library/rockylinux:9'}
+          - {name: AlmaLinux 9, image: 'docker.io/library/almalinux:9'}
+          - {name: CentOS Stream 9, image: 'quay.io/centos/centos:stream9'}
+          - {name: Fedora 44, image: 'docker.io/library/fedora:44'}
+          - {name: Amazon Linux 2023, image: 'docker.io/library/amazonlinux:2023'}
+          - {name: RHEL UBI 9, image: 'docker.io/redhat/ubi9:latest'}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Resolve image and run an unprivileged offline regression
+        env:
+          BASE_IMAGE: ${{ matrix.image }}
+        run: |
+          docker pull "$BASE_IMAGE"
+          pinned="$(docker image inspect --format '{{index .RepoDigests 0}}' "$BASE_IMAGE")"
+          printf 'Test base: %s\n' "$pinned"
+          docker build --build-arg BASE_IMAGE="$pinned" -t lab-backup-smoke - < tests/matrix.Dockerfile
+          docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges \
+            --read-only --tmpfs /tmp:rw,nosuid,nodev,mode=1777 \
+            -v "$PWD:/lab:ro" lab-backup-smoke
