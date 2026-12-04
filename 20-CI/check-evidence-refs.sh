@@ -4,7 +4,7 @@
 # (Ranges used to report false MISSING - fixed 2026-11-28, found by the
 # Distro-Test matrix.)
 set -u
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/.." || exit 1
 missing=0
 check_one() { # $1 = raw path prefix like RHEL-Test/raw/46
   local file
