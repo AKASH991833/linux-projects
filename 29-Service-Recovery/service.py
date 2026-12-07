@@ -43,6 +43,13 @@ def write(path, order):
     return {"id": order, "created_ns": ts}
 
 
+def require_no_sidecars(target):
+    for suffix in ("-wal", "-shm", "-journal"):
+        if os.path.lexists(str(target) + suffix):
+            raise ValueError("destination may be live or have leftover SQLite journals; "
+                             "stop the service and use a clean destination")
+
+
 def copy_db(source, target, replace=False):
     """Publish only an integrity-checked copy, without touching a live DB."""
     if source.resolve() == target.resolve():
@@ -51,10 +58,9 @@ def copy_db(source, target, replace=False):
         raise ValueError("destination is a symlink")
     if target.exists() and not replace:
         raise ValueError("destination exists")
-    if replace and any(Path(str(target) + s).exists() for s in ("-wal", "-shm", "-journal")):
-        raise ValueError("destination may be live; stop the service and close writers")
     if target.parent.resolve() != target.parent.absolute():
         raise ValueError("destination parent must be a physical path")
+    require_no_sidecars(target)
     fd, f = tempfile.mkstemp(prefix=".recovery-", dir=target.parent)
     os.close(fd)
     tmp = Path(f)
@@ -67,6 +73,7 @@ def copy_db(source, target, replace=False):
             dest.execute("PRAGMA journal_mode=DELETE")
         with tmp.open("rb") as handle:
             os.fsync(handle.fileno())
+        require_no_sidecars(target)
         if replace:
             os.replace(tmp, target)
         else:

@@ -39,6 +39,23 @@ class RecoveryContract(unittest.TestCase):
             copy_db(snap, dest, replace=True)
         self.assertEqual(dest.read_text(), "original")
 
+    def test_refuses_sidecars_even_without_a_destination_database(self):
+        write(self.db, "committed")
+        for suffix in ("-wal", "-shm", "-journal"):
+            with self.subTest(suffix=suffix):
+                target = self.root / "fresh.sqlite"
+                sidecar = self.root / ("fresh.sqlite" + suffix)
+                sidecar.write_bytes(b"leftover data")
+                try:
+                    with self.assertRaisesRegex(ValueError, "may be live"):
+                        copy_db(self.db, target)
+                    self.assertFalse(target.exists())
+                    self.assertEqual(sidecar.read_bytes(), b"leftover data")
+                    self.assertFalse(list(self.root.glob(".recovery-*")))
+                finally:
+                    target.unlink(missing_ok=True)
+                    sidecar.unlink()
+
     def test_invalid_snapshot_does_not_publish_partial_restore(self):
         broken = self.root / "broken.sqlite"
         broken.write_text("not a SQLite database")

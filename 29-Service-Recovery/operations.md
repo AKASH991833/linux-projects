@@ -32,7 +32,9 @@ write endpoint.
    separately from the outage time.
 2. Restore the verified backup to a **fresh** standby database path while
    its demo service is stopped or before starting it. Do not overwrite a
-   working service database. Never copy an open SQLite database file as
+   working service database. If a leftover `-wal`, `-shm`, or `-journal`
+   file is present, stop and use a clean path; do not delete those files
+   from a live database. Never copy an open SQLite database file as
    a substitute for a SQLite online backup.
 3. Start the standby. Probe it directly first. Check `/health`, confirm
    the standby node identity, and verify `/orders` contains the exact

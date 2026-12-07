@@ -1,0 +1,11 @@
+$ PYTHONDONTWRITEBYTECODE=1 python3 test_service.py
+test_invalid_snapshot_does_not_publish_partial_restore (__main__.RecoveryContract.test_invalid_snapshot_does_not_publish_partial_restore) ... ok
+test_refuses_destination_with_sidecar_and_does_not_overwrite (__main__.RecoveryContract.test_refuses_destination_with_sidecar_and_does_not_overwrite) ... ok
+test_refuses_sidecars_even_without_a_destination_database (__main__.RecoveryContract.test_refuses_sidecars_even_without_a_destination_database) ... ok
+test_refuses_to_overwrite_existing_snapshot (__main__.RecoveryContract.test_refuses_to_overwrite_existing_snapshot) ... ok
+test_snapshot_contains_commits_in_open_wal (__main__.RecoveryContract.test_snapshot_contains_commits_in_open_wal) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.009s
+
+OK

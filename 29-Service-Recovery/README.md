@@ -103,4 +103,10 @@ rehearsal results. Lab measurements are not a service-level guarantee.
 
 The PNG renders the actual terminal output. Click it for the underlying raw transcript.
 
+[![SQLite restore safety regression](evidence/sqlite-restore-guard.png)](evidence/sqlite-restore-guard.txt)
+
+The regression verifies that a fresh restore refuses leftover SQLite journal
+files without publishing a database or changing those files. The five unit
+tests passed on the updated code; the VM results above are historical.
+
 Ansible transcripts omit incidental dependency warnings and shorten local checkout paths. Task and recap results are unchanged.
