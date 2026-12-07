@@ -1,0 +1,10 @@
+2026-12-04T02:17:15.880+00:00 DRILL_BEGIN mode=process-stop data=generated-only
+2026-12-04T02:17:16.324+00:00 PRECHECK backend=primary http=200 orders=2
+2026-12-04T02:17:16.387+00:00 BACKUP_CAPTURED orders=2
+2026-12-04T02:17:17.456+00:00 ALERT message=gateway_unavailable http=503 injection=process-stop
+2026-12-04T02:17:17.456+00:00 DIAGNOSIS cause=lab_primary_forced_offline route=not_switched
+2026-12-04T02:17:17.715+00:00 NEGATIVE_CHECK wrong_dataset=refused
+2026-12-04T02:17:17.720+00:00 RECOVERY_VERIFIED backend=standby http=200 orders=2 missing_order=order-003 rto_s=0.267 rpo_s=1.344
+2026-12-04T02:17:17.791+00:00 WRITE_FREEZE reason=reconcile_before_failback
+2026-12-04T02:17:18.169+00:00 FAILBACK_VERIFIED backend=primary http=200 orders=3 protected_after_recovery=order-004 route=switched_after_checks
+2026-12-04T02:17:18.169+00:00 DRILL_RESULT verdict=PASS mode=process-stop

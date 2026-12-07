@@ -1,0 +1,81 @@
+
+PLAY [Configure two isolated recovery lab VMs] *********************************
+
+TASK [Refuse non-lab or incomplete inventory before escalating] ****************
+ok: [primary] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+ok: [standby] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [Read Linux service manager information] **********************************
+ok: [primary]
+ok: [standby]
+
+TASK [Check that each VM has systemd] ******************************************
+ok: [primary] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+ok: [standby] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [Create a non-login service group] ****************************************
+ok: [primary]
+ok: [standby]
+
+TASK [Create a non-login service account] **************************************
+ok: [primary]
+ok: [standby]
+
+TASK [Create the private database directory] ***********************************
+ok: [standby]
+ok: [primary]
+
+TASK [Stage application code] **************************************************
+included: 29-Service-Recovery/ansible/tasks/stage.yml for primary, standby
+
+TASK [Create the application install directory] ********************************
+ok: [standby]
+ok: [primary]
+
+TASK [Install the Python demo service] *****************************************
+ok: [primary]
+ok: [standby]
+
+TASK [Check whether this guest has completed baseline provisioning] ************
+ok: [primary]
+ok: [standby]
+
+TASK [Install the lab systemd unit] ********************************************
+ok: [primary]
+ok: [standby]
+
+TASK [Reload systemd after unit changes] ***************************************
+skipping: [primary]
+skipping: [standby]
+
+TASK [Seed primary demo data only if there is no database] *********************
+skipping: [primary]
+skipping: [standby]
+
+TASK [Keep the primary disabled on boot and read its runtime state] ************
+skipping: [standby]
+ok: [primary]
+
+TASK [Start on first setup or refresh an already active primary] ***************
+skipping: [standby]
+ok: [primary]
+
+TASK [Record the completed baseline and operator-checkable lab identity] *******
+ok: [standby]
+ok: [primary]
+
+PLAY RECAP *********************************************************************
+primary                    : ok=14   changed=0    unreachable=0    failed=0    skipped=2    rescued=0    ignored=0
+standby                    : ok=12   changed=0    unreachable=0    failed=0    skipped=4    rescued=0    ignored=0

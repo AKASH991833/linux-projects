@@ -1,0 +1,3 @@
+QEMU Debian genericcloud image verified against Debian SHA512SUMS
+SHA512 f5bb8e84eb2b99de53f38b2cfaad68364bdcebace3007235c367678f03b628d18b09fc20ee214c25c85a6f3e6eb4cdb68fce9978337e8939ca1f35d76ecf8407
+Kernel and initramfs extraction matched the tested image: 6.12.118+deb13-cloud-amd64

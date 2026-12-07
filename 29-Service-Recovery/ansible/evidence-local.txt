@@ -1,0 +1,75 @@
+ansible-playbook [core 2.19.15]
+
+playbook: site.yml
+
+playbook: sandbox.yml
+[ERROR]: Task failed: Action failed: Use two disposable SSH VMs, set abc_lab_disposable per host, and pass -e abc_lab_apply=true.
+$ ansible-playbook -i localhost, sandbox.yml [first run]
+
+PLAY [Exercise application staging twice without root or systemd] **************
+
+TASK [Limit app staging to an explicitly supplied temporary lab path] **********
+ok: [localhost] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [Check the sandbox parent without following links] ************************
+ok: [localhost]
+
+TASK [Refuse an absent or symlink sandbox parent] ******************************
+ok: [localhost] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [Stage application code in the sandbox] ***********************************
+included: <CHECKOUT>/29-Service-Recovery/ansible/tasks/stage.yml for localhost
+
+TASK [Create the application install directory] ********************************
+changed: [localhost]
+
+TASK [Install the Python demo service] *****************************************
+changed: [localhost]
+
+TASK [Render a sample standby unit without activating it] **********************
+changed: [localhost]
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=7    changed=3    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+
+$ ansible-playbook -i localhost, sandbox.yml [second run]
+
+PLAY [Exercise application staging twice without root or systemd] **************
+
+TASK [Limit app staging to an explicitly supplied temporary lab path] **********
+ok: [localhost] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [Check the sandbox parent without following links] ************************
+ok: [localhost]
+
+TASK [Refuse an absent or symlink sandbox parent] ******************************
+ok: [localhost] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [Stage application code in the sandbox] ***********************************
+included: <CHECKOUT>/29-Service-Recovery/ansible/tasks/stage.yml for localhost
+
+TASK [Create the application install directory] ********************************
+ok: [localhost]
+
+TASK [Install the Python demo service] *****************************************
+ok: [localhost]
+
+TASK [Render a sample standby unit without activating it] **********************
+ok: [localhost]
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=7    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+
+PASS: staged service matches source; standby systemd unit rendered.

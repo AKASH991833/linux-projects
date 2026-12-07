@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="710" viewBox="0 0 1360 710" role="img" aria-labelledby="title desc">
+  <title id="title">ABC Technologies Linux service recovery lab</title>
+  <desc id="desc">A client probes a controlled traffic route to primary or standby. A consistent copy of the primary SQLite database is staged outside the primary, then restored to the standby. Failback uses a fresh standby backup to reconcile the primary, preserving new orders. The setup can use two isolated VMs or two local processes, not equivalent environments.</desc>
+  <defs>
+    <style>
+      text { font-family: 'DejaVu Sans', sans-serif; fill: #f2f6fc; }
+      .eyebrow { font-size: 15px; font-weight: bold; letter-spacing: 2px; fill: #9cbdec; }
+      .title { font-size: 39px; font-weight: bold; }
+      .section { font-size: 25px; font-weight: bold; }
+      .label { font-size: 19px; }
+      .muted { fill: #bdcbdf; }
+      .small { font-size: 17px; }
+      .tag { font-size: 15px; font-weight: bold; }
+    </style>
+    <marker id="traffic" refX="10" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8cb6ff"/></marker>
+    <marker id="copy" refX="10" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6fdfb2"/></marker>
+    <marker id="return" refX="10" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f3bd7b"/></marker>
+  </defs>
+  <rect width="1360" height="710" rx="30" fill="#101a2a"/>
+  <text class="eyebrow" x="64" y="53">ABC TECHNOLOGIES  /  LOCAL RECOVERY LAB</text>
+  <text class="title" x="64" y="105">Restore the service, not just the files</text>
+  <text class="label muted" x="65" y="145">Two isolated Linux guests or two local processes · HTTP and order state must both pass</text>
+
+  <rect x="180" y="185" width="375" height="90" rx="15" fill="#20324c" stroke="#547aab" stroke-width="2"/>
+  <text class="section" x="206" y="222">Lab controller</text>
+  <text class="small muted" x="207" y="251">Provision, stop, route and measure</text>
+  <rect x="804" y="185" width="375" height="90" rx="15" fill="#20324c" stroke="#547aab" stroke-width="2"/>
+  <text class="section" x="830" y="222">Client probe / route</text>
+  <text class="small muted" x="831" y="251">GET /health and GET /orders</text>
+  <path d="M555 230H799" fill="none" stroke="#8cb6ff" stroke-width="3" marker-end="url(#traffic)"/>
+  <text class="small" x="600" y="217" style="fill:#afcbff">client verification</text>
+
+  <path d="M945 275V305H249V356" fill="none" stroke="#8cb6ff" stroke-width="3" marker-end="url(#traffic)"/>
+  <path d="M1030 275V356" fill="none" stroke="#8cb6ff" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#traffic)"/>
+  <text class="small" x="328" y="332" style="fill:#afcbff">normal route</text>
+  <text class="small" x="1046" y="330" style="fill:#afcbff">after acceptance checks</text>
+
+  <rect x="64" y="365" width="375" height="143" rx="16" fill="#1b2a41" stroke="#546d94" stroke-width="2"/>
+  <text class="eyebrow" x="88" y="397">NODE A  /  INITIAL WRITER</text>
+  <text class="section" x="88" y="438">Primary application</text>
+  <text class="label muted" x="89" y="476">HTTP service + SQLite orders</text>
+  <rect x="490" y="365" width="380" height="143" rx="16" fill="#183b39" stroke="#4ea791" stroke-width="2"/>
+  <text class="eyebrow" x="515" y="397" style="fill:#a7e8ce">INDEPENDENT BACKUP COPY</text>
+  <text class="section" x="515" y="438">SQLite online backup</text>
+  <text class="label muted" x="515" y="476">Recoverable order IDs recorded</text>
+  <rect x="921" y="365" width="375" height="143" rx="16" fill="#1b2a41" stroke="#546d94" stroke-width="2"/>
+  <text class="eyebrow" x="946" y="397">NODE B  /  AFTER FAILOVER</text>
+  <text class="section" x="946" y="438">Standby application</text>
+  <text class="label muted" x="946" y="476">Fresh restore + one active writer</text>
+  <path d="M440 449H485" fill="none" stroke="#6fdfb2" stroke-width="3" marker-end="url(#copy)"/>
+  <path d="M871 449H916" fill="none" stroke="#6fdfb2" stroke-width="3" marker-end="url(#copy)"/>
+
+  <path d="M1110 508V558H249V513" fill="none" stroke="#f3bd7b" stroke-width="3" stroke-dasharray="8 5" marker-end="url(#return)"/>
+  <text class="label" x="680" y="591" text-anchor="middle" style="fill:#f3bd7b">Failback only after reconciliation from standby, including new orders</text>
+
+  <rect x="64" y="629" width="1232" height="47" rx="10" fill="#1b2a41"/>
+  <text class="tag muted" x="680" y="658" text-anchor="middle">EVIDENCE: FAILED CLIENT PROBE  ·  HEALTHY HTTP + EXPECTED RECORDS  ·  RECOVERY TIME  ·  LOST ORDER IDs</text>
+</svg>

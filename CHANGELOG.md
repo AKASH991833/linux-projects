@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased — service recovery and failback
+
+- Add a sample HTTP + SQLite service and read-only orders dashboard.
+- Add Ansible provisioning with idempotence checks and isolated two-VM
+  rehearsal tooling, plus an unprivileged process test path.
+- Document measurable recovery time, data exposure, negative route gating
+  and preservation of post-failover orders during switchback.
+
+
+## Unreleased — verified file recovery
+
+- Add a checksum-verified GNU tar backup chain and staged recovery.
+- Add a non-root regression with positive and negative cases, distro evidence,
+  and a standard-runner GitHub Actions workflow.
+
+
 ## v1.25.0 - 2026-11-28
 **`Distro-Test/` v2: the full matrix — 8 distros x 11 test blocks, with raw proof for every cell.**
 - New distro coverage: **Ubuntu 24.04.5 LTS, Debian 12, Amazon Linux 2023**, plus re-runs of Rocky 9.9, Alma 9.9, CentOS Stream 9, Fedora 45, UBI 9.9 — all on the fixed v1.24.0 scripts.

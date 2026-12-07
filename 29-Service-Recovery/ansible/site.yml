@@ -1,0 +1,133 @@
+---
+- name: Configure two isolated recovery lab VMs
+  hosts: abc_recovery_lab
+  gather_facts: false
+  any_errors_fatal: true
+  pre_tasks:
+    - name: Refuse non-lab or incomplete inventory before escalating
+      ansible.builtin.assert:
+        that:
+          - abc_lab_apply | default(false) | bool
+          - abc_lab_disposable | default(false) | bool
+          - "'primary' in groups['abc_recovery_lab']"
+          - "'standby' in groups['abc_recovery_lab']"
+          - groups['abc_recovery_lab'] | length == 2
+          - abc_node == inventory_hostname
+          - abc_node in ['primary', 'standby']
+          - ansible_connection | default('ssh') in ['ssh', 'paramiko']
+          - ansible_host is defined
+          - >-
+            ansible_host not in ['localhost', '127.0.0.1', '::1'] or
+            (abc_lab_loopback_ssh | default(false) | bool and
+            ansible_port is defined and ansible_port | int >= 1024)
+          - >-
+            hostvars['primary'].ansible_host != hostvars['standby'].ansible_host or
+            (abc_lab_loopback_ssh | default(false) | bool and
+            hostvars['primary'].ansible_port | default(22) | int !=
+            hostvars['standby'].ansible_port | default(22) | int)
+        fail_msg: "Use two disposable SSH VMs, set abc_lab_disposable per host, and pass -e abc_lab_apply=true."
+
+  tasks:
+    - name: Read Linux service manager information
+      ansible.builtin.setup:
+        gather_subset: ['!all', 'min']
+
+    - name: Check that each VM has systemd
+      ansible.builtin.assert:
+        that:
+          - ansible_facts.os_family is defined
+          - ansible_facts.service_mgr == 'systemd'
+        fail_msg: "Use a booted systemd Linux VM with Python 3, not a container."
+
+    - name: Provision paths, code and the service
+      become: true
+      block:
+        - name: Create a non-login service group
+          ansible.builtin.group:
+            name: abc-recovery
+            system: true
+
+        - name: Create a non-login service account
+          ansible.builtin.user:
+            name: abc-recovery
+            group: abc-recovery
+            system: true
+            create_home: false
+            home: /var/lib/abc-recovery
+            shell: /usr/sbin/nologin
+
+        - name: Create the private database directory
+          ansible.builtin.file:
+            path: /var/lib/abc-recovery
+            state: directory
+            owner: abc-recovery
+            group: abc-recovery
+            mode: "0750"
+
+        - name: Stage application code
+          ansible.builtin.include_tasks: tasks/stage.yml
+          vars:
+            abc_install_dir: /opt/abc-recovery
+            abc_install_owner: root
+            abc_install_group: root
+
+        - name: Check whether this guest has completed baseline provisioning
+          ansible.builtin.stat:
+            path: /etc/abc-recovery-lab
+          register: abc_lab_marker
+
+        - name: Install the lab systemd unit
+          ansible.builtin.template:
+            src: abc-recovery.service.j2
+            dest: /etc/systemd/system/abc-recovery.service
+            owner: root
+            group: root
+            mode: "0644"
+          register: abc_unit_copy
+
+        - name: Reload systemd after unit changes
+          ansible.builtin.systemd_service:
+            daemon_reload: true
+          when: abc_unit_copy.changed
+
+        - name: Seed primary demo data only if there is no database
+          ansible.builtin.command:
+            argv:
+              - /usr/sbin/runuser
+              - -u
+              - abc-recovery
+              - --
+              - /usr/bin/python3
+              - /opt/abc-recovery/service.py
+              - seed
+              - --db
+              - /var/lib/abc-recovery/app.db
+            creates: /var/lib/abc-recovery/app.db
+          when: abc_node == 'primary' and not abc_lab_marker.stat.exists
+
+        - name: Keep the primary disabled on boot and read its runtime state
+          ansible.builtin.systemd_service:
+            name: abc-recovery.service
+            enabled: false
+          register: abc_primary_unit
+          when: abc_node == 'primary'
+
+        - name: Start on first setup or refresh an already active primary
+          ansible.builtin.systemd_service:
+            name: abc-recovery.service
+            state: "{{ 'restarted' if (abc_unit_copy.changed or abc_code_copy.changed) else 'started' }}"
+          when:
+            - abc_node == 'primary'
+            - >-
+              not abc_lab_marker.stat.exists or
+              abc_primary_unit.status.ActiveState | default('inactive') == 'active'
+
+        - name: Record the completed baseline and operator-checkable lab identity
+          ansible.builtin.copy:
+            content: "{{ abc_node }}\n"
+            dest: /etc/abc-recovery-lab
+            owner: root
+            group: root
+            mode: "0644"
+
+        # Never stop, disable or reseed a promoted standby on a rerun.

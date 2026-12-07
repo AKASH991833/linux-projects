@@ -1,0 +1,31 @@
+# Managed by Ansible. Lab only.
+[Unit]
+Description=ABC Recovery Lab Demo Web Service ({{ abc_node }})
+After=network.target
+
+[Service]
+Type=simple
+User=abc-recovery
+Group=abc-recovery
+WorkingDirectory=/opt/abc-recovery
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/python3 /opt/abc-recovery/service.py serve --host 0.0.0.0 --port 8080 --db /var/lib/abc-recovery/app.db --node {{ abc_node }}
+Restart=on-failure
+RestartSec=2
+UMask=0077
+NoNewPrivileges=true
+CapabilityBoundingSet=
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/abc-recovery
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+LockPersonality=true
+RestrictSUIDSGID=true
+
+[Install]
+WantedBy=multi-user.target

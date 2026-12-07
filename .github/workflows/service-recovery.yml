@@ -1,0 +1,27 @@
+name: Service recovery smoke test
+on:
+  push:
+    branches: [main]
+    paths:
+      - '29-Service-Recovery/**'
+      - '.github/workflows/service-recovery.yml'
+  pull_request:
+    paths:
+      - '29-Service-Recovery/**'
+      - '.github/workflows/service-recovery.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  service-recovery-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: 29-Service-Recovery
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: SQLite backup and rollback safety
+        run: python3 test_service.py
+      - name: HTTP, data-gated failover, and reconciled failback
+        run: python3 drill.py

@@ -1,0 +1,37 @@
+library/amazonlinux:2023 @ sha256:1e08d1d641e2a403d0e5ab37d51deebb26c403c8f3c35abacc4a3428da50168b
+RPM: findutils-4.8.0-2.amzn2023.0.2.x86_64.rpm
+/lab-rpms/findutils-4.8.0-2.amzn2023.0.2.x86_64.rpm: digests signatures OK
+Installed distro package binary: usr/bin/find
+RPM: gzip-1.12-1.amzn2023.0.1.x86_64.rpm
+/lab-rpms/gzip-1.12-1.amzn2023.0.1.x86_64.rpm: digests signatures OK
+Installed distro package binary: usr/bin/gunzip
+Installed distro package binary: usr/bin/gzip
+RPM: tar-1.34-1.amzn2023.0.4.x86_64.rpm
+/lab-rpms/tar-1.34-1.amzn2023.0.4.x86_64.rpm: digests signatures OK
+Installed distro package binary: usr/bin/tar
+RPM: util-linux-core-2.37.4-1.amzn2023.0.7.x86_64.rpm
+/lab-rpms/util-linux-core-2.37.4-1.amzn2023.0.7.x86_64.rpm: digests signatures OK
+Installed distro package binary: usr/bin/flock
+Backup-chain integration | x86_64 | 2026-12-04 02:01:09 UTC
+PRETTY_NAME="Amazon Linux 2023.12.20261127"
+tar (GNU tar) 1.34
+PASS: rejected no committed backup
+PASS: rejected must be separate
+BACKUP PASS: full archive committed
+BACKUP PASS: inc archive committed
+BACKUP PASS: inc archive committed
+PASS: rejected store is busy
+PASS: rejected Permission denied
+PASS: rejected source differs
+PASS: rejected backup left HEAD unchanged
+VERIFY PASS: replayed 3 archive(s) in 0s
+PASS: full + two incrementals match fixture paths and SHA-256 hashes; deletion preserved
+PASS: rejected already exists
+PASS: rejected destination is a symlink
+PASS: rejected missing chain entry
+PASS: rejected hash mismatch
+PASS: failed restores did not publish partial data
+BACKUP PASS: full archive committed
+VERIFY PASS: replayed 1 archive(s) in 0s
+PASS: a new full resets the active chain
+RESULT: PASS

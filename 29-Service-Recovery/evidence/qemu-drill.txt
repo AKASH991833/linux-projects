@@ -1,0 +1,19 @@
+2026-12-04T02:18:04.574+00:00 VM_BOOT_REQUESTED node=primary accelerator=tcg
+2026-12-04T02:18:04.775+00:00 VM_BOOT_REQUESTED node=standby accelerator=tcg
+2026-12-04T02:19:03.620+00:00 VM_SSH_READY node=primary distro="Debian GNU/Linux 13 (trixie)"
+2026-12-04T02:19:06.554+00:00 VM_SSH_READY node=standby distro="Debian GNU/Linux 13 (trixie)"
+2026-12-04T02:20:13.602+00:00 ANSIBLE_RECAP node=primary run=1 changed=9
+2026-12-04T02:20:13.602+00:00 ANSIBLE_RECAP node=standby run=1 changed=7
+2026-12-04T02:21:04.638+00:00 ANSIBLE_RECAP node=primary run=2 changed=0
+2026-12-04T02:21:04.638+00:00 ANSIBLE_RECAP node=standby run=2 changed=0
+2026-12-04T02:21:05.891+00:00 DRILL_BEGIN mode=qemu-power-cut data=generated-only
+2026-12-04T02:21:10.725+00:00 PRECHECK backend=primary http=200 orders=2
+2026-12-04T02:21:14.536+00:00 BACKUP_CAPTURED orders=2
+2026-12-04T02:21:16.956+00:00 ALERT message=gateway_unavailable http=503 injection=qemu-power-cut
+2026-12-04T02:21:16.956+00:00 DIAGNOSIS cause=lab_primary_forced_offline route=not_switched
+2026-12-04T02:21:22.775+00:00 NEGATIVE_CHECK wrong_dataset=refused
+2026-12-04T02:21:22.832+00:00 RECOVERY_VERIFIED backend=standby http=200 orders=2 missing_order=order-003 rto_s=5.893 rpo_s=7.193
+2026-12-04T02:21:24.092+00:00 WRITE_FREEZE reason=reconcile_before_failback
+2026-12-04T02:22:09.927+00:00 VM_REBOOT_VERIFIED node=primary same_ssh_host_key=yes
+2026-12-04T02:22:17.202+00:00 FAILBACK_VERIFIED backend=primary http=200 orders=3 protected_after_recovery=order-004 route=switched_after_checks
+2026-12-04T02:22:17.203+00:00 DRILL_RESULT verdict=PASS mode=qemu-power-cut

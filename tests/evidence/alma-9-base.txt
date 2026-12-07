@@ -1,0 +1,13 @@
+library/almalinux:9 @ sha256:1a53e1f464e0c45e33fa151792506425d07daed052ede38b106a3926f1a73019
+Backup-chain integration | x86_64 | 2026-12-04 01:57:38 UTC
+PRETTY_NAME="AlmaLinux 9.9 (Chartreuse Bobcat)"
+tar (GNU tar) 1.34
+PASS: rejected no committed backup
+PASS: rejected must be separate
+BACKUP PASS: full archive committed
+BACKUP PASS: inc archive committed
+BACKUP PASS: inc archive committed
+PASS: rejected store is busy
+PASS: rejected Permission denied
+PASS: rejected source differs
+tests/backup-chain-smoke.sh: line 49: cmp: command not found

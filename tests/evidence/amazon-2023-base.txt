@@ -1,0 +1,4 @@
+library/amazonlinux:2023 @ sha256:1e08d1d641e2a403d0e5ab37d51deebb26c403c8f3c35abacc4a3428da50168b
+Backup-chain integration | x86_64 | 2026-12-04 01:57:38 UTC
+PRETTY_NAME="Amazon Linux 2023.12.20261127"
+tests/backup-chain-smoke.sh: line 11: tar: command not found

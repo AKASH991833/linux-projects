@@ -1,5 +1,9 @@
 # 06 - Backup and Recovery
 
+**Recommended first exercise:** [verified full + incremental restore](verified-chain.md).
+The older single-archive drill below does not validate a chained recovery.
+
+
 ## Goal
 
 Lose any disk and still have the company back the same day. Rule of the
