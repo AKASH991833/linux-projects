@@ -50,8 +50,8 @@ This applies the module 13 baseline one host at a time, restarts SSH with key-on
 access, checks the new connection, installs the backup timer and configures
 [HAProxy and Keepalived](17-High-Availability/pair/). It writes a test homepage,
 updates firewall rules and enables the SELinux haproxy_connect_any boolean. Each
-node checks its own HTTP frontend. Both backends are part of the pool. A failed
-frontend relinquishes the VIP. This profile does not deploy every independent
+VM tracks its own HAProxy process through Keepalived. Loss of the process
+relinquishes the VIP. HTTP status is verified separately by the controller. This profile does not deploy every independent
 exercise in the 28-module repository.
 
 For acceptance, request the VIP from the controller, inspect `ip -4 addr` on
@@ -59,7 +59,7 @@ both hosts, stop HAProxy on the current owner and verify the peer alone holds
 the VIP and answers HTTP. Restart the service and verify ownership again.
 Check `systemctl list-timers abc-backup.timer` and run the
 [restore drill](06-Backup-Recovery/). Keep network snapshots for rollback.
-The namespace CI test performs the outage on temporary networks only.
+The namespace test uses a local HTTP probe because namespaces share a process table. The VM test checks the actual process tracker by stopping and restarting HAProxy.
 
 ### Identity profile
 

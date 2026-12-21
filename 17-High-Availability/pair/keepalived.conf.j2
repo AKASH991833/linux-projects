@@ -3,6 +3,8 @@ global_defs {
     enable_script_security
     script_user root
 }
+{% if namespace_test | default(false) %}
+# Network namespaces share a process table, so probe the local socket.
 vrrp_script check_frontend {
     script "/usr/bin/curl -fsS -o /dev/null --max-time 1 http://127.0.0.1:8080/"
     interval 2
@@ -11,6 +13,14 @@ vrrp_script check_frontend {
     rise 2
     init_fail
 }
+{% else %}
+# Each VM owns a separate process table. Avoid privileged health scripts.
+vrrp_track_process local_lb {
+    process haproxy
+    quorum 1
+    weight 0
+}
+{% endif %}
 vrrp_instance ABC_LAB {
     state BACKUP
     interface {{ ha_interface }}
@@ -24,7 +34,13 @@ vrrp_instance ABC_LAB {
     virtual_ipaddress {
         {{ ha_vip }}/{{ ha_prefix }} dev {{ ha_interface }}
     }
+{% if namespace_test | default(false) %}
     track_script {
         check_frontend
     }
+{% else %}
+    track_process {
+        local_lb
+    }
+{% endif %}
 }

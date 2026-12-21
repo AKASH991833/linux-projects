@@ -111,13 +111,38 @@ for i in 0 1; do
     fi
     exit 1
   fi
-  ssh "sysadmin@$host" 'hostname -f; ip -br address; getent hosts mirrors.rockylinux.org'
+  ssh "sysadmin@$host" 'hostname -f; ip -br address; getent hosts mirrors.rockylinux.org; printf "\ntimeout=10\nminrate=50000\n" | sudo tee -a /etc/dnf/dnf.conf'
 done
 inv="$dir/inventory.ini"
 if [[ $profile == pair ]]; then
   iface=$(ssh sysadmin@192.168.56.11 "ip route show default | awk '{print \$5;exit}'")
   sed "s/enp0s8/$iface/g" 13-Ansible-Automation/lab.example.ini > "$inv"
+  diagnostics() {
+    for host in 192.168.56.11 192.168.56.12; do
+      ssh "sysadmin@$host" 'ip -br addr; sudo firewall-cmd --list-all; sudo journalctl -b -u keepalived -n 35 --no-pager; sudo ausearch -m AVC -ts recent | tail -16' || true
+    done
+    ip neigh show dev abcbr
+  }
+  trap diagnostics ERR
   bash lab.sh pair "$inv" --apply
+  check_owner() {
+    local active=$1 standby=$2
+    for _ in {1..22}; do
+      if ssh "sysadmin@192.168.56.$active" "ip -4 addr show | grep -F '192.168.56.20/'" &&
+         ssh "sysadmin@192.168.56.$standby" "! ip -4 addr show | grep -F '192.168.56.20/'" &&
+         curl --noproxy '*' --max-time 3 -fsS http://192.168.56.20:8080/; then
+        echo "VM $active owns the VIP and serves HTTP"
+        return 0
+      fi
+      sleep 2
+    done
+    return 1
+  }
+  check_owner 11 12
+  ssh sysadmin@192.168.56.11 'sudo systemctl stop haproxy'
+  check_owner 12 11
+  ssh sysadmin@192.168.56.11 'sudo systemctl start haproxy'
+  check_owner 11 12
   ssh sysadmin@192.168.56.11 'sudo systemctl is-active abc-backup.timer && sudo /opt/abc-scripts/backup.sh full && sudo /opt/abc-scripts/restore-drill.sh'
 else
   sed -e '/^\[servers\]/,/^\[ipaservers\]/{ /^\[ipaservers\]/!d; }' \
