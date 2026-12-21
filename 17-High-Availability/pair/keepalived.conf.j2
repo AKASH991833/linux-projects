@@ -1,0 +1,30 @@
+global_defs {
+    router_id ABC_{{ priority }}
+    enable_script_security
+    script_user root
+}
+vrrp_script check_frontend {
+    script "/usr/bin/curl -fsS -o /dev/null --max-time 1 http://127.0.0.1:8080/"
+    interval 2
+    timeout 2
+    fall 2
+    rise 2
+    init_fail
+}
+vrrp_instance ABC_LAB {
+    state BACKUP
+    interface {{ ha_interface }}
+    virtual_router_id 82
+    priority {{ priority }}
+    advert_int 1
+    unicast_src_ip {{ local_ip }}
+    unicast_peer {
+        {{ peer_ip }}
+    }
+    virtual_ipaddress {
+        {{ ha_vip }}/{{ ha_prefix }} dev {{ ha_interface }}
+    }
+    track_script {
+        check_frontend
+    }
+}

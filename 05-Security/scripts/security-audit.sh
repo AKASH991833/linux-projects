@@ -31,7 +31,7 @@ if have firewall-cmd; then
   ZONES=$(firewall-cmd --get-active-zones 2>/dev/null | head -1)
   [[ -n "$ZONES" ]] && ok "active zone: $ZONES"
 elif have ufw; then
-  ufw status 2>/dev/null | grep -qi 'Status: active' && ok "ufw active" || bad "ufw not active"
+  ufw status 2>/dev/null | grep -i 'Status: active' >/dev/null && ok "ufw active" || bad "ufw not active"
 else
   warn "no firewalld/ufw found"
 fi

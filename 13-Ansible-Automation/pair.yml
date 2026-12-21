@@ -1,0 +1,4 @@
+---
+- import_playbook: preflight.yml
+- import_playbook: site.yml
+- import_playbook: ../17-High-Availability/pair/deploy.yml

@@ -10,7 +10,7 @@ Wants=network-online.target
 
 [Service]
 Type=oneshot
-ExecStart=/opt/abc-scripts/backup.sh inc
+ExecStart=/opt/abc-scripts/backup.sh auto
 Nice=10
 IOSchedulingClass=best-effort
 IOSchedulingPriority=7

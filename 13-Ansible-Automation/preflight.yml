@@ -1,0 +1,29 @@
+---
+- name: Refuse an unsafe remote baseline before making changes
+  hosts: servers
+  any_errors_fatal: true
+  gather_facts: true
+  tasks:
+    - name: Require two supported Linux hosts and the existing administrative account
+      ansible.builtin.assert:
+        that:
+          - groups['servers'] | length == 2
+          - ansible_facts.os_family == 'RedHat'
+          - ansible_facts.distribution_major_version == '9'
+          - ansible_user in admin_users
+          - ansible_user != 'root'
+          - ansible_port | default(22) | int == 22
+          - backup_hour | int >= 0 and backup_hour | int <= 23
+    - name: Check independent public-key login and passwordless escalation
+      ansible.builtin.command:
+        argv:
+          - ssh
+          - -oBatchMode=yes
+          - -oStrictHostKeyChecking=yes
+          - -oPreferredAuthentications=publickey
+          - -oControlPath=none
+          - -oConnectTimeout=10
+          - "{{ hostvars[inventory_hostname].ansible_user }}@{{ hostvars[inventory_hostname].ansible_host }}"
+          - sudo -n true
+      delegate_to: localhost
+      changed_when: false

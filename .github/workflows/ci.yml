@@ -1,3 +1,5 @@
+permissions:
+  contents: read
 name: CI
 on:
   push:
@@ -18,7 +20,7 @@ jobs:
 
       - name: Install ansible-core + required collections
         run: |
-          pip install ansible-core
+          pip install ansible-core==2.18.12
           ansible-galaxy collection install -r 13-Ansible-Automation/requirements.yml
 
       - name: Ansible syntax check (07 baseline)
@@ -29,3 +31,43 @@ jobs:
 
       - name: Evidence files referenced in READMEs must exist
         run: bash 20-CI/check-evidence-refs.sh
+
+  recovery-and-deploy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install ansible-core==2.18.12
+      - run: ansible-galaxy collection install -r 13-Ansible-Automation/requirements.yml
+      - run: bash lab.sh test
+      - run: bash lab.sh pair
+      - run: bash lab.sh identity
+
+  failover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y haproxy keepalived python3-jinja2
+      - run: sudo bash tests/failover.sh
+
+  terraform:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.10.5
+          terraform_wrapper: false
+      - run: terraform fmt -recursive -check 27-Terraform
+      - run: bash tests/terraform.sh

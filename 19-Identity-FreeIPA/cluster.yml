@@ -1,0 +1,69 @@
+---
+- name: Validate dedicated identity hosts
+  hosts: ipaservers:ipaclients
+  become: true
+  any_errors_fatal: true
+  tasks:
+    - name: Check hosts, supported OS and server capacity
+      ansible.builtin.assert:
+        that:
+          - groups['ipaservers'] | length == 1
+          - groups['ipaclients'] | length >= 1
+          - groups['ipaclients'] | intersect(groups['ipaservers']) | length == 0
+          - ansible_facts.os_family == 'RedHat'
+          - ansible_facts.distribution_major_version == '9'
+          - inventory_hostname == ansible_facts.fqdn
+          - inventory_hostname.endswith('.' + ipaserver_domain)
+          - inventory_hostname not in groups['ipaservers'] or ansible_facts.memtotal_mb >= 2500
+    - name: Verify both credentials are provided
+      ansible.builtin.assert:
+        that:
+          - ipaadmin_password | default('') | length >= 12
+          - ipadm_password | default('') | length >= 12
+          - ipaadmin_password != ipadm_password
+      no_log: true
+    - name: Check name resolution before installing
+      ansible.builtin.command: "getent ahostsv4 {{ item }}"
+      changed_when: false
+      loop: "{{ groups['ipaservers'] + groups['ipaclients'] }}"
+
+- name: Configure the directory, CA and Kerberos realm
+  hosts: ipaservers
+  become: true
+  any_errors_fatal: true
+  roles:
+    - role: freeipa.ansible_freeipa.ipaserver
+      state: present
+  tasks:
+    - name: Provision an unprivileged directory test account
+      freeipa.ansible_freeipa.ipauser:
+        ipaadmin_password: "{{ ipaadmin_password }}"
+        name: labcheck
+        first: Lab
+        last: Check
+        state: present
+      no_log: true
+    - name: Verify server processes
+      ansible.builtin.command: ipactl status
+      changed_when: false
+
+- name: Enroll clients and verify directory and Kerberos
+  hosts: ipaclients
+  become: true
+  any_errors_fatal: true
+  roles:
+    - role: freeipa.ansible_freeipa.ipaclient
+      state: present
+  tasks:
+    - name: Resolve directory account through SSSD
+      ansible.builtin.command: getent -s sss passwd labcheck
+      changed_when: false
+    - name: Verify host keytab with an isolated ticket cache
+      ansible.builtin.shell: |
+        set -eu
+        tmp=$(mktemp -d)
+        trap 'rm -rf "$tmp"' EXIT
+        export KRB5CCNAME="FILE:$tmp/krb"
+        kinit -k "host/$(hostname -f)"
+        klist -s
+      changed_when: false

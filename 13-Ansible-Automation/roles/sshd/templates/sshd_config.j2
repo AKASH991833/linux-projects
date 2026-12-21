@@ -7,6 +7,8 @@ Protocol 2
 # Authentication
 PermitRootLogin no
 PasswordAuthentication no
+KbdInteractiveAuthentication no
+UsePAM yes
 PubkeyAuthentication yes
 MaxAuthTries 3
 MaxSessions 4
@@ -23,8 +25,9 @@ AllowTcpForwarding no
 PermitTunnel no
 ClientAliveInterval 300
 ClientAliveCountMax 2
-Banner /etc/issue.net
+Banner /etc/ssh/banner.txt
 
 # Logging (fed into rsyslog/journald; see 09-Log-Management)
 SyslogFacility AUTH
 LogLevel VERBOSE
+Subsystem sftp internal-sftp

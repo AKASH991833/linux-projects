@@ -7,7 +7,9 @@ baseline_packages:
   - tar
   - firewalld
   - chrony
-  - fail2ban
+  - python3
+  - gzip
+  - python3-firewall
 
 departments: [hr, finance, sales, it, operations]
 
