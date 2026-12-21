@@ -1,10 +1,16 @@
-# Linux Projects: Production-Level Server Infrastructure and Administration
+![Linux Systems Portfolio by Akash Vishwakarma](portfolio/cover.svg)
 
-A complete Linux System Administrator project built around a fictional company,
-**ABC Technologies Pvt. Ltd.** (50 employees, 5 departments, 2 Linux servers, an
-admin workstation and a client desktop). Every task is documented the way a real
-company would want it: the problem, the exact commands, the config files, and a
-screenshot captured from a real run.
+<p align="center">
+  <a href="#project-collection"><b>Projects</b></a> ⠀·⠀
+  <a href="#lab-evidence"><b>Lab evidence</b></a> ⠀·⠀
+  <a href="#repository-map"><b>28 modules</b></a> ⠀·⠀
+  <a href="INTERVIEW.md"><b>Interview guide</b></a> ⠀·⠀
+  <a href="RESUME.md"><b>Résumé</b></a>
+</p>
+
+# Linux infrastructure lab
+
+How would you run a small office network and recover when a service fails? I built this lab for **ABC Technologies**, a fictional company with 50 employees across five departments. Two Linux servers, an admin workstation and a client desktop form the test network.
 
 [![CI](https://github.com/AKASH991833/linux-projects/actions/workflows/ci.yml/badge.svg)](https://github.com/AKASH991833/linux-projects/actions/workflows/ci.yml)
 ![Sections](https://img.shields.io/badge/sections-28-orange)
@@ -12,7 +18,39 @@ screenshot captured from a real run.
 ![Scenarios](https://img.shields.io/badge/real%20scenarios-11-red)
 ![Distro list](https://img.shields.io/badge/Rocky%20%7C%20Alma%20%7C%20CentOS%20Stream%20%7C%20RHEL%20%7C%20Ubuntu%20%7C%20Debian%20%7C%20Fedora%20%7C%20Amazon%20Linux-lightgrey)
 
-## Start here (2 minutes)
+## Lab evidence
+
+| Monitoring | High availability | Incident response |
+|---|---|---|
+| [![Prometheus and Grafana](15-Monitoring/screenshots/prometheus-grafana-health.png)](15-Monitoring/) | [![HAProxy and VIP](17-High-Availability/screenshots/haproxy-roundrobin-vip.png)](17-High-Availability/) | [![Recovery exercises](22-Incident-Drills/screenshots/drills-evidence.png)](22-Incident-Drills/) |
+| [Check service health →](15-Monitoring/) | [Trace traffic across servers →](17-High-Availability/) | [Review four drills →](22-Incident-Drills/) |
+
+## Project collection
+
+This repository contains the infrastructure lab. The tools and learning projects below have their own repositories.
+
+### Operations
+
+| Project | Focus | Explore |
+|---|---|---|
+| [**Linux Fleet Guardian**](https://github.com/AKASH991833/linux-fleet-guardian) | Audit multiple hosts over SSH, track configuration drift and verify backups with a restore drill. | [Code ↗](https://github.com/AKASH991833/linux-fleet-guardian) |
+| [**Server Hardening**](https://github.com/AKASH991833/linux-server-hardening-monitoring) | Review 43 security checks, preview changes and roll back a hardening run with the hk CLI. | [Site ↗](https://akash991833.github.io/linux-server-hardening-monitoring/) |
+| [**Sysadmin Automation**](https://github.com/AKASH991833/sysadmin-automation-toolkit) | Manage accounts, backups, log cleanup and scheduled maintenance with dry runs in sysops. | [Site ↗](https://akash991833.github.io/sysadmin-automation-toolkit/) |
+| [**Server Monitoring**](https://github.com/AKASH991833/server-monitoring) | Track CPU, memory, disks, inodes and service health. Get threshold alerts and a daily HTML report. | [Code ↗](https://github.com/AKASH991833/server-monitoring) |
+| [**Linux Log Analyzer**](https://github.com/AKASH991833/linux-log-analyzer) | Explore SSH failures, sudo activity and account changes on an hourly timeline in the browser. | [Site ↗](https://akash991833.github.io/linux-log-analyzer/) |
+| [**Linux Dupe Audit**](https://github.com/AKASH991833/linux-dupe-audit) | Find identical files and visually similar images in local folders. Review matches before removing copies. | [Code ↗](https://github.com/AKASH991833/linux-dupe-audit) |
+
+### Learning
+
+| Project | Focus | Explore |
+|---|---|---|
+| [**LinuxReady**](https://github.com/AKASH991833/linuxready) | Practise interview scenarios and quizzes with English answers and optional Hinglish guidance. | [Site ↗](https://akash991833.github.io/linuxready/) |
+| [**LinuxLab Terminal**](https://github.com/AKASH991833/linuxlab-terminal) | Boot Debian 12 inside the browser and practise administration in a real Linux shell. | [Site ↗](https://akash991833.github.io/linuxlab-terminal/) |
+| [**Linux App**](https://github.com/AKASH991833/linux-app) | Study offline on Android with chapter guides, quizzes and interview questions. | [Code ↗](https://github.com/AKASH991833/linux-app) |
+| [**Linux Command Quiz**](https://github.com/AKASH991833/linux-command-quiz) | Practise 322 commands across 14 categories with flashcards, timed exams and typing drills. | [Site ↗](https://akash991833.github.io/linux-command-quiz/) |
+| [**CommandDeck**](https://github.com/AKASH991833/commanddeck) | Look up command flags and practical examples by topic. Bookmark useful entries for later. | [Site ↗](https://akash991833.github.io/commanddeck/) |
+
+## Lab guide
 
 | If you want to see... | Open |
 |---|---|
@@ -22,12 +60,6 @@ screenshot captured from a real run.
 | Questions an interviewer asks from this exact setup | [INTERVIEW.md](INTERVIEW.md) |
 | Learn each topic from zero | [LEARN.md](LEARN.md) |
 | The CI pipeline (ShellCheck, Ansible syntax, evidence check) | [20-CI](20-CI/) |
-
-Best proof screenshots (real runs, raw text next to each one):
-
-| Monitoring | High availability | Incident drills |
-|---|---|---|
-| [![Prometheus and Grafana](15-Monitoring/screenshots/prometheus-grafana-health.png)](15-Monitoring/) | [![HAProxy round robin and VIP](17-High-Availability/screenshots/haproxy-roundrobin-vip.png)](17-High-Availability/) | [![Incident drills](22-Incident-Drills/screenshots/drills-evidence.png)](22-Incident-Drills/) |
 
 ## The company
 
