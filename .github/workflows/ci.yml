@@ -85,9 +85,13 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+      - uses: actions/cache@v4
+        with:
+          path: ~/.ansible/collections
+          key: lab-${{ runner.os }}-${{ hashFiles('13-Ansible-Automation/requirements.yml') }}
       - run: |
           sudo apt-get update -qq
-          sudo apt-get install --no-install-recommends -y -qq dnsmasq-base libvirt-daemon-config-network qemu-system-x86 qemu-utils cloud-image-utils libvirt-daemon-system libvirt-clients
+          sudo apt-get install --no-install-recommends -y -qq ovmf socat tesseract-ocr dnsmasq-base libvirt-daemon-config-network qemu-system-x86 qemu-utils cloud-image-utils libvirt-daemon-system libvirt-clients
           pip install ansible-core==2.18.12
           ansible-galaxy collection install -r 13-Ansible-Automation/requirements.yml
       - run: bash tests/rocky-vms.sh ${{ matrix.profile }}

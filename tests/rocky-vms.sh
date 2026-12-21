@@ -65,13 +65,28 @@ users:
     ssh_authorized_keys:
       - $(cat "$dir/lab.pub")
 CLOUD
-  cloud-localds "$dir/seed$i" "$dir/user" "$dir/meta"
+  cat > "$dir/network" <<NET
+version: 2
+ethernets:
+  labnic:
+    match:
+      macaddress: "$mac"
+    set-name: labnic
+    addresses: [192.168.56.$suffix/24]
+    gateway4: 192.168.56.1
+    nameservers:
+      addresses: [192.168.56.1]
+NET
+  cp /usr/share/OVMF/OVMF_VARS_4M.fd "$dir/vars$i"
+  cloud-localds --network-config="$dir/network" "$dir/seed$i" "$dir/user" "$dir/meta"
   qemu-img create -f qcow2 -F qcow2 -b "$dir/image" "$dir/root$i" 16G
   sudo ip tuntap add dev "abc$i" mode tap user "$(id -u)"
   sudo ip link set "abc$i" master abcbr
   sudo ip link set "abc$i" up
   sudo runuser -u "$(id -un)" -g kvm -- qemu-system-x86_64 -enable-kvm -cpu host -m 3328 -smp 2 \
-    -display none -nodefaults -daemonize -pidfile "$dir/$i.pid" -serial "file:$dir/log$i" \
+    -machine q35 -display none -monitor "unix:$dir/control$i,server,nowait" -daemonize -pidfile "$dir/$i.pid" -serial "file:$dir/log$i" \
+    -drive if=pflash,format=raw,unit=0,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd \
+    -drive "if=pflash,format=raw,unit=1,file=$dir/vars$i" \
     -drive "file=$dir/root$i,format=qcow2,if=virtio" -drive "file=$dir/seed$i,format=raw,if=virtio" \
     -netdev "tap,id=lan,ifname=abc$i,script=no,downscript=no" -device "virtio-net-pci,netdev=lan,mac=$mac"
 done
@@ -79,13 +94,23 @@ mkdir -p ~/.ssh
 for i in 0 1; do
   host=192.168.56.$((11+i))
   ready=0
-  for _ in {1..45}; do
-    if ssh -oConnectTimeout=3 -oBatchMode=yes -oStrictHostKeyChecking=accept-new "sysadmin@$host" 'cloud-init status --wait; sudo -n true' 2>/dev/null; then
+  for _ in {1..23}; do
+    if ssh -oConnectTimeout=3 -oBatchMode=yes -oStrictHostKeyChecking=accept-new "sysadmin@$host" 'cloud-init status --wait; sudo -n true' 2>"$dir/ssh$i"; then
       ready=1; break
     fi
     sleep 3
   done
-  if [[ $ready != 1 ]]; then tail -35 "$dir/log$i"; exit 1; fi
+  if [[ $ready != 1 ]]; then
+    cat "$dir/ssh$i"
+    ip -br addr
+    ip neigh show dev abcbr
+    tail -35 "$dir/log$i"
+    if [[ -S "$dir/control$i" ]]; then
+      echo "screendump $dir/screen.ppm" | socat -t2 - "UNIX-CONNECT:$dir/control$i" >/dev/null
+      tesseract "$dir/screen.ppm" stdout || true
+    fi
+    exit 1
+  fi
   ssh "sysadmin@$host" 'hostname -f; ip -br address; getent hosts mirrors.rockylinux.org'
 done
 inv="$dir/inventory.ini"
