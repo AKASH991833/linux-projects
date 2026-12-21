@@ -1,137 +1,185 @@
-# Linux Projects: Production-Level Server Infrastructure and Administration
+<p align="center">
+  <img src="Network-Diagrams/linux-server-lab.png" width="100%" alt="Linux Server Infrastructure — a two-server lab for a 50-user office">
+</p>
 
-A complete Linux System Administrator project built around a fictional company,
-**ABC Technologies Pvt. Ltd.** (50 employees, 5 departments, 2 Linux servers, an
-admin workstation and a client desktop). Every task is documented the way a real
-company would want it: the problem, the exact commands, the config files, and a
-screenshot captured from a real run.
+<p align="center">
+  <a href="#architecture"><strong>Architecture</strong></a> &nbsp; · &nbsp;
+  <a href="#lab-results"><strong>Lab results</strong></a> &nbsp; · &nbsp;
+  <a href="#modules"><strong>Modules</strong></a> &nbsp; · &nbsp;
+  <a href="#quick-start"><strong>Quick start</strong></a> &nbsp; · &nbsp;
+  <a href="#resources"><strong>Resources</strong></a>
+</p>
 
-[![CI](https://github.com/AKASH991833/linux-projects/actions/workflows/ci.yml/badge.svg)](https://github.com/AKASH991833/linux-projects/actions/workflows/ci.yml)
-![Sections](https://img.shields.io/badge/sections-28-orange)
-![Distros](https://img.shields.io/badge/tested%20on-8%20distros-blue)
-![Scenarios](https://img.shields.io/badge/real%20scenarios-11-red)
-![Distro list](https://img.shields.io/badge/Rocky%20%7C%20Alma%20%7C%20CentOS%20Stream%20%7C%20RHEL%20%7C%20Ubuntu%20%7C%20Debian%20%7C%20Fedora%20%7C%20Amazon%20Linux-lightgrey)
+# Linux system administration lab
 
-## Start here (2 minutes)
+I designed a network for **ABC Technologies**, a fictional company with 50 employees across five departments. The lab follows the work of a Linux administrator from provisioning the first server to recovering a failed service.
 
-| If you want to see... | Open |
+| [**28 modules**](#modules) | [**8 distributions**](Distro-Test/) | [**11 support tickets**](08-Real-Scenarios/) | [**4 recovery drills**](22-Incident-Drills/) |
+|:---:|:---:|:---:|:---:|
+| Configuration | Portability | Troubleshooting | Recovery |
+
+**Start with a failure.** What happens when one web server goes offline? In the [HAProxy exercise](17-High-Availability/), the Ubuntu backend stopped responding. Health checks took it out of rotation, RHEL continued to return HTTP 200, and traffic split between both hosts again after recovery.
+
+[![CI](https://github.com/AKASH991833/linux-projects/actions/workflows/ci.yml/badge.svg)](https://github.com/AKASH991833/linux-projects/actions/workflows/ci.yml) &nbsp; [Review the checks](20-CI/) · [Open the setup guide](Documentation/) · [Read the interview guide](INTERVIEW.md)
+
+## Architecture
+
+[![ABC Technologies office network with two Rocky Linux servers and two Ubuntu workstations](Network-Diagrams/abc-network.png)](Network-Diagrams/abc-network.png)
+
+| Office network | Role |
 |---|---|
-| Interview-ready bullets, every claim linked to evidence | [RESUME.md](RESUME.md) |
-| Proof it runs on 8 distros (raw output, 11 test blocks each) | [Distro-Test](Distro-Test/) |
-| Everything tested live on real RHEL 9.8 and Ubuntu | [RHEL-Test](RHEL-Test/) and [AWS-Test](AWS-Test/) |
-| Questions an interviewer asks from this exact setup | [INTERVIEW.md](INTERVIEW.md) |
-| Learn each topic from zero | [LEARN.md](LEARN.md) |
-| The CI pipeline (ShellCheck, Ansible syntax, evidence check) | [20-CI](20-CI/) |
+| **Server 01** · Rocky Linux 9 | Web services, databases, shared files and monitoring |
+| **Server 02** · Rocky Linux 9 | Backup storage and central log collection |
+| **Admin 01** · Ubuntu | Ansible control node |
+| **Client 01** · Ubuntu Desktop | Employee workstation for testing access |
+| **LAN** · `192.168.10.0/24` | Gateway `192.168.10.1` · HR, Finance, Sales, IT and Operations |
 
-Best proof screenshots (real runs, raw text next to each one):
+[Network diagrams](Network-Diagrams/) · [System architecture](21-Architecture/) · [Back to top ↑](#linux-system-administration-lab)
 
-| Monitoring | High availability | Incident drills |
+## Lab results
+
+The office diagram describes the target design. The exercises below use [RHEL 9.8](RHEL-Test/) and [Ubuntu on AWS](AWS-Test/). The separate [eight-distribution test matrix](Distro-Test/) covers script portability in containers. Service startup, SELinux enforcement and firewall behaviour require a full system.
+
+### Monitoring
+
+Prometheus reported both scrape targets up. The Grafana health endpoint responded and Node Exporter returned host metrics.
+
+[![Prometheus targets, Grafana API and Node Exporter output](15-Monitoring/screenshots/prometheus-grafana-health.png)](15-Monitoring/screenshots/prometheus-grafana-health.png)
+
+[Monitoring setup →](15-Monitoring/) · [Read the terminal output](Screenshots/raw/13-monitoring-health.txt)
+
+<details>
+<summary><strong>High availability</strong> · Inspect four requests and the virtual IP</summary>
+
+Four requests alternated between the two backends. The capture also shows HAProxy health checks and the virtual IP managed by Keepalived.
+
+![HAProxy round robin and virtual IP](17-High-Availability/screenshots/haproxy-roundrobin-vip.png)
+
+[Failover walkthrough →](17-High-Availability/) · [Read the terminal output](Screenshots/raw/15-haproxy-roundrobin-vip.txt)
+
+</details>
+
+<details>
+<summary><strong>Incident response</strong> · Walk through four break-and-fix drills</summary>
+
+| Symptom | Diagnostic check | Recovery |
 |---|---|---|
-| [![Prometheus and Grafana](15-Monitoring/screenshots/prometheus-grafana-health.png)](15-Monitoring/) | [![HAProxy round robin and VIP](17-High-Availability/screenshots/haproxy-roundrobin-vip.png)](17-High-Availability/) | [![Incident drills](22-Incident-Drills/screenshots/drills-evidence.png)](22-Incident-Drills/) |
+| Disk full | `df -h` and `du` | Identify the runaway log and reclaim space |
+| HAProxy down | `systemctl status` and `journalctl` | Restart and verify HTTP 200 |
+| Memory pressure | `free -m` and `ps` | Identify and stop the test process |
+| Invalid configuration | `haproxy -c -f` | Correct the typo and validate before reload |
 
-## The company
+![Terminal records for four incident drills](22-Incident-Drills/screenshots/drills-evidence.png)
 
-| Item | Detail |
-|---|---|
-| Company | ABC Technologies Pvt. Ltd. (fictional) |
-| Employees | 50, across HR, Finance, Sales, IT, Operations |
-| Server-01 | Rocky Linux 9: main server (web, database, file shares, monitoring) |
-| Server-02 | Rocky Linux 9: backup server and central log collector |
-| Admin-01 | Ubuntu: Ansible control node |
-| Client-01 | Ubuntu Desktop: employee machine |
-| Network | 192.168.10.0/24, gateway 192.168.10.1 |
+[Recovery runbooks →](22-Incident-Drills/) · [Read the terminal output](Screenshots/raw/19-drills-evidence.txt)
 
-![Network diagram](Network-Diagrams/abc-network.png)
+</details>
 
-## Repository map
+<details>
+<summary><strong>Distribution coverage</strong> · Explore the 11 test blocks per container</summary>
 
-| Folder | What it covers |
-|---|---|
-| [01-Server-Installation](01-Server-Installation/) | Rocky 9 install plan, partitioning scheme, post-install checks |
-| [02-Network-Configuration](02-Network-Configuration/) | Static IP, DNS, DHCP, gateway, firewalld, ports, network troubleshooting |
-| [03-Storage-Management](03-Storage-Management/) | MBR/GPT partitioning, LVM, filesystems, fstab, disk expansion, disk-full triage |
-| [04-Services](04-Services/) | Apache, Nginx (reverse proxy + SSL), NFS, Samba, SSH |
-| [05-Security](05-Security/) | SELinux, SSH hardening, firewall rules, SUID/SGID, ACLs, password policy, fail2ban |
-| [06-Backup-Recovery](06-Backup-Recovery/) | Full/incremental backups, rsync snapshots, cron schedule, restore drill (DR test) |
-| [07-Automation-Monitoring](07-Automation-Monitoring/) | Bash scripts, Ansible baseline, cron + systemd timers, Prometheus + Grafana |
-| [08-Real-Scenarios](08-Real-Scenarios/) | 11 production tickets: symptom, diagnosis, root cause, fix, prevention |
-| [09-Log-Management](09-Log-Management/) | rsyslog, journalctl, logrotate, fail2ban, central logging |
-| [10-Patch-Management](10-Patch-Management/) | dnf updates, security-only patching, kernel updates, reboot planning |
-| [11-Runbooks-SOP](11-Runbooks-SOP/) | Step-by-step SOPs a new hire can follow |
-| [12-Docker-Basics](12-Docker-Basics/) | Containers for the same web stack: images, volumes, networks, compose |
-| [13-Ansible-Automation](13-Ansible-Automation/) | The whole baseline as Ansible roles (common, users, sshd, backup), applied for real on RHEL 9.8, idempotent |
-| [14-CIS-Hardening](14-CIS-Hardening/) | CIS scan + hardening loop on RHEL 9.8 |
-| [15-Monitoring](15-Monitoring/) | Prometheus + node_exporter + Grafana, Alertmanager rules and a real receiver, proven by breaking node_exporter |
-| [16-Central-Logging](16-Central-Logging/) | rsyslog collector + SSH tunnel + SELinux module |
-| [17-High-Availability](17-High-Availability/) | HAProxy load balancer across both VMs + keepalived VIP |
-| [18-Backup-DR](18-Backup-DR/) | restic backup + offsite copy + DR drill + runbook |
-| [19-Identity-FreeIPA](19-Identity-FreeIPA/) | 389ds LDAP + SSSD cross-VM identity |
-| [20-CI](20-CI/) | GitHub Actions pipeline: ShellCheck + Ansible syntax + evidence check |
-| [21-Architecture](21-Architecture/) | System diagram + master runbook |
-| [22-Incident-Drills](22-Incident-Drills/) | 4 real break-fix drills + runbooks |
-| [23-Database-Replication](23-Database-Replication/) | MariaDB master (RHEL) to replica (Ubuntu) over SSH tunnel, GTID, live write proof, nightly backup/restore |
-| [24-DNS-DHCP](24-DNS-DHCP/) | dnsmasq abc.local zone on both VMs + ISC dhcpd real lease to a netns client, 3 live bugs fixed |
-| [25-HTTPS-LetsEncrypt](25-HTTPS-LetsEncrypt/) | Real Let's Encrypt cert, externally verified, renewal automation |
-| [26-Safe-Patching](26-Safe-Patching/) | Live security-only patching run, kernel initramfs bug found and fixed, reboot + health proof |
-| [27-Terraform](27-Terraform/) | Terraform live: validated free-tier AWS code + full local-provider workflow |
-| [28-Containers](28-Containers/) | Rootless podman full cycle on RHEL 9.8, SELinux-confined, 2 real gotchas documented |
-| [AWS-Test](AWS-Test/) | The whole project tested live on a real AWS EC2 server (free tier), raw outputs included |
-| [RHEL-Test](RHEL-Test/) | The whole project tested live on real Red Hat Enterprise Linux 9.8, raw outputs included |
-| [Distro-Test](Distro-Test/) | The scripts run across 8 distros (Rocky, Alma, CentOS Stream, RHEL UBI, Ubuntu, Debian, Fedora, Amazon Linux), raw outputs included |
-| [Network-Diagrams](Network-Diagrams/) | Lab architecture diagram |
-| [Screenshots](Screenshots/) | Index of every screenshot plus the raw text capture behind each one |
-| [Documentation](Documentation/) | Lab setup guide (2 VMs on an 8 GB laptop) |
+The matrix covers Rocky Linux, AlmaLinux, CentOS Stream, RHEL UBI, Ubuntu, Debian, Fedora and Amazon Linux. Compare package managers, available tools and script output across environments.
 
-**[RESUME.md](RESUME.md)**: interview-ready bullets and talking points, every claim linked to repo evidence.
+[Test methodology](Distro-Test/) · [Raw results](Distro-Test/raw/)
+
+</details>
+
+[All screenshots](Screenshots/) · [Text captures](Screenshots/raw/) · [Back to top ↑](#linux-system-administration-lab)
+
+## Modules
+
+Choose a track to open its lab guides. Numbers match the folders in this repository.
+
+<details open>
+<summary><strong>Build the network</strong> · 6 modules</summary>
+
+- `01` [Install Rocky Linux 9 and verify the host](01-Server-Installation/)
+- `02` [Configure IP routes, DNS and firewall ports](02-Network-Configuration/)
+- `03` [Expand LVM storage and troubleshoot full disks](03-Storage-Management/)
+- `04` [Serve web traffic and share files over NFS and Samba](04-Services/)
+- `24` [Test DNS records and DHCP leases](24-DNS-DHCP/)
+- `21` [Read the architecture and master runbook](21-Architecture/)
+
+</details>
+
+<details>
+<summary><strong>Protect access and data</strong> · 6 modules</summary>
+
+- `05` [Set up SSH keys, SELinux, ACLs and fail2ban](05-Security/)
+- `14` [Audit the baseline against CIS checks](14-CIS-Hardening/)
+- `19` [Manage identities with LDAP and SSSD](19-Identity-FreeIPA/)
+- `25` [Issue and renew a Let's Encrypt certificate](25-HTTPS-LetsEncrypt/)
+- `06` [Schedule full and incremental backups](06-Backup-Recovery/)
+- `18` [Restore an offsite restic backup](18-Backup-DR/)
+
+</details>
+
+<details>
+<summary><strong>Operate and troubleshoot</strong> · 7 modules</summary>
+
+- `07` [Schedule health checks with Bash and systemd](07-Automation-Monitoring/)
+- `09` [Inspect journals and rotate logs](09-Log-Management/)
+- `15` [Monitor hosts with Prometheus, Grafana and Alertmanager](15-Monitoring/)
+- `16` [Collect logs through an SSH tunnel](16-Central-Logging/)
+- `08` [Work through 11 support tickets](08-Real-Scenarios/)
+- `11` [Follow the operations runbooks](11-Runbooks-SOP/)
+- `22` [Reproduce and resolve four failures](22-Incident-Drills/)
+
+</details>
+
+<details>
+<summary><strong>Keep services available</strong> · 4 modules</summary>
+
+- `17` [Balance requests and test backend failure](17-High-Availability/)
+- `23` [Replicate MariaDB from RHEL to Ubuntu](23-Database-Replication/)
+- `10` [Plan package updates and reboots](10-Patch-Management/)
+- `26` [Verify the kernel and services after patching](26-Safe-Patching/)
+
+</details>
+
+<details>
+<summary><strong>Automate deployments</strong> · 5 modules</summary>
+
+- `13` [Apply Ansible roles and check idempotence](13-Ansible-Automation/)
+- `20` [Inspect ShellCheck and Ansible CI checks](20-CI/)
+- `12` [Package the web stack with Docker Compose](12-Docker-Basics/)
+- `27` [Validate AWS configuration and run Terraform locally](27-Terraform/)
+- `28` [Run rootless Podman under SELinux](28-Containers/)
+
+</details>
 
 ## Quick start
+
+Run the health report and partition a practice disk image without root access. The storage exercise uses a file, so you can try it without a spare disk.
 
 ```bash
 git clone https://github.com/AKASH991833/linux-projects.git
 cd linux-projects
-
-# Try the scripts without root and without a spare disk:
-bash 03-Storage-Management/scripts/disk-image-practice.sh   # partition a disk IMAGE, real mkfs
-bash 07-Automation-Monitoring/scripts/sys-health.sh         # live health report
-
-# On a real server (root):
-sudo bash 06-Backup-Recovery/scripts/backup.sh full
-sudo bash 06-Backup-Recovery/scripts/restore-drill.sh       # prove the backup restores
+bash 07-Automation-Monitoring/scripts/sys-health.sh
+bash 03-Storage-Management/scripts/disk-image-practice.sh
 ```
 
-## About the screenshots
+<details>
+<summary><strong>Backup and restore lab</strong> · Requires administrator privileges</summary>
 
-Screenshots in this repo come from real command runs on a live Linux system.
-Every PNG has its raw text capture next to it in
-[Screenshots/raw](Screenshots/raw/), so nothing is staged: the commands really
-ran and the output is verbatim. Where a task genuinely needs a second VM or
-root-only hardware steps (installing the OS, attaching a physical disk), the
-folder README marks it as a lab step and shows the exact commands instead of a
-fake screenshot.
+Review the [backup configuration](06-Backup-Recovery/) and destination on your lab server before running the scripts.
 
-## What this project proves
+```bash
+sudo bash 06-Backup-Recovery/scripts/backup.sh full
+sudo bash 06-Backup-Recovery/scripts/restore-drill.sh
+```
 
-- Install and verify a RHEL-family server, then harden it (SELinux, firewalld, SSH keys, fail2ban).
-- Design storage with LVM and fix a full disk under pressure.
-- Run a web stack end to end: Apache virtual hosts, Nginx as a TLS reverse proxy.
-- Back up with tar and rsync, schedule it, and **prove restores work** with a monthly drill.
-- Automate the boring parts: user on/offboarding, health checks, log watching, Ansible baseline.
-- Work tickets like a production admin: diagnose, find root cause, fix, write prevention.
+</details>
 
-## Resume bullets (only what is actually in this repo)
+## Resources
 
-- Designed and documented a 2-server Linux infrastructure (Rocky 9) for a 50-user company: web stack, file shares, backups, monitoring and security baseline.
-- Built LVM-based storage (pv/vg/lv) with fstab persistence and a disk-full incident runbook.
-- Automated user on/offboarding, health checks, log watching and backup rotation with Bash, cron and systemd timers; applied the baseline to both servers with Ansible.
-- Implemented full + incremental backups (tar/rsync) to a secondary server and validated them with an automated restore drill.
-- Hardened SSH (key-only, AllowGroups, fail2ban), enforced SELinux and firewalld, and wrote a scoring security audit script.
+| Goal | Open |
+|---|---|
+| Build the lab on an 8 GB laptop | [Two-VM setup](Documentation/) |
+| Learn one topic at a time | [Linux study guide](LEARN.md) |
+| Practise troubleshooting | [Support tickets](08-Real-Scenarios/) · [Runbooks](11-Runbooks-SOP/) |
+| Prepare for interviews | [Questions and answers](INTERVIEW.md) · [Résumé examples with evidence](RESUME.md) |
 
-## Learn it from zero
+---
 
-[LEARN.md](LEARN.md) explains every topic from the start, in order, with the
-commands to try. [INTERVIEW.md](INTERVIEW.md) has the questions interviewers
-ask from this exact setup, with short answers.
-
-## License
-
-MIT. Company names, IPs and people in this repo are fictional lab material.
+**MIT license** · The company and office network are fictional lab examples. &nbsp; [Back to top ↑](#linux-system-administration-lab)
