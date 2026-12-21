@@ -71,3 +71,23 @@ jobs:
           terraform_wrapper: false
       - run: terraform fmt -recursive -check 27-Terraform
       - run: bash tests/terraform.sh
+
+  rocky-vms:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [pair, identity]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq qemu-system-x86 qemu-utils cloud-image-utils libvirt-daemon-system libvirt-clients
+          pip install ansible-core==2.18.12
+          ansible-galaxy collection install -r 13-Ansible-Automation/requirements.yml
+      - run: bash tests/rocky-vms.sh ${{ matrix.profile }}
