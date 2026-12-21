@@ -1,4 +1,4 @@
-# backup: scripts on every server + cron schedule + systemd timer.
+# backup: one scheduler per server.
 # Scripts are copied from their source of truth in this repo (no duplication):
 # ansible resolves these relative paths from the playbook directory.
 - name: /opt/abc-scripts exists
@@ -17,37 +17,52 @@
     group: root
     mode: "0755"
   loop:
+    - ../06-Backup-Recovery/scripts/recovery.py
     - ../06-Backup-Recovery/scripts/backup.sh
     - ../06-Backup-Recovery/scripts/restore-drill.sh
     - ../06-Backup-Recovery/scripts/rsync-backup.sh
     - ../07-Automation-Monitoring/scripts/sys-health.sh
     - ../07-Automation-Monitoring/scripts/log-watch.sh
 
-- name: Nightly full backup on Sunday, incremental Mon-Sat
-  ansible.builtin.cron:
-    name: "abc backup {{ item.mode }}"
-    minute: "0"
-    hour: "{{ backup_hour }}"
-    weekday: "{{ item.day }}"
-    job: "/opt/abc-scripts/backup.sh {{ item.mode }} >> /var/log/abc-backup.log 2>&1"
-  loop:
-    - { day: "0",   mode: full }
-    - { day: "1-6", mode: inc }
+- name: Create the managed source folders on a new lab VM
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+  loop: [/var/www, /srv/company-data]
 
-- name: systemd timer for the same schedule (preferred over cron)
+- name: Identify installed services
+  ansible.builtin.service_facts:
+
+- name: Remove legacy duplicate cron schedule
+  ansible.builtin.cron:
+    name: "abc backup {{ item }}"
+    state: absent
+  loop: [full, inc]
+  when: ansible_facts.services['crond.service'] is defined
+
+- name: Install the backup service
   ansible.builtin.copy:
-    src: "{{ item }}"
-    dest: /etc/systemd/system/
-    owner: root
-    group: root
+    src: ../07-Automation-Monitoring/scripts/abc-backup.service
+    dest: /etc/systemd/system/abc-backup.service
     mode: "0644"
-  loop:
-    - ../07-Automation-Monitoring/scripts/abc-backup.service
-    - ../07-Automation-Monitoring/scripts/abc-backup.timer
-  notify: Reload systemd
+
+- name: Set the nightly backup time
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/abc-backup.timer
+    mode: "0644"
+    content: |
+      [Unit]
+      Description=ABC daily backup
+      [Timer]
+      OnCalendar=*-*-* {{ '%02d' | format(backup_hour | int) }}:00:00
+      Persistent=true
+      [Install]
+      WantedBy=timers.target
+  register: timer_file
 
 - name: Enable the backup timer
   ansible.builtin.systemd:
     name: abc-backup.timer
+    daemon_reload: true
     enabled: true
-    state: started
+    state: "{{ 'restarted' if timer_file.changed else 'started' }}"

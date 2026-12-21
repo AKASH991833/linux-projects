@@ -1,45 +1,30 @@
-# Terraform (Free-Tier Safe) - Real Workflow, Zero Spend
+# Terraform lab
 
-Terraform 1.17.2 installed on the Ubuntu jump host and run for real.
-Full evidence: [RHEL-Test/raw/56-terraform.txt](../RHEL-Test/raw/56-terraform.txt).
+Local and AWS configurations are isolated in different working directories.
+This prevents a local exercise from applying the AWS example. Each module has
+a provider lockfile. CI uses Terraform 1.10.5.
 
-## How it works
+## Test without AWS credentials
 
-Terraform is declarative infrastructure: you write the desired state in .tf files,
-`plan` shows the diff to reality, `apply` makes reality match, and the state file
-remembers what Terraform owns so the next diff is exact.
+From the project root run `bash tests/terraform.sh`. The test downloads the locked
+providers in a temporary directory, validates both modules, checks three mocked
+AWS cases and then creates three **real local inventory files**, checks for an
+empty second plan and destroys the temporary resources. No AWS network API or
+account is required. Provider installation needs internet.
 
-### The two configs here
+- [Local module](local/main.tf) and [original local trace](../RHEL-Test/raw/56-terraform.txt)
+- [AWS module](aws/main.tf) and [mock tests](aws/tests/guard.tftest.hcl)
 
-**1. `aws-free-tier.tf` - review-ready AWS code, validated, deliberately NOT applied.**
-A free-tier-eligible EC2 (t3.micro, ap-south-1, 8GB gp3) with the cost reasoning in
-comments. Proven with `terraform init` + `terraform validate` (Success! The
-configuration is valid). Never applied: this is a real AWS account, free tier is
-750 shared instance-hours/month that the practice VMs already consume, and a
-mistake bills real money. The project rule is zero spend, so this file is the
-*code* half of the skill, proven valid - the *apply* half is proven for free below.
+## Optional AWS environment
 
-**2. `local-demo-main.tf` - the full Terraform workflow executed for real, for free.**
-The `hashicorp/local` provider creates actual local files - no cloud, no credentials,
-no cost. Live run captured:
-- `terraform plan` -> "Plan: 3 to add, 0 to change, 0 to destroy"
-- `terraform apply` -> 3 real inventory files created (web-node-1-1..3.conf)
-- `terraform state list` -> the 3 resources Terraform now tracks
-- `terraform plan -var="server_count=4"` -> declarative diff: exactly 1 to add
-- `terraform destroy` -> clean teardown, all 3 removed
+Live EC2 is outside the zero-spend lab. The module requires an existing private
+subnet in ap-south-1 and an approved compatible x86_64 AMI that fits on 12 GiB.
+No AMI or credentials are bundled. It defaults to denying resource creation.
+Any real deployment would require setting allow_billable_resources to true,
+reviewing a saved plan and paying for applicable usage. The security group starts
+with no ingress or egress. There is no public IPv4 or login key. This is an
+isolated provisioning exercise, separate from the reachable two-host lab.
 
-### The workflow (the part interviews ask about)
-```
-terraform init       # download providers, set up the backend
-terraform fmt        # canonical formatting
-terraform validate   # syntax + internal consistency, no cloud needed
-terraform plan       # read-only diff of desired vs actual state
-terraform apply      # converge reality to the code
-terraform destroy    # remove everything the config owns
-```
-
-## Why not `terraform apply` on AWS?
-Same rule as everywhere in this repo: free only, no card, no charge. The AWS config
-is written to be apply-ready (pin a real free-tier AMI id, check remaining free-tier
-hours, then apply), and the exact same workflow is demonstrated end-to-end on the
-local provider. Nothing here guesses at his bill.
+Store state securely. If you separately provision a real environment, review
+and run the destroy plan from the same AWS module and check for remaining
+volumes. Never commit credentials, variable files, plans or state.

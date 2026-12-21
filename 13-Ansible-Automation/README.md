@@ -13,22 +13,15 @@ roles/
   common/                 # baseline packages, firewalld (ssh/http/https), chrony
   users/                  # department groups, sshusers group, admin accounts (keys only)
   sshd/                   # hardened sshd_config (validated by sshd -t), banner, SELinux enforcing
-  backup/                 # /opt/abc-scripts, nightly cron, abc-backup systemd timer
+  backup/                 # /opt/abc-scripts, one systemd timer, no duplicate managed cron entries
 ```
 
 ## Run it
 
-```bash
-# On the lab (Server-01 + Server-02 from 01-Server-Installation):
-ansible-playbook -i inventory.ini site.yml
-
-# On a single test machine (localhost):
-printf '[servers]\nlocalhost ansible_connection=local\n' > /tmp/inv-local.ini
-ansible-playbook -i /tmp/inv-local.ini site.yml
-```
-
-Needs `ansible-core` and the `ansible.posix` collection
-(`ansible-galaxy collection install ansible.posix`).
+Use the [two-node profile](../LAB.md) on fresh Rocky 9 machines. It checks
+the existing sysadmin SSH key and passwordless sudo before applying changes.
+The baseline installs Python 3, GNU tar and gzip and deploys the recovery
+engine beside both Bash entry points. Set backup_hour in group_vars/all.yml.
 
 ## Design notes
 
@@ -40,8 +33,7 @@ Needs `ansible-core` and the `ansible.posix` collection
   `sshd_config` requires.
 - **Idempotent**: run it twice — the second run reports `changed=0`. Proven
   for real on RHEL 9.8; see the capture below.
-- The sshd role validates the config with `sshd -t` before restarting, so a
-  bad config can never cut off remote access.
+- The sshd role validates the config with `sshd -t` before restarting, then checks a fresh SSH connection. Keep console access for rollback.
 
 ## Tested for real
 

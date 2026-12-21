@@ -3,9 +3,19 @@
 # Run:  ansible-playbook -i inventory.ini site.yml
 - name: ABC Technologies baseline
   hosts: servers
+  serial: 1
+  any_errors_fatal: true
   become: true
   roles:
     - common
     - users
     - sshd
     - backup
+  post_tasks:
+    - name: Apply services before moving to the next host
+      ansible.builtin.meta: flush_handlers
+    - name: Reset control socket
+      ansible.builtin.meta: reset_connection
+    - name: Verify fresh login
+      ansible.builtin.wait_for_connection:
+        timeout: 40

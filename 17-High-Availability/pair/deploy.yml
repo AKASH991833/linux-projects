@@ -1,0 +1,101 @@
+---
+- name: Configure a dedicated two-node lab on a private LAN
+  hosts: servers
+  become: true
+  any_errors_fatal: true
+  vars:
+    local_ip: "{{ ansible_host }}"
+    peer_ip: "{{ hostvars[(groups['servers'] | difference([inventory_hostname]))[0]].ansible_host }}"
+    priority: "{{ 150 if inventory_hostname == groups['servers'][0] else 100 }}"
+  pre_tasks:
+    - name: Require a pair of fresh lab machines and an unused reserved VIP
+      ansible.builtin.assert:
+        that:
+          - groups['servers'] | length == 2
+          - ansible_facts.os_family == 'RedHat'
+          - ansible_facts.distribution_major_version == '9'
+          - ha_interface in ansible_facts.interfaces
+          - ansible_host in ansible_facts.all_ipv4_addresses
+          - ha_vip not in [local_ip, peer_ip]
+          - local_ip != peer_ip
+          - ha_prefix | int >= 8 and ha_prefix | int <= 30
+  tasks:
+    - name: Install frontends and a local HTTP test site
+      ansible.builtin.dnf:
+        name: [httpd, haproxy, keepalived, firewalld, python3-firewall, python3-libsemanage]
+        state: present
+    - name: Identify each backend
+      ansible.builtin.copy:
+        dest: /var/www/html/index.html
+        content: "{{ inventory_hostname }}\n"
+        mode: "0644"
+    - name: Allow HAProxy backend connections under enforcing SELinux
+      ansible.posix.seboolean:
+        name: haproxy_connect_any
+        state: true
+        persistent: true
+    - name: Enable firewall
+      ansible.builtin.systemd:
+        name: firewalld
+        state: started
+        enabled: true
+    - name: Permit peer VRRP and client web checks
+      ansible.posix.firewalld:
+        rich_rule: "{{ item }}"
+        permanent: true
+        immediate: true
+        state: enabled
+      loop:
+        - 'rule family="ipv4" source address="{{ peer_ip }}/32" protocol value="112" accept'
+        - 'rule family="ipv4" source address="{{ ha_client_cidr }}" port port="8080" protocol="tcp" accept'
+        - 'rule family="ipv4" source address="{{ peer_ip }}/32" port port="80" protocol="tcp" accept'
+    - name: Validate and install load balancer configuration
+      ansible.builtin.template:
+        src: haproxy.cfg.j2
+        dest: /etc/haproxy/haproxy.cfg
+        mode: "0644"
+        validate: /usr/sbin/haproxy -c -f %s
+      notify: Restart load balancer
+    - name: Validate and install VRRP configuration
+      ansible.builtin.template:
+        src: keepalived.conf.j2
+        dest: /etc/keepalived/keepalived.conf
+        mode: "0600"
+        validate: /usr/sbin/keepalived -t -f %s
+      notify: Restart VRRP
+    - name: Start the services
+      ansible.builtin.systemd:
+        name: "{{ item }}"
+        enabled: true
+        state: started
+      loop: [httpd, haproxy, keepalived]
+    - name: Apply changes before probing
+      ansible.builtin.meta: flush_handlers
+    - name: Check local frontend
+      ansible.builtin.uri:
+        url: http://127.0.0.1:8080/
+        use_proxy: false
+      register: probe
+      until: probe.status == 200
+      retries: 12
+      delay: 2
+    - name: Confirm VIP serves requests from the controller
+      ansible.builtin.uri:
+        url: "http://{{ ha_vip }}:8080/"
+        use_proxy: false
+      delegate_to: localhost
+      become: false
+      run_once: true
+      register: vip_probe
+      until: vip_probe.status == 200
+      retries: 15
+      delay: 2
+  handlers:
+    - name: Restart load balancer
+      ansible.builtin.systemd:
+        name: haproxy
+        state: restarted
+    - name: Restart VRRP
+      ansible.builtin.systemd:
+        name: keepalived
+        state: restarted

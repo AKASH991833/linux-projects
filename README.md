@@ -22,6 +22,13 @@ I designed a network for **ABC Technologies**, a fictional company with 50 emplo
 
 [![CI](https://github.com/AKASH991833/linux-projects/actions/workflows/ci.yml/badge.svg)](https://github.com/AKASH991833/linux-projects/actions/workflows/ci.yml) &nbsp; [Review the checks](20-CI/) · [Open the setup guide](Documentation/) · [Read the interview guide](INTERVIEW.md)
 
+## Run the lab
+
+Start with `bash lab.sh test` for isolated backup and recovery tests.
+[Deploy a two-node web cluster or a FreeIPA server and client](LAB.md) with the
+Ansible profiles. The [CI workflow](.github/workflows/ci.yml) also exercises
+failover, restore integrity and Terraform without an AWS account.
+
 ## Architecture
 
 [![ABC Technologies office network with two Rocky Linux servers and two Ubuntu workstations](Network-Diagrams/abc-network.png)](Network-Diagrams/abc-network.png)
@@ -107,7 +114,7 @@ Choose a track to open its lab guides. Numbers match the folders in this reposit
 
 - `05` [Set up SSH keys, SELinux, ACLs and fail2ban](05-Security/)
 - `14` [Audit the baseline against CIS checks](14-CIS-Hardening/)
-- `19` [Manage identities with LDAP and SSSD](19-Identity-FreeIPA/)
+- `19` [Manage identities with LDAP, SSSD and FreeIPA](19-Identity-FreeIPA/)
 - `25` [Issue and renew a Let's Encrypt certificate](25-HTTPS-LetsEncrypt/)
 - `06` [Schedule full and incremental backups](06-Backup-Recovery/)
 - `18` [Restore an offsite restic backup](18-Backup-DR/)
@@ -143,7 +150,7 @@ Choose a track to open its lab guides. Numbers match the folders in this reposit
 - `13` [Apply Ansible roles and check idempotence](13-Ansible-Automation/)
 - `20` [Inspect ShellCheck and Ansible CI checks](20-CI/)
 - `12` [Package the web stack with Docker Compose](12-Docker-Basics/)
-- `27` [Validate AWS configuration and run Terraform locally](27-Terraform/)
+- `27` [Test mock AWS resources and run Terraform locally](27-Terraform/)
 - `28` [Run rootless Podman under SELinux](28-Containers/)
 
 </details>

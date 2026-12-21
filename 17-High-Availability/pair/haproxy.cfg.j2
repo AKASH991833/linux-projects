@@ -1,0 +1,17 @@
+global
+    maxconn 256
+    user haproxy
+    group haproxy
+defaults
+    mode http
+    timeout connect 2s
+    timeout client 10s
+    timeout server 10s
+frontend web
+    bind *:8080
+    default_backend sites
+backend sites
+    balance roundrobin
+    option httpchk GET /
+    server local {{ local_ip }}:80 check inter 1s fall 2 rise 2
+    server peer {{ peer_ip }}:80 check inter 1s fall 2 rise 2

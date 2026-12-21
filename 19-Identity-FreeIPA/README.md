@@ -1,5 +1,7 @@
 # 19 — Centralized Identity: 389ds LDAP + SSSD across both VMs
 
+The [FreeIPA profile](../LAB.md) deploys a full server and an enrolled client on dedicated Rocky 9 machines. The lightweight LDAP exercise below remains available for smaller VMs.
+
 Roadmap item 7 of the advanced series. Real, cross-machine: the RHEL 9.8 VM
 runs the directory, the Ubuntu VM resolves and authenticates users from it.
 

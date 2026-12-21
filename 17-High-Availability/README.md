@@ -1,5 +1,7 @@
 # 17 — High Availability: HAProxy load balancing + keepalived VIP
 
+The [two-node profile](../LAB.md) adds a floating LAN VIP with unicast VRRP. The original single-VIP exercise below is retained for comparison.
+
 Roadmap item 5 of the advanced series. Built and proven for real across both
 practice VMs on 2026-11-28.
 
