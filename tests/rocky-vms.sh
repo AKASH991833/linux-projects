@@ -70,7 +70,7 @@ CLOUD
   sudo ip tuntap add dev "abc$i" mode tap user "$(id -u)"
   sudo ip link set "abc$i" master abcbr
   sudo ip link set "abc$i" up
-  sudo -u "$(id -un)" -g kvm qemu-system-x86_64 -enable-kvm -cpu host -m 3328 -smp 2 \
+  sudo runuser -u "$(id -un)" -g kvm -- qemu-system-x86_64 -enable-kvm -cpu host -m 3328 -smp 2 \
     -display none -nodefaults -daemonize -pidfile "$dir/$i.pid" -serial "file:$dir/log$i" \
     -drive "file=$dir/root$i,format=qcow2,if=virtio" -drive "file=$dir/seed$i,format=raw,if=virtio" \
     -netdev "tap,id=lan,ifname=abc$i,script=no,downscript=no" -device "virtio-net-pci,netdev=lan,mac=$mac"

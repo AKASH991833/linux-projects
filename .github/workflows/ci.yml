@@ -10,7 +10,7 @@ jobs:
   lint-and-syntax:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Install shellcheck
         run: sudo apt-get update -qq && sudo apt-get install -y -qq shellcheck
@@ -38,8 +38,8 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - run: pip install ansible-core==2.18.12
@@ -54,7 +54,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: sudo apt-get update -qq && sudo apt-get install -y haproxy keepalived python3-jinja2
       - run: sudo bash tests/failover.sh
 
@@ -64,7 +64,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: 1.10.5
@@ -81,13 +81,13 @@ jobs:
       matrix:
         profile: [pair, identity]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq qemu-system-x86 qemu-utils cloud-image-utils libvirt-daemon-system libvirt-clients
+          sudo apt-get install --no-install-recommends -y -qq dnsmasq-base libvirt-daemon-config-network qemu-system-x86 qemu-utils cloud-image-utils libvirt-daemon-system libvirt-clients
           pip install ansible-core==2.18.12
           ansible-galaxy collection install -r 13-Ansible-Automation/requirements.yml
       - run: bash tests/rocky-vms.sh ${{ matrix.profile }}

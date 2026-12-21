@@ -96,7 +96,12 @@ def backup(directory, prefix, latest, mode):
     require(sources, 'empty source list')
     names = [str(p.relative_to('/')) for p in sources]
     if mode == 'auto':
-        mode = 'full' if not latest.exists() or datetime.date.today().weekday() == 6 else 'inc'
+        mode = 'full'
+        if latest.exists() and datetime.date.today().weekday() != 6:
+            previous = directory / latest.read_text()
+            base = json.loads(Path(str(previous) + '.json').read_text())['chain'][0][0]
+            if (directory / base).stat().st_mtime > time.time() - 7 * 86400:
+                mode = 'inc'
     require(mode in ('inc', 'full'), 'usage: backup.sh full|inc|auto|list')
     label = prefix + mode + '_' + datetime.datetime.now().strftime('%Y%m%d_%H%M%S_%f')
     name = label + '.tar.gz'
@@ -113,10 +118,12 @@ def backup(directory, prefix, latest, mode):
             require(digest(snapshot) == parent['snapshot'], 'damaged incremental state')
             chain = parent['chain']
         expected = inventory(Path('/'), names)
+        require(expected, 'no regular files or links in sources')
         archive = stage / name
         subprocess.run(['tar', '-czf', archive, '--listed-incremental=' + str(snapshot),
                         '--one-file-system', '-C', '/', '--', *names], check=True)
         subprocess.run(['tar', '-tzf', archive], stdout=subprocess.DEVNULL, check=True)
+        require(inventory(Path('/'), names) == expected, 'source data changed during backup')
         chain.append([name, digest(archive)])
         data = dict(chain=chain, sources=names, files=expected, snapshot=digest(snapshot))
         (stage / (name + '.json')).write_text(json.dumps(data, sort_keys=True))
@@ -132,6 +139,8 @@ def restore(archive):
     data = read_point(archive)
     root = Path(os.getenv('RESTORE_ROOT', '/tmp/restore-drill'))
     root.mkdir(parents=True, exist_ok=True)
+    require(not root.is_symlink() and root.stat().st_uid == os.geteuid() and
+            not root.stat().st_mode & 0o022, 'use a private restore directory')
     target = Path(tempfile.mkdtemp(prefix='verified-', dir=root))
     try:
         for name, _ in data['chain']:

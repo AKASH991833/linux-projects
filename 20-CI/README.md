@@ -1,24 +1,15 @@
-# 20 — CI: GitHub Actions
+# Continuous integration
 
-Roadmap item 8 of the advanced series. Real pipeline, tested locally first:
-the exact commands in the workflow were run by hand and their output is in
-`local-ci-run.txt`.
+[Workflow](../.github/workflows/ci.yml) · [Run history](https://github.com/AKASH991833/linux-projects/actions/workflows/ci.yml)
 
-## Activate (one minute, free)
+- Lint scripts, check playbook syntax and validate evidence references.
+- Run `bash lab.sh test` in temporary directories. Corrupt data must fail verification.
+- Render both HA configurations. Stop and restart HAProxy on an isolated node.
+  Require a single VIP owner and an HTTP response from an independent client.
+- Test Terraform with local files and a mock AWS provider.
+- Pull requests exercise [the deployment profiles](../LAB.md) on ephemeral Rocky VMs.
 
-GitHub only runs workflows from `.github/workflows/`, and the repo push
-token has no `workflow` scope, so the pipeline ships as `ci.yml` here.
-To activate: GitHub web UI -> Add file -> Create new file -> name it
-`.github/workflows/ci.yml` -> paste this file -> Commit. From then on it
-runs on every push/PR.
-
-## What the pipeline does (once active, on every push/PR)
-
-1. **ShellCheck** (warning+) over all 12 shell scripts in the repo.
-2. **Ansible syntax check** on both playbooks (07 baseline, 13 roles),
-   after installing ansible-core + collections from requirements.yml.
-3. **Evidence integrity**: every `RHEL-Test/raw/...` file referenced in any
-   README/CHANGELOG must exist on disk (check-evidence-refs.sh).
+The older local-ci-run.txt is an archive of the first local run.
 
 ## What the FIRST local run caught (fixed in this commit)
 

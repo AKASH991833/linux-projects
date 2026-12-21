@@ -10,8 +10,8 @@ restore drill is part of the setup, not an afterthought.
 
 | What | How | Where | When |
 |---|---|---|---|
-| Full backup | tar level-0 ([backup.sh](scripts/backup.sh)) | Server-02 /backup | Sunday 01:00 |
-| Incremental | tar snapshot-based | Server-02 /backup | Mon-Sat 01:00 |
+| Full backup | tar level-0 ([backup.sh](scripts/backup.sh)) | Local /backup | Sunday 01:00 |
+| Incremental | tar snapshot-based | Local /backup | Mon-Sat 01:00 |
 | Mirror snapshots | rsync + hard links ([rsync-backup.sh](scripts/rsync-backup.sh)) | Server-02 | daily 02:00 |
 | Restore TEST | [restore-drill.sh](scripts/restore-drill.sh) | sandbox dir | monthly |
 
@@ -26,8 +26,7 @@ production backups keep nights fast and disks small.
 
 ## The restore drill (DR test)
 
-[restore-drill.sh](scripts/restore-drill.sh) restores the newest archive into
-a sandbox and proves every file came back readable. Real run:
+[restore-drill.sh](scripts/restore-drill.sh) now replays the complete chain and checks each file. This historical capture shows the earlier readability check:
 
 ![restore drill](screenshots/restore-drill.png)
 
@@ -37,22 +36,44 @@ It is scheduled monthly from cron (see
 [abc.crontab](../07-Automation-Monitoring/scripts/abc.crontab)), so restore
 ability is tested before the day it is needed.
 
-## Restore by hand (when a user deletes one file)
+## Verified recovery points
+
+Keep [recovery.py](scripts/recovery.py) beside both shell entry points. Use Python
+3.9+, GNU tar, gzip, a private backup directory and trusted archives only. The
+default source directories are /etc, /home, /var/www and /srv/company-data.
+All must exist. BACKUP_SOURCES accepts space-separated absolute directories.
+Choose stable data or use an application-consistent snapshot for live databases.
+
+**Migration** — retain old archives and create a new full backup before using
+incrementals. The previous shared SNAPSHOT is no longer used. Legacy archives
+lack a manifest and cannot pass verified restore. Restore those separately
+with GNU tar in generation order into a fresh directory. The new tooling never
+rotates legacy files.
 
 ```bash
-# find which archive has the file:
-tar -tzf /backup/server-01_full_2026-11-23.tar.gz | grep records.txt
-# restore just that path into a scratch dir:
-mkdir /tmp/restore && tar -xzf /backup/server-01_inc_2026-11-27.tar.gz \
-    -C /tmp/restore srv/company-data/hr/records.txt
+cd 06-Backup-Recovery/scripts
+sudo bash backup.sh full
+sudo bash backup.sh inc
+sudo bash backup.sh list
+sudo bash restore-drill.sh
+# For a specific earlier point, pass its full .tar.gz path as the argument.
 ```
 
-The deleted-file ticket is
-[Scenario 05](../08-Real-Scenarios/05-deleted-file-recovery.md).
+- Keep the .json and .snar sidecars alongside each .tar.gz. The hidden host
+  pointer selects the latest published point. A failed backup leaves that
+  pointer untouched. The directory lock rejects overlapping jobs.
+- The script compares the source inventory before and after archiving.
+  It reads all regular files on every run, so budget for disk I/O.
+- Restore checks the SHA-256 digest of each archive, replays deletions with GNU
+  tar and compares the resulting paths, file hashes and link targets. This
+  checks data consistency, not metadata, ACLs or authenticity. Protect the
+  manifests with the same care as the data.
+- Successful drills leave private review directories under RESTORE_ROOT.
+  Remove them after inspection. RETENTION_DAYS defaults to 14. Rotation keeps
+  each generation until its newest member expires and a newer full exists.
+- The Ansible timer uses auto mode for the first full, weekly fulls and
+  incrementals between them. Do not also install the sample cron jobs.
+  Review any manually configured schedules before enabling the timer.
 
-## Schedule
-
-See [07-Automation-Monitoring/scripts/abc.crontab](../07-Automation-Monitoring/scripts/abc.crontab)
-and the systemd timer pair
-[abc-backup.service](../07-Automation-Monitoring/scripts/abc-backup.service) +
-[abc-backup.timer](../07-Automation-Monitoring/scripts/abc-backup.timer).
+[Deleted-file exercise](../08-Real-Scenarios/05-deleted-file-recovery.md) ·
+[Offsite restic backups](../18-Backup-DR/) · [Automated checks](../tests/test_recovery.py)

@@ -100,3 +100,33 @@ class Recovery(unittest.TestCase):
         self.save()
         self.assertFalse(full.exists() or inc.exists())
         self.restore()
+
+    def test_links_and_hardlinks(self):
+        os.link(self.file, self.data/'hardlink')
+        self.save()
+        (self.data/'link').unlink()
+        (self.data/'link').symlink_to('empty')
+        self.save('inc')
+        target = self.restore()
+        self.assertEqual(os.readlink(target/'link'), 'empty')
+        self.assertTrue((target/'hardlink').samefile(target/'test file'))
+
+    def test_unsafe_restore_root(self):
+        self.save()
+        self.drills.mkdir()
+        self.drills.chmod(0o777)
+        self.assertIn('private restore', self.call('restore-drill.sh', fail=True))
+
+    def test_concurrent_writer(self):
+        import fcntl
+        self.save()
+        with (self.repo/'.backup.lock').open('a') as f:
+            fcntl.flock(f, fcntl.LOCK_EX)
+            self.call('backup.sh', 'inc', fail=True)
+        self.restore()
+
+    def test_new_source_set_requires_full(self):
+        self.save()
+        self.env['BACKUP_SOURCES'] = str(self.data/'empty')
+        self.assertIn('sources changed', self.call('backup.sh', 'inc', fail=True))
+        self.restore()
