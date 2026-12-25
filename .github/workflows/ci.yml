@@ -8,13 +8,21 @@ jobs:
   lint-and-syntax:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Install shellcheck
         run: sudo apt-get update -qq && sudo apt-get install -y -qq shellcheck
 
       - name: ShellCheck all repo scripts (warning+)
         run: find . -name "*.sh" -print0 | xargs -0 shellcheck --severity=warning --format=gcc
+
+      - name: Test runner and backup regressions
+        run: bash 20-CI/regression.sh
+
+      - name: Verify both virtual hosts with Ubuntu Apache
+        run: |
+          sudo apt-get install -y -qq apache2
+          sudo apache2ctl -t -c "Include $PWD/04-Services/configs/apache-vhosts.conf"
 
       - name: Install ansible-core + required collections
         run: |
@@ -29,3 +37,56 @@ jobs:
 
       - name: Evidence files referenced in READMEs must exist
         run: bash 20-CI/check-evidence-refs.sh
+
+  disposable-lab:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Install disk lab tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fdisk dosfstools e2fsprogs
+      - name: Exercise all nine scripts on the disposable hosted VM
+        run: |
+          reports=$(mktemp -d)
+          trap 'rm -rf -- "$reports"' EXIT
+          rc=0
+          bash run-all-tests.sh "$reports" || rc=$?
+          python3 20-CI/summary.py "$reports" > "$RUNNER_TEMP/lab.md"
+          files=("$reports"/*.txt)
+          [[ ${#files[@]} -eq 9 ]]
+          for report in "$reports"/0[2-9]-*.txt; do
+            grep -qx '# exit code: 0' "$report"
+          done
+          grep -q 'DRILL PASSED' "$reports/08-restore-drill.txt"
+          if grep -q 'RESULT: ATTENTION' "$reports/01-sys-health.txt"; then
+            grep -qx '# exit code: 1' "$reports/01-sys-health.txt"
+            [[ $rc -eq 1 ]]
+            echo "::warning::The hosted VM reported health findings. Runner correctly returned failure."
+          else
+            grep -q 'RESULT: OK' "$reports/01-sys-health.txt"
+            [[ $rc -eq 0 ]]
+          fi
+      - name: Publish only sanitized test results
+        if: always()
+        run: |
+          if test -s "$RUNNER_TEMP/lab.md"; then
+            cat "$RUNNER_TEMP/lab.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  service-recovery:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Verify MariaDB recovery and actual Fail2ban firewall rules
+        run: bash 20-CI/services.sh

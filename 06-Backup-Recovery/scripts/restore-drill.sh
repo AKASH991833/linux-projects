@@ -6,6 +6,7 @@
 # Usage:
 #   ./restore-drill.sh [archive]        # default: newest archive in BACKUP_DIR
 set -euo pipefail
+umask 077
 
 BACKUP_DIR="${BACKUP_DIR:-/backup}"
 RESTORE_ROOT="${RESTORE_ROOT:-/tmp/restore-drill}"
@@ -20,26 +21,35 @@ fi
 [[ -n "$ARCHIVE" && -f "$ARCHIVE" ]] || fail "no backup archive found in $BACKUP_DIR"
 log "Testing restore of: $ARCHIVE"
 
-DRILL_DIR="$RESTORE_ROOT/$(date +%F_%H-%M-%S)"
-mkdir -p "$DRILL_DIR"
-
-# 1. Archive must be a valid gzip/tar.
-log "Step 1/4: checking archive integrity"
-tar --list --file="$ARCHIVE" >/dev/null || fail "archive is corrupt"
-
-# 2. Count what the archive says it holds.
-EXPECTED="$(tar --list --file="$ARCHIVE" | grep -c '/$' -v || true)"
-log "Step 2/4: archive lists $EXPECTED files"
-
-# 3. Extract into the sandbox.
-log "Step 3/4: extracting into $DRILL_DIR"
-tar --extract --gzip --file="$ARCHIVE" --directory="$DRILL_DIR"
+mkdir -p -- "$RESTORE_ROOT"
+DRILL_DIR=$(mktemp -d -- "$RESTORE_ROOT/drill.XXXXXXXX")
+dir=$(dirname -- "$ARCHIVE")
+name=${ARCHIVE##*/}
+if [[ -f $ARCHIVE.chain ]]; then
+  mapfile -t entries < "$ARCHIVE.chain"
+  (( ${#entries[@]} )) || fail "empty manifest"
+  files=()
+  for entry in "${entries[@]}"; do
+    [[ $entry =~ ^[0-9a-f]{64}[[:space:]]{2}([a-zA-Z0-9._-]+\.tar\.gz)$ ]] || fail "bad manifest"
+    files+=("${BASH_REMATCH[1]}")
+  done
+  [[ ${files[0]} == *_full_* && ${files[-1]} == "$name" ]] || fail "wrong chain"
+  (cd "$dir" && sha256sum --check --quiet -) < "$ARCHIVE.chain" || fail "chain integrity"
+  for part in "${files[@]}"; do
+    log "Replaying $part"
+    tar -xzf "$dir/$part" --listed-incremental=/dev/null --no-same-owner -C "$DRILL_DIR"
+  done
+else
+  [[ $name != *_inc_* && $name != *_full_????-??-??_??-??-??-?????????.tar.gz ]] || fail "missing chain manifest"
+  log "Legacy archive without checksum"
+  tar -xzf "$ARCHIVE" --no-same-owner -C "$DRILL_DIR"
+fi
 ACTUAL="$(find "$DRILL_DIR" -type f | wc -l)"
 log "Extracted $ACTUAL files"
 [[ "$ACTUAL" -gt 0 ]] || fail "no files were extracted"
 
 # 4. Spot-check: every extracted file must be readable.
-log "Step 4/4: readability spot-check"
+log "Readability check"
 UNREADABLE=0
 while IFS= read -r f; do
   head -c 1 "$f" >/dev/null 2>&1 || UNREADABLE=$((UNREADABLE + 1))

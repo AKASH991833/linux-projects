@@ -1,4 +1,4 @@
-# AWS Test: the whole project, run live on a real AWS EC2 server
+# Historical AWS EC2 lab results
 
 Date: 2026-11-28
 Server: AWS EC2 `i-0c872bc8c57971e78` — t2.micro (free tier), 1 vCPU / 1 GB RAM,
@@ -6,8 +6,7 @@ Server: AWS EC2 `i-0c872bc8c57971e78` — t2.micro (free tier), 1 vCPU / 1 GB RA
 Cost: Rs 0 — the instance is the free-tier practice server that already runs 24x7,
 so the test run added no extra instance-hours.
 
-Every script in this repo was cloned fresh from GitHub onto that server and
-executed there. The raw, unedited output of each run is in
+These records cover the individual commands listed below. They do not establish an end-to-end pass of `run-all-tests.sh`. The earlier runner passed entire commands as executable names and could log nine failures with exit code 127 while returning success. See
 [raw/](raw/) — one text file per test, with the command, the exact EC2
 instance ID and the capture time in the header.
 

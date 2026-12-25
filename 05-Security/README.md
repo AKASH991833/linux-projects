@@ -55,11 +55,12 @@ sudo find / -xdev -type f -perm -4000 -ls
 ## fail2ban
 
 [configs/jail.local](configs/jail.local): 3 failed SSH logins in 10 minutes
-bans the IP for 1 hour.
+bans the IP for 1 hour when the firewall action works. On Debian/Ubuntu use the supplied jail with iptables installed. On RHEL with firewalld and ipset use the substitution below. Ensure the matching action file exists under /etc/fail2ban/action.d/ and its backend is running. Run `sudo fail2ban-client -t` before enabling. On an isolated lab host verify a test ban and unban in the firewall itself. A passing syntax check alone cannot confirm enforcement.
 
 ```bash
 sudo dnf install -y epel-release && sudo dnf install -y fail2ban
-sudo cp configs/jail.local /etc/fail2ban/jail.local
+sed 's/^banaction = iptables-multiport$/banaction = firewallcmd-ipset/' configs/jail.local | sudo tee /etc/fail2ban/jail.local >/dev/null
+sudo fail2ban-client -t
 sudo systemctl enable --now fail2ban
 sudo fail2ban-client status sshd
 ```
