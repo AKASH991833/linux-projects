@@ -4,7 +4,9 @@
 bantime  = 1h
 findtime = 10m
 maxretry = 5
-banaction = firewallcmd-ipset
+# For RHEL with firewalld and ipset use firewallcmd-ipset.
+# For Debian/Ubuntu with iptables use the following action.
+banaction = iptables-multiport
 backend = systemd
 
 [sshd]

@@ -148,6 +148,10 @@ Choose a track to open its lab guides. Numbers match the folders in this reposit
 
 </details>
 
+## Running the nine lab checks
+
+Use `bash run-all-tests.sh` only on a disposable VM with noninteractive sudo, fdisk, dosfstools and e2fsprogs. It creates a temporary user without sudo, may create the it group, and runs backup and restore against temporary fixtures. Review test-output/*.txt privately, including the exit code of each check. An overall nonzero exit indicates a failure. Inspect any partially created lab account after interruption. The historical AWS results cover individual commands. For unprivileged regression checks run `bash 20-CI/regression.sh`.
+
 ## Quick start
 
 Run the health report and partition a practice disk image without root access. The storage exercise uses a file, so you can try it without a spare disk.

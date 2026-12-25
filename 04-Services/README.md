@@ -68,3 +68,7 @@ sudo mount -t nfs server-01.abc.local:/srv/company-data /mnt/company-data
 # or from Windows/Linux desktops:
 smbclient //server-01.abc.local/company-data -U rsharma
 ```
+
+## Apache log paths
+
+Apache 2.4.34+ selects /var/log/apache2 when /etc/debian_version exists and /var/log/httpd otherwise. Verify the directory exists. On Ubuntu/Debian install configs/apache-vhosts.conf in /etc/apache2/sites-available/, enable with `sudo a2ensite apache-vhosts.conf` and check `sudo apache2ctl configtest`. On RHEL use /etc/httpd/conf.d/abc-sites.conf and `sudo httpd -t`. Check before reloading.

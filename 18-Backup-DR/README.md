@@ -15,6 +15,20 @@ full disaster drill on 2026-11-28. Free/open-source only.
 - **Retention:** keep 7 daily + 4 weekly, prune + `restic check` after every
   run (see abc-backup.sh).
 
+## Unlock the repository before running commands
+
+For direct commands, set `RESTIC_PASSWORD` from a secret manager in the current shell, or use `RESTIC_PASSWORD_FILE` instead. Never put the password in scripts, Git, logs or command history. Use the existing repository password. Keep a recovery copy in a separate secret store.
+
+The scheduled script expects the file method. Provision /root/.restic-pass as root with mode 0600 from your secret store. In a root shell verify access before a restore.
+
+```bash
+unset RESTIC_PASSWORD
+export RESTIC_PASSWORD_FILE=/root/.restic-pass
+restic -r /srv/restic-repo snapshots
+```
+
+If restic cannot open the config, verify the repository path, mount and access first. Initialize only a new, empty repository. The copy example assumes both repositories use the same password file.
+
 ## The disaster drill (the part that matters)
 
 Done live, captured in raw/41:

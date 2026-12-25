@@ -16,6 +16,14 @@ jobs:
       - name: ShellCheck all repo scripts (warning+)
         run: find . -name "*.sh" -print0 | xargs -0 shellcheck --severity=warning --format=gcc
 
+      - name: Test runner and backup regressions
+        run: bash 20-CI/regression.sh
+
+      - name: Verify both virtual hosts with Ubuntu Apache
+        run: |
+          sudo apt-get install -y -qq apache2
+          sudo apache2ctl -t -c "Include $PWD/04-Services/configs/apache-vhosts.conf"
+
       - name: Install ansible-core + required collections
         run: |
           pip install ansible-core

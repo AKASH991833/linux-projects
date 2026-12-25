@@ -28,7 +28,19 @@ usage() { grep '^#' "$0" | sed 's/^# \{0,1\}//'; exit 1; }
 [[ $# -eq 1 ]] || usage
 MODE="$1"
 
-mkdir -p "$BACKUP_DIR"
+if [[ $MODE == full || $MODE == inc ]]; then
+    read -r -a sources <<< "$BACKUP_SOURCES"
+    (( ${#sources[@]} )) || usage
+    destination=$(realpath -m -- "$BACKUP_DIR")
+    for source in "${sources[@]}"; do
+        root=$(realpath -m -- "$source")
+        if [[ "$destination/" == "${root%/}/"* ]]; then
+            echo "Refusing backup: $BACKUP_DIR is inside source $source" >&2
+            exit 2
+        fi
+    done
+fi
+mkdir -p -- "$BACKUP_DIR"
 
 case "$MODE" in
   full)
@@ -36,9 +48,8 @@ case "$MODE" in
     ARCHIVE="$BACKUP_DIR/${HOST_TAG}_full_${DATE_TAG}.tar.gz"
     log "Starting FULL backup of: $BACKUP_SOURCES"
     rm -f "$SNAPSHOT"
-    # shellcheck disable=SC2086
     tar --create --gzip --file="$ARCHIVE" --listed-incremental="$SNAPSHOT" \
-        --exclude-caches --one-file-system $BACKUP_SOURCES
+        --exclude-caches --one-file-system -- "${sources[@]}"
     log "Full backup written: $ARCHIVE ($(du -h "$ARCHIVE" | cut -f1))"
     ;;
   inc)
@@ -48,9 +59,8 @@ case "$MODE" in
       exit 2
     fi
     log "Starting INCREMENTAL backup of: $BACKUP_SOURCES"
-    # shellcheck disable=SC2086
     tar --create --gzip --file="$ARCHIVE" --listed-incremental="$SNAPSHOT" \
-        --exclude-caches --one-file-system $BACKUP_SOURCES
+        --exclude-caches --one-file-system -- "${sources[@]}"
     log "Incremental backup written: $ARCHIVE ($(du -h "$ARCHIVE" | cut -f1))"
     ;;
   list)
