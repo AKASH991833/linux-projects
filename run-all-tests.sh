@@ -64,7 +64,7 @@ export BACKUP_DIR="$work/backups" BACKUP_SOURCES="$work/source" SNAPSHOT="$work/
 run 06-backup-full bash "$backup/backup.sh" full
 echo change > "$work/source/change.txt"
 run 07-backup-inc bash "$backup/backup.sh" inc
-run 08-restore-drill env RESTORE_ROOT="$work/restore" bash "$backup/restore-drill.sh" "$BACKUP_DIR"/*_full_*.tar.gz
+run 08-restore-drill env RESTORE_ROOT="$work/restore" bash "$backup/restore-drill.sh" "$BACKUP_DIR"/*_inc_*.tar.gz
 run 09-log-watch sudo -n bash "$scripts/log-watch.sh" 60
 echo "Review individual exit codes in $OUT"
 exit "$failed"

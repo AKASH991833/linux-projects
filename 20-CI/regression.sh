@@ -72,3 +72,27 @@ bash "$lab/run-all-tests.sh" "$tmp/failures" && exit 1
 grep -qx '# exit code: 17' "$tmp/failures/02-disk-image.txt"
 grep -qx '# exit code: 0' "$tmp/failures/09-log-watch.txt"
 echo "PASS nine runner calls and failure propagation"
+
+restore=06-Backup-Recovery/scripts/restore-drill.sh
+export RESTORE_ROOT="$tmp/replay"
+full=("$BACKUP_DIR"/*_full_*.tar.gz)
+cp "$BACKUP_DIR/backup.snar" "$tmp/saved"
+BACKUP_SOURCES="$tmp/missing" bash "$backup" full > "$tmp/error" 2>&1 && exit 1
+cmp "$tmp/saved" "$BACKUP_DIR/backup.snar"
+[[ -z $(find "$BACKUP_DIR" -name '.stage.*') ]]
+flock "$BACKUP_DIR/.backup.lock" bash "$backup" full && exit 1
+touch -d '40 days ago' "${full[0]}" "${full[0]}.chain"
+rm "$tmp/src/file"
+echo newest > "$tmp/src/latest"
+bash "$backup" inc
+latest=$(tail -1 "$BACKUP_DIR/backup.snar.chain" | cut -c67-)
+bash "$restore" "$BACKUP_DIR/$latest"
+roots=("$RESTORE_ROOT"/drill.*)
+cmp "$tmp/src/latest" "${roots[0]}$tmp/src/latest"
+cmp "$tmp/src/new" "${roots[0]}$tmp/src/new"
+[[ ! -e ${roots[0]}$tmp/src/file ]]
+echo corrupt >> "${full[0]}"
+bash "$restore" "$BACKUP_DIR/$latest" > "$tmp/error" 2>&1 && exit 1
+grep -q 'chain integrity' "$tmp/error"
+bash "$backup" inc > "$tmp/error" 2>&1 && exit 1
+echo 'PASS rollback, lock, retention, incremental replay, deletions and corruption detection'

@@ -148,6 +148,22 @@ Choose a track to open its lab guides. Numbers match the folders in this reposit
 
 </details>
 
+## Recovery checks
+
+Use a dedicated, private destination on Linux with GNU tar, GNU coreutils and flock. Keep one configuration per destination and use absolute paths. The source list is whitespace separated. Start with a fresh full backup after upgrading or changing sources. Each incremental validates the previous archive chain, which adds disk reads. Concurrent writers exit 75. A failed tar leaves the previous snapshot in place.
+
+```bash
+export BACKUP_SOURCES=/srv/abc-data BACKUP_DIR=/srv/abc-backups
+bash 06-Backup-Recovery/scripts/backup.sh full
+# After changing the source data
+bash 06-Backup-Recovery/scripts/backup.sh inc
+RESTORE_ROOT=/srv/abc-drill bash 06-Backup-Recovery/scripts/restore-drill.sh
+```
+
+Restore only trusted archives. A restore point consists of the selected archive, its .chain checksum list and all earlier archives in that list. Copy them together. The drill verifies SHA-256 and replays additions and deletions in a fresh directory. Inspect application data before using it. Checksums detect corruption and cannot authenticate an untrusted source. Keep a separate protected offsite copy. Preserve backup.snar, backup.snar.chain and backup.snar.sha256 for continued backups. If state verification fails, preserve the old files and start a new full backup. Retention protects dependencies, so actual disk use can exceed the retention window. Legacy files without manifests require manual review.
+
+The CI summary displays check names, exit codes, health categories and audit counts. A successful audit command can report failed policy checks. The service job uses an isolated MariaDB database and tests Fail2ban ban and unban with a documentation IP in a separate network namespace. Its polling backend substitutes for journald in the container.
+
 ## Running the nine lab checks
 
 Use `bash run-all-tests.sh` only on a disposable VM with noninteractive sudo, fdisk, dosfstools and e2fsprogs. It creates a temporary user without sudo, may create the it group, and runs backup and restore against temporary fixtures. Review test-output/*.txt privately, including the exit code of each check. An overall nonzero exit indicates a failure. Inspect any partially created lab account after interruption. The historical AWS results cover individual commands. For unprivileged regression checks run `bash 20-CI/regression.sh`.

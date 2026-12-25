@@ -8,7 +8,7 @@ jobs:
   lint-and-syntax:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Install shellcheck
         run: sudo apt-get update -qq && sudo apt-get install -y -qq shellcheck
@@ -42,9 +42,9 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
       - name: Install disk lab tools
@@ -57,6 +57,7 @@ jobs:
           trap 'rm -rf -- "$reports"' EXIT
           rc=0
           bash run-all-tests.sh "$reports" || rc=$?
+          python3 20-CI/summary.py "$reports" > "$RUNNER_TEMP/lab.md"
           files=("$reports"/*.txt)
           [[ ${#files[@]} -eq 9 ]]
           for report in "$reports"/0[2-9]-*.txt; do
@@ -71,3 +72,21 @@ jobs:
             grep -q 'RESULT: OK' "$reports/01-sys-health.txt"
             [[ $rc -eq 0 ]]
           fi
+      - name: Publish only sanitized test results
+        if: always()
+        run: |
+          if test -s "$RUNNER_TEMP/lab.md"; then
+            cat "$RUNNER_TEMP/lab.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  service-recovery:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Verify MariaDB recovery and actual Fail2ban firewall rules
+        run: bash 20-CI/services.sh
